@@ -14,7 +14,9 @@
       "Bash(ls *)",
       "Bash(npx browser-sync *)",
       "Bash(lsof *)",
-      "Bash(open http://localhost:*)"
+      "Bash(open http://localhost:*)",
+      "mcp__Microsoft_365__outlook_email_search",
+      "mcp__Microsoft_365__outlook_batch_delete_messages"
     ],
     "ask": [
       "Bash(git push)",
