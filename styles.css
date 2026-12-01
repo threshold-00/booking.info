@@ -1,8 +1,9 @@
-/* Self-hosted heading font: Neue Haas Grotesk Display Pro, Roman (400) and
-   Medium (600), licensed and provided by Ro. */
-@font-face{font-family:'Neue Haas';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/neuehaas-400.woff2') format('woff2')}
-@font-face{font-family:'Neue Haas';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/neuehaas-600.woff2') format('woff2')}
-:root{--ink:#17171a;--paper:#f3f2ee;--panel:#f7f6f3;--line:rgba(23,23,26,0.14);--display:'Neue Haas','Helvetica Neue',Arial,sans-serif;--mono:'Chivo Mono',ui-monospace,monospace;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--gutter:20px;--section-y:var(--s-8);--r-pill:999px;
+/* Self-hosted font for headings and text: Overused Grotesk (Ro, 1 Dec 2026, replacing Overused Grotesk),
+   Roman (400) and SemiBold (600), free under the SIL Open Font License
+   (assets/fonts/overusedgrotesk-LICENSE.txt). */
+@font-face{font-family:'Overused Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/overusedgrotesk-400.woff2') format('woff2')}
+@font-face{font-family:'Overused Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/overusedgrotesk-600.woff2') format('woff2')}
+:root{--ink:#17171a;--paper:#f3f2ee;--panel:#f7f6f3;--line:rgba(23,23,26,0.14);--display:'Overused Grotesk','Helvetica Neue',Arial,sans-serif;--mono:'Chivo Mono',ui-monospace,monospace;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--gutter:20px;--section-y:var(--s-8);--r-pill:999px;
   --ink-2:rgba(23,23,26,.70);--ink-3:rgba(23,23,26,.62);--ink-disabled:rgba(23,23,26,.45);--paper-2:rgba(243,242,238,.78);--paper-3:rgba(243,242,238,.62);--line-ui:rgba(23,23,26,.50);--line-dark:rgba(243,242,238,.18);--line-ui-dark:rgba(243,242,238,.40);--tint-hover:rgba(23,23,26,.04);--tint-hover-dark:rgba(243,242,238,.12);--paper-glass:rgba(243,242,238,.92);--scrim:linear-gradient(180deg,rgba(23,23,26,.5),rgba(23,23,26,.65));--scrim-side:linear-gradient(90deg,rgba(23,23,26,.9),rgba(23,23,26,.82) 55%,rgba(23,23,26,.6));--scrim-strong:rgba(23,23,26,.95);--focus:var(--ink);--focus-dark:var(--paper);--focus-offset:2px;--shadow-float:0 6px 20px rgba(23,23,26,.18);--shadow-bar:0 -6px 20px rgba(23,23,26,.12);
   /* Type system (Ro, 20 Nov 2026): one scale for every page, seven sizes, each with one job.
      Display 40 to 72px: the homepage and /last-minute/ hero headings only.
@@ -12,8 +13,8 @@
      Body 16px: all reading text, card titles (600), form fields.
      Small 14px: card details, notes, captions, help text.
      Label 12px: Chivo Mono caps (nav, buttons, tags, eyebrows, form labels). Nothing smaller.
-     Leading opens up as text gets smaller; tracking is a touch positive on Neue Haas, which is a
-     display cut and sits tight at small sizes, and never negative (Ro: headings looked tight). */
+     Leading opens up as text gets smaller; tracking is a touch positive and
+     never negative (Ro: headings looked tight). */
   --font-body:var(--display);--t-display:clamp(2.5rem,1.6rem + 3.8vw,4.5rem);--t-headline:clamp(1.75rem,1.336rem + 1.768vw,2.75rem);--t-subhead:clamp(1.25rem,1.146rem + .442vw,1.5rem);--t-title:1.125rem;--t-body:1rem;--t-small:.875rem;--t-label:.75rem;--w-regular:400;--w-strong:600;--w-mono:400;--w-mono-strong:500;
   --lh-display:1.15;--lh-heading:1.2;--lh-title:1.3;--lh-body:1.6;--lh-small:1.5;--lh-label:1.4;
   --ls-heading:.01em;--ls-text:.01em;--ls-small:.02em;--ls-label:.08em;
@@ -683,7 +684,7 @@ footer nav a::before{content:"";position:absolute;inset:0 -10px}
 .compare-note{margin:var(--s-4) 0 0;color:var(--ink-3);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label)}
 
 /* Value blurbs in the homepage benefit band and the /for-business/
-   benefits: multi-line, so Neue Haas in sentence case. Mono caps are for short labels. */
+   benefits: multi-line, so Overused Grotesk in sentence case. Mono caps are for short labels. */
 .benefit-row p{font-family:var(--display);font-size:var(--t-body);text-transform:none;letter-spacing:var(--ls-text);line-height:var(--lh-small)}
 
 /* Demo banner (design system 6.18): full width, above the header, can't be
