@@ -27,7 +27,9 @@ var FORM_ENDPOINT = '';
 // Google Analytics 4 (Ro, 16 Nov 2026, stream G-DDPRJVFBYG). Live site only, as above;
 // team visits are still sent but marked traffic_type=internal so GA4 can filter them.
 // Events: booking_click (Book / Check dates / Book now: the A/B test win metric) and
-// experience_click (an experience card). When the edge Worker runs an A/B test it puts
+// experience_click (an experience card), and filter_category (a What category turned on in
+// the homepage filters, Ro, 1 Dec 2026; sent from the browse block below, read by the dashboard
+// as demand by category). When the edge Worker runs an A/B test it puts
 // window.RD_EXP = { <test id>: 'a' | 'b' } and <html data-rd-<id>> on the page; each
 // test's arm goes on every event and as a user property, and experience_impression is
 // sent on pages where the test is shown. Disclosed on /privacy/ ("Google Analytics").
@@ -1050,9 +1052,11 @@ var mapPanel = (function () {
     compact.push(makeDropdown(box, 'What', 'What', what, true,
       function () { return state.cat.length ? state.cat : ['']; },
       function (v) {
+        var before = state.cat.slice();
         if (!v) state.cat = [];
         else { var i = state.cat.indexOf(v); if (i === -1) state.cat.push(v); else state.cat.splice(i, 1); }
         update();
+        trackCats(before, 'dropdown');
       }));
     compact.push(makeDropdown(box, 'Who', 'Situation', who, false,
       function () { return [state.who]; }, function (v) { state.who = v; update(); }));
@@ -1088,15 +1092,31 @@ var mapPanel = (function () {
 
   function update(push) { syncControls(); writeURL(push); render(); }
 
+  // GA4 (Ro, 1 Dec 2026): which categories people look for, so the dashboard can set demand against the businesses
+  // live in each one. One filter_category event each time a What category is turned on (not off), after the cards
+  // are filtered, with how it was chosen (chip, dropdown, hero or link) and how many experiences then matched
+  // (0 means they wanted something RealDays doesn't have with those filters). Only on the live site: window.gtag
+  // exists only there (see the Google Analytics block at the top).
+  function trackCats(before, method) {
+    if (typeof window.gtag !== 'function') return;
+    state.cat.filter(function (c) { return before.indexOf(c) === -1; }).forEach(function (c) {
+      window.gtag('event', 'filter_category', {
+        filter_category: c, filter_method: method, filter_results: shown,
+        filter_count: state.cat.length, page_path: location.pathname
+      });
+    });
+  }
+
   catChips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      var cat = chip.getAttribute('data-cat');
+      var cat = chip.getAttribute('data-cat'), before = state.cat.slice();
       if (!cat) state.cat = [];
       else {
         var i = state.cat.indexOf(cat);
         if (i === -1) state.cat.push(cat); else state.cat.splice(i, 1);
       }
       update();
+      trackCats(before, 'chip');
     });
   });
   subChips.forEach(function (chip) {
@@ -1143,10 +1163,12 @@ var mapPanel = (function () {
   // Hero search: sets the same filters, writes the URL and scrolls to the results.
   if (heroForm) heroForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    var before = state.cat.slice();
     state.cat = heroWhat && heroWhat.value ? [heroWhat.value] : [];
     state.region = heroWhere ? heroWhere.value : '';
     state.who = heroWho ? heroWho.value : '';
     update(true);
+    trackCats(before, 'hero');
     scrollToFilters();
     if (countEl) countEl.focus({ preventScroll: true });
   });
@@ -1205,6 +1227,7 @@ var mapPanel = (function () {
     setMap(state.map, false);
   }
   fromURL();
+  trackCats([], 'link');   // arrived with ?cat= (an ad or a shared link); not on back and forward
   window.addEventListener('popstate', fromURL);
 })();
 
