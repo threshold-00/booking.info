@@ -14,7 +14,8 @@
       "Bash(ls *)",
       "Bash(npx browser-sync *)",
       "Bash(lsof *)",
-      "Bash(open http://localhost:*)"
+      "Bash(open http://localhost:*)",
+      "mcp__Figma"
     ],
     "ask": [
       "Bash(git push)",
