@@ -15,7 +15,8 @@
       "Bash(npx browser-sync *)",
       "Bash(lsof *)",
       "Bash(open http://localhost:*)",
-      "mcp__Figma"
+      "mcp__Figma",
+      "mcp__claude-code-remote__add_repo"
     ],
     "ask": [
       "Bash(git push)",
