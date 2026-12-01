@@ -6,15 +6,15 @@
 <title>RealDays brand system: design system</title>
 <meta name="robots" content="noindex,nofollow" />
 <link rel="canonical" href="/design-system/" />
-<link rel="preload" href="/assets/fonts/neuehaas-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/assets/fonts/neuehaas-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/overusedgrotesk-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/overusedgrotesk-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="/assets/tokens.css?v=a24563fd" />
-<link rel="stylesheet" href="/assets/components.css?v=1b7a5662" />
+<link rel="stylesheet" href="/assets/tokens.css?v=e4b2b052" />
+<link rel="stylesheet" href="/assets/components.css?v=75324461" />
 <link rel="stylesheet" href="/design-system/brand.css" />
 <style>
-  @font-face{font-family:'Neue Haas';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/neuehaas-400.woff2') format('woff2')}
-  @font-face{font-family:'Neue Haas';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/neuehaas-600.woff2') format('woff2')}
+  @font-face{font-family:'Overused Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/overusedgrotesk-400.woff2') format('woff2')}
+  @font-face{font-family:'Overused Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/overusedgrotesk-600.woff2') format('woff2')}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--paper)}
   body{font-family:var(--display);color:var(--ink);font-size:16px;line-height:1.5}
@@ -148,7 +148,7 @@
       </div>
 
       <h3 class="t-title">Type scale</h3>
-      <p class="ds-section__intro">One scale on every page (Ro, 20 Nov 2026): seven sizes, each with one job, and nothing else. Leading opens up as text gets smaller. Neue Haas is a display cut and sits tight at small sizes, so its tracking is a touch positive and never negative (Ro: headings looked tight). Neue Haas has only a 400 and a 600 face: a weight of 500 falls back to 400. Chivo Mono is the only mono and it is always uppercase, weight 400. Use the tokens or the .t-* classes; never type a px size. At most three sizes on one screen (design principles, section 3).</p>
+      <p class="ds-section__intro">One scale on every page (Ro, 20 Nov 2026): seven sizes, each with one job, and nothing else. Leading opens up as text gets smaller. Its tracking is a touch positive and never negative (Ro: headings looked tight). The site loads only the 400 and 600 faces of Overused Grotesk: a weight of 500 falls back to 400. Chivo Mono is the only mono and it is always uppercase, weight 400. Use the tokens or the .t-* classes; never type a px size. At most three sizes on one screen (design principles, section 3).</p>
       <div style="margin-bottom:var(--s-7);">
         <div class="ds-specimen"><div class="ds-specimen__meta">--t-display &middot; .t-display<br />40&ndash;72px &middot; lh 1.15 (--lh-display) &middot; ls .01em (--ls-heading) &middot; 600<br />The homepage and /last-minute/ hero headings only</div><div class="t-display">Something you'll actually remember doing.</div></div>
         <div class="ds-specimen"><div class="ds-specimen__meta">--t-headline &middot; .t-headline<br />28&ndash;44px &middot; lh 1.2 (--lh-heading) &middot; ls .01em &middot; 600<br />Page titles (h1) and the big section headings on /for-business/ and /last-minute/</div><div class="t-headline">Make a stool you'll keep for life, in the Indigo Valley</div></div>
@@ -160,7 +160,7 @@
       </div>
 
       <h3 class="t-title">The 12px mono specimen, large and real size</h3>
-      <p class="ds-section__intro">Same string, same markup, two sizes: Chivo Mono 400, uppercase, tracking .08em (0.96px at 12px). Short labels only; anything that runs past about six words is Neue Haas in sentence case.</p>
+      <p class="ds-section__intro">Same string, same markup, two sizes: Chivo Mono 400, uppercase, tracking .08em (0.96px at 12px). Short labels only; anything that runs past about six words is Overused Grotesk in sentence case.</p>
       <span class="ds-mono-zoom">CHECK DATES WITH SALTY COWBOY</span>
       <span class="ds-mono-real" style="font-family:var(--mono);text-transform:uppercase;letter-spacing:var(--ls-label);">CHECK DATES WITH SALTY COWBOY</span>
 
@@ -277,7 +277,7 @@
     <section class="ds-section" id="components">
       <div class="ds-index"><span class="index">[03]</span><h2>Components</h2></div>
       <p class="ds-section__intro">Every interactive component in default, hover (pinned with .is-hover), focus-visible, active and disabled states, plus loading where relevant. Mirrors the live body.rd layer; where this page and the live styles.css disagree, live wins.</p>
-      <p class="ds-section__intro">Rules (22 and 23 Oct 2026). Buttons, chips and selects are 40px and square; a ::before inset makes up the 44px tap target. Text is at least 12px. Chivo Mono caps are for short labels only, under about six words: labels, tags, prices, buttons and the hero subtext. Anything that runs to more than one line is Neue Haas in sentence case. Selects that open the phone's own picker keep 16px text, or iOS zooms in.</p>
+      <p class="ds-section__intro">Rules (22 and 23 Oct 2026). Buttons, chips and selects are 40px and square; a ::before inset makes up the 44px tap target. Text is at least 12px. Chivo Mono caps are for short labels only, under about six words: labels, tags, prices, buttons and the hero subtext. Anything that runs to more than one line is Overused Grotesk in sentence case. Selects that open the phone's own picker keep 16px text, or iOS zooms in.</p>
 
       <h3 class="t-title">Buttons</h3>
       <p class="ds-section__intro">.btn and .btn--primary (ink fill), .btn--secondary (outlined) and .btn--on-dark (paper on ink). 40px, 1px ink border, padding 2px 16px 0 calc(16px + .08em), radius 0, Chivo Mono 12px, line-height 1, .08em, uppercase, weight 400. Hover is --color-hover-dark on ink fills and --color-hover on outlined buttons. The old round sign-up button is retired; it is now a square "Get listed", 44px high and 116px wide at least (see Contact block).</p>
@@ -313,7 +313,7 @@
       </div>
 
       <h3 class="t-title">Header and nav</h3>
-      <p class="ds-section__intro">.site-header is sticky at z 20, paper at 92% with an 8px backdrop blur and a 1px --line bottom border. The logo sits on the container's left edge: Neue Haas 600, 22px on a 36px line, -.01em (plain text "RealDays." for now, see Wordmark and favicon). #siteNav is right-aligned (margin-left:auto) and never wraps: links are mono 400, 12px on an 18px line, uppercase, .96px tracking, 30px apart, ink-3. A 1px underline marks the active page and the hover; it is transparent when inactive so the height never changes. There is no currency picker: prices are in Australian dollars only (Ro, 15 Nov 2026). Under 641px the nav collapses to the burger (resize to see; the example's burger does not open, see Mobile menu).</p>
+      <p class="ds-section__intro">.site-header is sticky at z 20, paper at 92% with an 8px backdrop blur and a 1px --line bottom border. The logo sits on the container's left edge: Overused Grotesk 600, 22px on a 36px line, -.01em (plain text "RealDays." for now, see Wordmark and favicon). #siteNav is right-aligned (margin-left:auto) and never wraps: links are mono 400, 12px on an 18px line, uppercase, .96px tracking, 30px apart, ink-3. A 1px underline marks the active page and the hover; it is transparent when inactive so the height never changes. There is no currency picker: prices are in Australian dollars only (Ro, 15 Nov 2026). Under 641px the nav collapses to the burger (resize to see; the example's burger does not open, see Mobile menu).</p>
       <header class="site-header ds-header-demo" style="position:static;margin-bottom:var(--s-6);border:var(--bw) solid var(--line);">
         <div class="bar">
           <a href="#" class="logo">RealDays.</a>
@@ -550,7 +550,7 @@
       </div>
 
       <h3 class="t-title">Cards</h3>
-      <p class="ds-section__intro">One shell for experiences and businesses (.card inside .card-grid). Anatomy, in order: the photo (.card__media, 211:158, square under 768px, scales to 1.03 on hover unless reduced motion), then .card__body at 16px padding (12px under 768): .card__tag holding the .tag, which reads "Pending..." on cards for businesses whose listing is not live yet (live listings and Salty Cowboy carry no tag; it read "Demo" until 26 Oct 2026); .card__title (17px, 600, line-height 1.25, two lines of height kept); .card__loc (Neue Haas 14px, ink-3, e.g. "90 min &middot; Salty Seas Surf School &middot; Victoria"; cards carry no description line since 9 Nov 2026, Ro); and the price row (.card__meta.card__row, pinned to the bottom with a hairline above it) holding .card__price (14px, 600, left-aligned, "From $180 AUD"). The border is 1px --line, paper fill, ink on hover. On live .card__meta is the name of the price row, not a category line. On live the whole card is the link (a.card.sc-card); this library draws it as article.card with a .card__link overlay. Greyed (since 26 Oct 2026): in the homepage's "New experiences loading..." grid, a Pending card (one that links to a /demo/b/ page and has no data-live) sits at opacity .55 and grayscale 1, going to .85 and grayscale .4 on hover or focus, over --dur. The empty state is .card--empty: a solid border, panel photo, ink-3 text, for a spot waiting to be filled.</p>
+      <p class="ds-section__intro">One shell for experiences and businesses (.card inside .card-grid). Anatomy, in order: the photo (.card__media, 211:158, square under 768px, scales to 1.03 on hover unless reduced motion), then .card__body at 16px padding (12px under 768): .card__tag holding the .tag, which reads "Pending..." on cards for businesses whose listing is not live yet (live listings and Salty Cowboy carry no tag; it read "Demo" until 26 Oct 2026); .card__title (17px, 600, line-height 1.25, two lines of height kept); .card__loc (Overused Grotesk 14px, ink-3, e.g. "90 min &middot; Salty Seas Surf School &middot; Victoria"; cards carry no description line since 9 Nov 2026, Ro); and the price row (.card__meta.card__row, pinned to the bottom with a hairline above it) holding .card__price (14px, 600, left-aligned, "From $180 AUD"). The border is 1px --line, paper fill, ink on hover. On live .card__meta is the name of the price row, not a category line. On live the whole card is the link (a.card.sc-card); this library draws it as article.card with a .card__link overlay. Greyed (since 26 Oct 2026): in the homepage's "New experiences loading..." grid, a Pending card (one that links to a /demo/b/ page and has no data-live) sits at opacity .55 and grayscale 1, going to .85 and grayscale .4 on hover or focus, over --dur. The empty state is .card--empty: a solid border, panel photo, ink-3 text, for a spot waiting to be filled.</p>
       <div class="ds-grid" style="margin-bottom:var(--s-6);grid-template-columns:repeat(auto-fill,minmax(211px,1fr));">
         <article class="card ds-greyed">
           <a class="card__link" href="#" aria-label="Demo: Private surf lesson at Inverloch Surf Beach, Salty Seas Surf School"></a>
@@ -620,7 +620,7 @@
       </div>
 
       <h3 class="t-title">FAQ</h3>
-      <p class="ds-section__intro">.faq-list (border-top 1px --line) holding .faq-item native details: 24px above and below each item, the summary in Neue Haas 17px / 400 / line-height 1.3, a "+" (open: "&minus;") in a 16px mono column in ink-3, and the answer at 16px ink-2, 62ch at most.</p>
+      <p class="ds-section__intro">.faq-list (border-top 1px --line) holding .faq-item native details: 24px above and below each item, the summary in Overused Grotesk 17px / 400 / line-height 1.3, a "+" (open: "&minus;") in a 16px mono column in ink-3, and the answer at 16px ink-2, 62ch at most.</p>
       <p class="ds-section__intro">The questions below are from the live homepage FAQ. Pricing questions belong only in the /for-business/ FAQ ("What does it cost?"), never in a customer FAQ.</p>
       <div class="faq-list" style="margin-bottom:var(--s-6);">
         <details class="faq-item" open><summary>Do I need an account to book?</summary><p>No. Pick a date on the experience page and send a booking request with your name and email. The business confirms within 24 hours, and we email you either way. A few businesses take bookings on WhatsApp instead.</p></details>
@@ -628,7 +628,7 @@
       </div>
 
       <h3 class="t-title">Hero photo</h3>
-      <p class="ds-section__intro">.hero-photo is the homepage hero (#top) only: a full-bleed looping video over a still poster (a portrait cut under 641px; it stays on the still under reduced motion), a scrim, the h1 at --t-display (40 to 72px) in Neue Haas 600 at line-height 1.18 and .01em, .hero-sub in mono caps at --t-label, then the hero search panel. /for-business/ does not use it: see Business hero below. The video's "Pause video" / "Play video" (.hero-pause) sits bottom-right: 12px mono caps, 65% paper, a 1px underline, a 44px tap area. Live sets .hero-pause tracking at .1em, not the .08em of the label scale. .hero-credit (a photo credit in the same spot) is still in the CSS but no live page uses it now. Vertically centred below 640px (resize to see). The example uses a still photo in place of the video.</p>
+      <p class="ds-section__intro">.hero-photo is the homepage hero (#top) only: a full-bleed looping video over a still poster (a portrait cut under 641px; it stays on the still under reduced motion), a scrim, the h1 at --t-display (40 to 72px) in Overused Grotesk 600 at line-height 1.18 and .01em, .hero-sub in mono caps at --t-label, then the hero search panel. /for-business/ does not use it: see Business hero below. The video's "Pause video" / "Play video" (.hero-pause) sits bottom-right: 12px mono caps, 65% paper, a 1px underline, a 44px tap area. Live sets .hero-pause tracking at .1em, not the .08em of the label scale. .hero-credit (a photo credit in the same spot) is still in the CSS but no live page uses it now. Vertically centred below 640px (resize to see). The example uses a still photo in place of the video.</p>
       <div class="hero-photo" style="min-height:280px;display:flex;align-items:center;justify-content:center;padding:var(--s-8) var(--gutter);margin-bottom:var(--s-6);">
         <picture>
           <source srcset="/assets/photos/coastline-2400.webp" type="image/webp" />
@@ -673,7 +673,7 @@
       </section>
 
       <h3 class="t-title">Notice bar</h3>
-      <p class="ds-section__intro">.notice-bar (#moreSoon on the homepage): a full-width bar fixed along the bottom at z 16, ink with paper text since 27 Oct 2026, a 1px ink top border and no shadow. Padding 16px above and 24px (plus the safe area) below. Everything is centred in one column, 8px apart: the line "We're still adding experiences, so there's more on the way. Stay tuned." then .notice-bar__ask, "Know someone that runs a cool experience?" with a small "Link them" .btn--on-dark (24px high, 12px side padding, a -10px -4px ::before for the tap area). Link them copies the /for-business/ address and swaps the bar to its second state (.notice-bar__state, #noticeDone): "Link copied to clipboard." (role status) with a Close button, which puts the first state back. The bar itself has no close button and shows on every load. app.js measures it, sets --notice-h and adds body.has-notice, which pads the page by that height so the footer is never hidden behind it and lifts the floating CTA to --notice-h plus 24px (16px at 820px and under). Note: the text is mono caps and runs to several lines on phones. That breaks the rule that multi-line copy is Neue Haas in sentence case, and it is shown here as live has it.</p>
+      <p class="ds-section__intro">.notice-bar (#moreSoon on the homepage): a full-width bar fixed along the bottom at z 16, ink with paper text since 27 Oct 2026, a 1px ink top border and no shadow. Padding 16px above and 24px (plus the safe area) below. Everything is centred in one column, 8px apart: the line "We're still adding experiences, so there's more on the way. Stay tuned." then .notice-bar__ask, "Know someone that runs a cool experience?" with a small "Link them" .btn--on-dark (24px high, 12px side padding, a -10px -4px ::before for the tap area). Link them copies the /for-business/ address and swaps the bar to its second state (.notice-bar__state, #noticeDone): "Link copied to clipboard." (role status) with a Close button, which puts the first state back. The bar itself has no close button and shows on every load. app.js measures it, sets --notice-h and adds body.has-notice, which pads the page by that height so the footer is never hidden behind it and lifts the floating CTA to --notice-h plus 24px (16px at 820px and under). Note: the text is mono caps and runs to several lines on phones. That breaks the rule that multi-line copy is Overused Grotesk in sentence case, and it is shown here as live has it.</p>
       <p class="label" style="margin:0 0 var(--s-2);">Default</p>
       <div class="notice-bar" style="position:static;margin-bottom:var(--s-4);" role="region" aria-label="More experiences on the way (example)">
         <div class="container notice-bar__in" style="padding-inline:var(--s-5);">
@@ -708,7 +708,7 @@
       </footer>
 
       <h3 class="t-title">Numbered list</h3>
-      <p class="ds-section__intro">.ambitions on /for-business/: an ordered list set in Neue Haas 600 at 0.8 of --t-headline. The numerals ("1." "2.") sit in a 1.1em column and are weight 600, so every item's text lines up.</p>
+      <p class="ds-section__intro">.ambitions on /for-business/: an ordered list set in Overused Grotesk 600 at 0.8 of --t-headline. The numerals ("1." "2.") sit in a 1.1em column and are weight 600, so every item's text lines up.</p>
       <ol class="ambitions" style="max-width:560px;margin-bottom:var(--s-6);">
         <li><span>Fill your empty slots. We bring new customers to your door, so quiet days become booked ones.</span></li>
         <li><span>Less admin, more doing. Bookings, messages and payments in one place, so you can spend your time with your customers, not your inbox.</span></li>
@@ -717,7 +717,7 @@
       <h3 class="t-title">Other live entries</h3>
       <p class="ds-section__intro">Short entries, with their live values.</p>
       <h4 class="t-title" style="margin:var(--s-5) 0 var(--s-2);">.mobile-sticky-bar</h4>
-      <p class="ds-section__intro">Up to 820px, on experience pages and /for-business/. Fixed to the bottom at z 40, paper with a 1px --line top border and --shadow-bar, shown once the hero is out of view and hidden near the target. The button is 48px, Neue Haas 600 sentence case at --t-title. The dark variant (/for-business/) is ink with a full-width button. Shown in place, not fixed.</p>
+      <p class="ds-section__intro">Up to 820px, on experience pages and /for-business/. Fixed to the bottom at z 40, paper with a 1px --line top border and --shadow-bar, shown once the hero is out of view and hidden near the target. The button is 48px, Overused Grotesk 600 sentence case at --t-title. The dark variant (/for-business/) is ink with a full-width button. Shown in place, not fixed.</p>
       <div class="ds-states" style="margin-bottom:var(--s-5);">
         <div><span class="ds-state-label">With a price (experience pages)</span>
           <div class="mobile-sticky-bar" style="max-width:375px;">
@@ -755,7 +755,7 @@
       <div class="view-tabs" role="tablist" aria-label="View (example)" style="margin-bottom:var(--s-6);"><button type="button" class="view-tab" role="tab" aria-selected="true" tabindex="0"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg>Grid</button><button type="button" class="view-tab" role="tab" aria-selected="false" tabindex="-1"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 15s5-5.1 5-8.6A5 5 0 0 0 3 6.4C3 9.9 8 15 8 15z"/><circle cx="8" cy="6.4" r="1.8"/></svg>Map</button><span class="view-tabs__line" aria-hidden="true" style="width:55px;"></span></div>
 
       <h3 class="t-title">Mobile menu</h3>
-      <p class="ds-section__intro">Under 641px the burger (.nav-toggle, 44px) opens .nav.is-open, a full-screen paper panel at z 19 that holds only .menu-panel (app.js builds it). Two groups, Explore (Browse experiences, FAQ) and For businesses (List your business, Talk to us). Each group has a 12px mono label (.menu-group__label, ink-3) over Neue Haas 22px links on 52px rows with a divider.</p>
+      <p class="ds-section__intro">Under 641px the burger (.nav-toggle, 44px) opens .nav.is-open, a full-screen paper panel at z 19 that holds only .menu-panel (app.js builds it). Two groups, Explore (Browse experiences, FAQ) and For businesses (List your business, Talk to us). Each group has a 12px mono label (.menu-group__label, ink-3) over Overused Grotesk 22px links on 52px rows with a divider.</p>
       <div class="menu-panel" style="max-width:390px;border:var(--bw) solid var(--line);margin-bottom:var(--s-6);">
         <div class="menu-group">
           <p class="menu-group__label" id="ds-menu-explore">Explore</p>
@@ -917,7 +917,7 @@
       </div>
 
       <h3 class="t-title">Page tabs</h3>
-      <p class="ds-section__intro">.page-nav on every experience page (Salty Cowboy, the demos and the live listings): a role="tablist" row under the gallery, sticky under the header at z 10, scrolling sideways with a 24px fade at the right edge and a 1px --line underneath. Tabs are Neue Haas 400 at --t-title, ink-2, 44px high, 28px apart; the selected tab is ink with a 2px ink underline. The tabs are Overview, Good to know, How booking works and The business, plus Getting there (added 27 Oct 2026) when the data file has page.getting_there: an intro, one block per place (name, address, notes, an "Open in Google Maps" link) and a list of general notes. The rules are in styles.css only; the example uses a stand-in copy of them, not sticky.</p>
+      <p class="ds-section__intro">.page-nav on every experience page (Salty Cowboy, the demos and the live listings): a role="tablist" row under the gallery, sticky under the header at z 10, scrolling sideways with a 24px fade at the right edge and a 1px --line underneath. Tabs are Overused Grotesk 400 at --t-title, ink-2, 44px high, 28px apart; the selected tab is ink with a 2px ink underline. The tabs are Overview, Good to know, How booking works and The business, plus Getting there (added 27 Oct 2026) when the data file has page.getting_there: an intro, one block per place (name, address, notes, an "Open in Google Maps" link) and a list of general notes. The rules are in styles.css only; the example uses a stand-in copy of them, not sticky.</p>
       <div class="page-nav" role="tablist" aria-label="On this page (example)" style="max-width:720px;margin-bottom:var(--s-6);">
         <button type="button" role="tab" aria-selected="true" tabindex="0">Overview</button>
         <button type="button" role="tab" aria-selected="false" tabindex="-1">Good to know</button>
@@ -927,7 +927,7 @@
       </div>
 
       <h3 class="t-title">Key facts</h3>
-      <p class="ds-section__intro">#keyFacts, a dl.know-details under the Overview copy, headed "Key facts" (h3), on listings open to crawlers only (31 Oct 2026: Indigo Woodworks, Peachy Keen Ceramics, Suigeneris Atelier and Aysha Hansen). Built by tools/listing-record.mjs from the data file's record section, one record per experience, so the page, the JSON-LD and experiences.json say the same thing. The lines, in order, each only when it has a confirmed value: Price, Duration, Days and times, Group size, Private groups, Location, Run by, Experience, Minimum age, Skill level, What to bring, Book ahead, Cancellation, Weather, Booking, then Last checked (the date and what it was checked against). A fact nobody has confirmed stays null and the line is left out; there are no [TO CONFIRM] lines on an open page. Each line is a dt in 12px mono caps, weight 500, .1em, ink, 4px above a dd in Neue Haas at --t-body, line-height 1.6, in body ink (--text-info, see Info text); the lines are 16px apart and 35em wide at most. The same dl style carries the Good to know details. The example shows some of the lines from the live Indigo Woodworks milking stool page as checked on 31 Oct 2026.</p>
+      <p class="ds-section__intro">#keyFacts, a dl.know-details under the Overview copy, headed "Key facts" (h3), on listings open to crawlers only (31 Oct 2026: Indigo Woodworks, Peachy Keen Ceramics, Suigeneris Atelier and Aysha Hansen). Built by tools/listing-record.mjs from the data file's record section, one record per experience, so the page, the JSON-LD and experiences.json say the same thing. The lines, in order, each only when it has a confirmed value: Price, Duration, Days and times, Group size, Private groups, Location, Run by, Experience, Minimum age, Skill level, What to bring, Book ahead, Cancellation, Weather, Booking, then Last checked (the date and what it was checked against). A fact nobody has confirmed stays null and the line is left out; there are no [TO CONFIRM] lines on an open page. Each line is a dt in 12px mono caps, weight 500, .1em, ink, 4px above a dd in Overused Grotesk at --t-body, line-height 1.6, in body ink (--text-info, see Info text); the lines are 16px apart and 35em wide at most. The same dl style carries the Good to know details. The example shows some of the lines from the live Indigo Woodworks milking stool page as checked on 31 Oct 2026.</p>
       <div class="detail-content" style="margin-bottom:var(--s-6);">
         <h3 style="margin-top:0;">Key facts</h3>
         <dl class="know-details">
@@ -942,7 +942,7 @@
       </div>
 
       <h3 class="t-title">Photo placeholder</h3>
-      <p class="ds-section__intro">.photo-placeholder: same box and aspect ratio as the photo slot, until a business gives written permission for its own photos. Business name in Neue Haas 600, "Photos coming soon" in mono caps, plus the Demo pill.</p>
+      <p class="ds-section__intro">.photo-placeholder: same box and aspect ratio as the photo slot, until a business gives written permission for its own photos. Business name in Overused Grotesk 600, "Photos coming soon" in mono caps, plus the Demo pill.</p>
       <div class="photo-placeholder" role="img" aria-label="Photos coming soon" style="max-width:640px;">
         <span class="photo-placeholder__name">Business name</span>
         <span class="photo-placeholder__label">Photos coming soon</span>
@@ -993,7 +993,7 @@
 
       <h3 class="t-title">Wordmark and favicon</h3>
       <p class="label" style="margin:0 0 var(--s-3);">Decided, not live yet</p>
-      <p class="ds-section__intro">Ro chose a handwritten marker wordmark (Permanent Marker as the stand-in) and the plain Permanent Marker R favicon (W1). Live still has a plain Neue Haas "RealDays." for the logo and a blocky R for the favicon. The exported files are not in this checkout, so the boxes below are placeholders. The chosen assets go here, crisp and not pixelated, with the favicon legible at 16px. Do not change the live logo or favicon until the files are supplied.</p>
+      <p class="ds-section__intro">Ro chose a handwritten marker wordmark (Permanent Marker as the stand-in) and the plain Permanent Marker R favicon (W1). Live still has a plain Overused Grotesk "RealDays." for the logo and a blocky R for the favicon. The exported files are not in this checkout, so the boxes below are placeholders. The chosen assets go here, crisp and not pixelated, with the favicon legible at 16px. Do not change the live logo or favicon until the files are supplied.</p>
       <div class="ds-states" style="margin-bottom:var(--s-6);grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
         <div><span class="ds-state-label">Wordmark (placeholder)</span><div class="ds-placeholder" style="height:96px;">Wordmark file not supplied yet</div></div>
         <div><span class="ds-state-label">Favicon R at 64, 32 and 16px (placeholder)</span><div class="ds-placeholder" style="height:96px;">Favicon file not supplied yet</div></div>

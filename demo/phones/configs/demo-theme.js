@@ -36,7 +36,7 @@ const DEMO_THEME = {
     loadingRing: "rgba(243,242,238,0.18)"
   },
   fonts: {
-    display: "'Neue Haas Grotesk Display Pro', 'Neue Haas Grotesk', 'Helvetica Neue', Helvetica, sans-serif",
+    display: "'Overused Grotesk', 'Helvetica Neue', Helvetica, sans-serif",
     body: "'Chivo Mono', monospace",
     mono: "'IBM Plex Mono', monospace",
     href: "https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&display=swap"

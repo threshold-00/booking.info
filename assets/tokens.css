@@ -1,9 +1,9 @@
 /* RealDays design tokens. Mirrors the :root tokens in styles.css. Update both together.
-   Last synced on 20 Nov 2026 (one type scale for every page, Ro). */
+   Last synced on 1 Dec 2026 (Overused Grotesk replaces Neue Haas everywhere, Ro). */
 :root{
-  /* 4.1 fonts. Chivo Mono is the only mono; all mono text is uppercase. Neue Haas has
-     400 and 600 only (no 500 face: a 500 falls back to 400). */
-  --display:'Neue Haas','Helvetica Neue',Arial,sans-serif;
+  /* 4.1 fonts. Chivo Mono is the only mono; all mono text is uppercase. The site loads
+     Overused Grotesk 400 and 600 only (no 500 face: a 500 falls back to 400). */
+  --display:'Overused Grotesk','Helvetica Neue',Arial,sans-serif;
   --mono:'Chivo Mono',ui-monospace,monospace;
   --font-body:var(--display);
   --w-regular:400;--w-strong:600;--w-mono:400;
@@ -21,7 +21,7 @@
   /* Leading opens up as text gets smaller. --lh-tight is the old name for the display leading. */
   --lh-display:1.15;--lh-heading:1.2;--lh-title:1.3;--lh-body:1.6;--lh-small:1.5;--lh-label:1.4;--lh-tight:var(--lh-display);
 
-  /* 4.3 letter-spacing. Neue Haas is a display cut and sits tight at small sizes: a touch
+  /* 4.3 letter-spacing. Tracking is a touch
      positive, never negative (Ro, 20 Nov 2026: headings looked tight). Mono labels .08em. */
   --ls-heading:.01em;--ls-text:.01em;--ls-small:.02em;
   --ls-display:var(--ls-heading);
@@ -30,7 +30,7 @@
   --ls-title:var(--ls-text);
   --ls-mono:.08em;
   --ls-label:.08em;
-  --ls-blurb:.02em; /* retired for body text: multi-line copy is Neue Haas, sentence case (Ro, 22 Oct 2026) */
+  --ls-blurb:.02em; /* retired for body text: multi-line copy is Overused Grotesk, sentence case (Ro, 22 Oct 2026) */
 
   /* 4.4 colour */
   --ink:#17171a;--paper:#f3f2ee;--panel:#f7f6f3;
