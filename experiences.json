@@ -2,7 +2,7 @@
   "name": "RealDays experiences",
   "description": "Experiences listed on RealDays, run by the local people who started them. Null means not confirmed.",
   "url": "https://getrealdays.com/experiences.json",
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-12-02",
   "count": 12,
   "experiences": [
     {
@@ -220,13 +220,15 @@
     },
     {
       "id": "elizabeth-peddey/summer-cooking",
-      "name": "Mediterranean Summer Cooking, Wednesdays",
-      "summary": "Four weekly Mediterranean cooking classes in a small group, each ending with lunch at the table.",
-      "description": "Mediterranean Summer Cooking with Elizabeth Peddey, in her kitchen in Elwood, Melbourne. It's an intermediate program, for cooks who already know their way around a kitchen and want to be inspired. Four weekly hands-on classes on Wednesdays from 11am to 2pm, 11 November to 2 December 2026, in groups of 4 to 6. Book the 4-week block, which comes with an apron to keep, or single classes. Each class starts with a glass of wine and snacks, and ends at the table eating what the group has cooked. You take home the recipes. Elizabeth has a Master's in Gastronomy from Le Cordon Bleu and the University of Adelaide. For ages 18 and over, as wine is served.",
+      "name": "Southern Italian Regional Cooking, Wednesdays",
+      "summary": "A 4-week summer masterclass in Southern Italian regional cooking, in a small group, each class ending with lunch at the table.",
+      "description": "Southern Italian Regional Cooking with Elizabeth Peddey, in her kitchen in Elwood, Melbourne: a new 4-week summer masterclass, one of her intermediate courses, for cooks who already know their way around a kitchen and want to be inspired. Four weekly hands-on classes on Wednesdays from 11am to 2pm, 3 to 24 February 2027, in groups of 4 to 6, $1,150 for the course. It comes with an apron to keep, the recipes and course notes, a glass of wine and snacks on arrival, and each class ends at the table eating what the group has cooked. Elizabeth has a Master's in Gastronomy from Le Cordon Bleu and the University of Adelaide, and spends part of each year at her house in southern Italy. For ages 18 and over, as wine is served.",
       "category": "class",
       "tags": [
         "cooking",
         "cooking class",
+        "Italian",
+        "Southern Italian",
         "Mediterranean",
         "hands-on",
         "small groups",
@@ -247,16 +249,10 @@
       "location_precision": "suburb",
       "offers": [
         {
-          "label": "Mediterranean Summer Cooking, 4 Wednesdays",
+          "label": "Southern Italian Regional Cooking, 4 Wednesdays",
           "currency": "AUD",
           "unit": "person",
-          "amount": 720
-        },
-        {
-          "label": "Mediterranean Summer Cooking, single Wednesday class",
-          "currency": "AUD",
-          "unit": "person",
-          "amount": 185
+          "amount": 1150
         }
       ],
       "private_group_price": null,
@@ -266,8 +262,8 @@
       "private_bookings": "Private classes are a separate booking. Ask Elizabeth.",
       "duration_minutes": 180,
       "duration_days": null,
-      "duration_text": "3-hour classes, one a week for 4 weeks, or a single class",
-      "days_and_times": "Wednesdays 11am to 2pm, 11 November to 2 December 2026",
+      "duration_text": "3-hour classes, one a week for 4 weeks",
+      "days_and_times": "Wednesdays 11am to 2pm, 3 to 24 February 2027",
       "lead_time": null,
       "age_min": 18,
       "skill": "Intermediate. For cooks who already know their way around a kitchen; not ideal for absolute beginners.",
@@ -277,7 +273,7 @@
       "booking_mode": "click_out",
       "booking_note": "Book directly with Elizabeth by email or WhatsApp, from her website. She confirms your place and arranges payment.",
       "reviews": null,
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-02",
       "verified_against": "the business's own website",
       "url": "https://getrealdays.com/elizabeth-peddey/",
       "book_url": "https://elizabethpeddey.com.au/booking/?utm_source=realdays&utm_medium=listing&utm_campaign=elizabeth-peddey",
@@ -560,7 +556,7 @@
       "duration_minutes": 120,
       "duration_days": null,
       "duration_text": "2 hours",
-      "days_and_times": "Saturdays 10am to 12pm: 21 and 28 November, 5 and 12 December 2026",
+      "days_and_times": "Saturdays 10am to 12pm: 5 and 12 December 2026",
       "lead_time": null,
       "age_min": 8,
       "skill": "Beginner. No experience needed.",
