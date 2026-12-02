@@ -15,13 +15,31 @@
       "Bash(npx browser-sync *)",
       "Bash(lsof *)",
       "Bash(open http://localhost:*)",
-      "mcp__Figma"
+      "mcp__Figma",
+      "Bash(git show *)",
+      "Bash(git commit *)",
+      "Bash(git fetch *)",
+      "Bash(git pull --ff-only *)",
+      "Bash(git pull -q --ff-only *)",
+      "Bash(git stash list)",
+      "Bash(ffprobe *)",
+      "mcp__memory__memory_list",
+      "mcp__memory__memory_read",
+      "mcp__claude-code-remote__list_sessions",
+      "mcp__claude-code-remote__get_session",
+      "mcp__claude-code-remote__list_events",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__claude-code-remote__read_documentation",
+      "mcp__claude-code-remote__list_repos",
+      "mcp__claude-code-remote__archive_session",
+      "mcp__Gmail__search_threads",
+      "mcp__Gmail__get_thread",
+      "mcp__Google_Calendar__list_events",
+      "mcp__Google_Drive__search_files",
+      "mcp__Google_Drive__read_file_content",
+      "Bash(ffmpeg *)"
     ],
     "ask": [
-      "Bash(git push)",
-      "Bash(git push *)",
-      "Bash(git commit)",
-      "Bash(git commit *)",
       "Bash(kill *)",
       "Bash(xargs kill *)"
     ],
@@ -38,7 +56,9 @@
       "Bash(git clean -df *)",
       "Bash(git clean --force)",
       "Bash(git clean --force *)",
-      "Bash(sudo *)"
+      "Bash(sudo *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
     ]
   }
 }
