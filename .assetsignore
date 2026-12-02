@@ -4,3 +4,15 @@
 node_modules
 wrangler.jsonc
 .assetsignore
+# Never upload private or working files to the preview Worker (16 Nov 2026).
+workers
+briefs
+docs
+preview-local
+tools
+.dev.vars
+.test-webhook-secrets
+.DS_Store
+*.md
+*.tar.gz
+.gitignore
