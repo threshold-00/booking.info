@@ -1793,6 +1793,13 @@ var SPOT_PLACES_LEFT = true;
     }
     row.appendChild(price);
     body.appendChild(row);
+    // Staggered prices (Ro, 16 Nov 2026): the feed's price is the one in force now, and
+    // next_drop is a short line such as "Drops to $110 at 8am Sat" (null when no drop is to come).
+    if (s.next_drop) {
+      var drop = el('p', 'card__loc spot-drop', s.next_drop);
+      drop.style.cssText = 'text-align:right;margin-top:4px;';
+      body.appendChild(drop);
+    }
     a.appendChild(body);
     return a;
   }
