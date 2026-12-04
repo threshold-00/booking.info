@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="facebook-domain-verification" content="j9t60finxr5gzvf8meoi1mbrgpwsfx" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Last-minute spots at Melbourne classes, for less | RealDays</title>
+<title>Last-minute classes, workshops and adventures in Melbourne | RealDays</title>
 <meta name="description" content="Spare places at Melbourne classes, workshops and adventures this week, below the usual price. Join the last-minute list, or list a last-minute spot for your business." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,20 +13,20 @@
 <link rel="preload" href="/assets/fonts/overusedgrotesk-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="styles.css?v=853c6d23" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
-<link rel="preload" as="image" type="image/webp" imagesrcset="assets/photos/coastline-1440.webp 1440w, assets/photos/coastline-2400.webp 2400w, assets/photos/coastline-3456.webp 3456w" imagesizes="100vw" media="(min-width:821px)" />
-<link rel="preload" as="image" type="image/webp" imagesrcset="assets/photos/coastline-mobile-1080.webp 1080w, assets/photos/coastline-mobile-1620.webp 1620w" imagesizes="100vw" media="(max-width:820px)" />
+<link rel="preload" as="image" href="assets/video/hero-desktop-poster.jpg" media="(min-width:641px)" />
+<link rel="preload" as="image" href="assets/video/hero-mobile-poster.jpg" media="(max-width:640px)" />
 <link rel="canonical" href="https://getrealdays.com/" />
 <link rel="icon" href="assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RealDays" />
 <meta property="og:url" content="https://getrealdays.com/" />
-<meta property="og:title" content="Last-minute spots at Melbourne classes, for less | RealDays" />
+<meta property="og:title" content="Last-minute classes, workshops and adventures in Melbourne | RealDays" />
 <meta property="og:description" content="Spare places at Melbourne classes, workshops and adventures this week, below the usual price. One email a week when there are spots." />
 <meta property="og:image" content="https://getrealdays.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Last-minute spots at Melbourne classes, for less | RealDays" />
+<meta name="twitter:title" content="Last-minute classes, workshops and adventures in Melbourne | RealDays" />
 <meta name="twitter:description" content="Spare places at Melbourne classes, workshops and adventures this week, below the usual price. One email a week when there are spots." />
 <meta name="twitter:image" content="https://getrealdays.com/assets/og-image.png" />
 <script type="application/ld+json">
@@ -80,107 +80,188 @@
   ]
 }
 </script>
-<!-- The one-pager (Ro, 4 Dec 2026; redesigned the same day: "way more aspirational, take from the
-     earlier design of the homepage, add a video back"). Then "use static images instead of video,
-     ensure they're high res": the coastline photo up to 3456px). RealDays is a last-minute
-     discount spot for experiences in Melbourne, nothing else: the photo hero with the list sign-up, the live
-     spots row, three photo tiles, the business half as a photo band with the sign-up panel (the
-     old /for-business/ hero), a short FAQ. No business listings, gift cards or map. The business
-     offer ("free while we grow, a month's notice") stays in the business band only. -->
+<!-- The one-pager (Ro, 4 Dec 2026, third version: "an entirely above the fold experience... just
+     have the video that was playing before on the hero, and have one half of the hero say customer.
+     And when the user hovers over this side, they get the form to fill out to join the mailing list.
+     And then on the other side, say business"). RealDays is a last-minute discount spot for
+     experiences in Melbourne, nothing else. The hero is the whole job: the video, an aspirational
+     heading, and two halves that open their form on hover, focus or tap. Under it: the live spots
+     row (only when spots are live), "What is RealDays?" and the FAQ. The business offer ("free
+     while we grow, a month's notice") stays in the business half only. -->
 <style>
-  .op-nav{display:flex;align-items:center;gap:var(--s-4)}
+  .op-nav{display:flex;align-items:center;gap:var(--s-5)}
   .op-nav .navlink{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase}
 
-  /* Hero: the old homepage's full-screen hero (a high-res photo), with the list sign-up as one bar. */
-  #top .hero-inner{max-width:880px}
-  #top .hero-h1{margin-bottom:var(--s-4)}
-  #top .hero-sub{margin-bottom:var(--s-6)}
-  .join-bar{display:flex;gap:var(--s-2);max-width:560px;margin:0 auto;padding:var(--s-2);background:var(--paper);border-radius:6px;box-shadow:0 16px 48px rgba(0,0,0,.25)}
-  .rd .join-bar input{flex:1 1 auto;min-width:0;height:48px;min-height:48px;padding:0 var(--s-3);border:0;background:transparent;color:var(--ink);font-family:var(--display);font-size:var(--t-body)}
-  .rd .join-bar input::placeholder{color:var(--ink-3)}
-  .rd .join-bar .btn--primary{flex:none;height:48px;min-height:48px;padding-inline:var(--s-5)}
-  .hero-note{margin:var(--s-3) auto 0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--paper-2)}
-  .hero-note a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
-  #top .form-status{margin:var(--s-2) 0 0;font-weight:600;color:var(--paper)}
-  #top .form-status:empty{display:none}
-  .hero-biz{display:inline-block;margin-top:var(--s-7);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--paper-2);border-bottom:1px solid var(--line-ui-dark);padding-bottom:2px}
-  .hero-biz:hover{color:var(--paper);border-bottom-color:var(--paper)}
+  /* The hero fills the screen under the header: the video, the heading, two halves. */
+  .split-hero{position:relative;isolation:isolate;display:grid;grid-template-rows:1fr auto;min-height:calc(100svh - var(--header-h,73px));color:var(--paper);background:var(--ink);overflow:hidden}
+  .split-hero>picture img,.split-hero>video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+  .split-hero>video{opacity:0;transition:opacity .6s}
+  .split-hero>video.is-playing{opacity:1}
+  .split-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,23,26,.55) 0%,rgba(23,23,26,.35) 40%,rgba(23,23,26,.78) 100%)}
+  .split-hero__head{align-self:center;padding:var(--s-8) var(--gutter) var(--s-6);text-align:center}
+  .split-hero__head h1{margin:0 auto;max-width:16ch;font-size:var(--t-display);font-weight:600;line-height:var(--lh-display);letter-spacing:var(--ls-heading);text-wrap:balance;color:var(--paper)}
+  .split-hero__head p{margin:var(--s-4) auto 0;max-width:52ch;font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:var(--lh-label);color:var(--paper-2)}
+
+  .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border-top:1px solid var(--line-dark)}
+  .side{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s-4);padding:var(--s-6) var(--gutter);transition:background var(--dur) var(--ease-out)}
+  .side+.side{border-left:1px solid var(--line-dark)}
+  .side__toggle{display:grid;gap:var(--s-2);width:100%;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+  .side__label{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--paper-2)}
+  .side__title{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);font-family:var(--display);font-weight:600;font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance;color:var(--paper)}
+  .side__arrow{flex:none;width:28px;height:28px;transition:transform var(--dur) var(--ease-out)}
+  .side__toggle:focus-visible{outline:1px solid var(--focus-dark);outline-offset:var(--focus-offset)}
+  /* The panel: closed until the side is hovered, focused or opened by a tap. */
+  .side__panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out),visibility 0s linear var(--dur)}
+  .side__panel>div{min-height:0;overflow:hidden}
+  .side.is-open,.side:focus-within{background:rgba(23,23,26,.5)}
+  .side.is-open .side__panel,.side:focus-within .side__panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
+  .side.is-open .side__arrow,.side:focus-within .side__arrow{transform:rotate(90deg)}
+  @media (hover:hover) and (min-width:821px){
+    .side:hover{background:rgba(23,23,26,.5)}
+    .side:hover .side__panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
+    .side:hover .side__arrow{transform:rotate(90deg)}
+  }
+
+  .side__card{padding:var(--s-5);background:var(--paper);color:var(--ink)}
+  .side__card .label{color:var(--ink-2)}
+  .join-row{display:flex;gap:var(--s-2);margin-top:var(--s-2)}
+  .rd .side__card input{display:block;width:100%;min-width:0;height:48px;min-height:48px;padding:0 var(--s-3);border:var(--bw) solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:var(--t-body)}
+  .rd .side__card .btn--primary{flex:none;height:48px;min-height:48px;padding-inline:var(--s-5)}
+  .side__fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3)}
+  .side__fields label{display:grid;gap:var(--s-1)}
+  .side__note{margin:var(--s-3) 0 0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+  .side__note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .side__foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-4);flex-wrap:wrap}
+  .side__foot .side__note{margin:0}
+  .side__card .form-status{margin:var(--s-2) 0 0;font-weight:600;color:var(--ink)}
+  .side__card .form-status:empty{display:none}
+  .side__card .biz-signup__err{font-size:var(--t-small)}
+  .side__ticks{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);margin:0;padding:0;list-style:none;font-size:var(--t-small);color:var(--paper-2)}
+  .side__ticks li{display:flex;align-items:center;gap:var(--s-2)}
+  .side__ticks svg{flex:none;width:14px;height:14px}
+
+  .split-hero .hero-pause{top:var(--s-4);bottom:auto;right:var(--gutter)}
 
   .op-spots .rail{margin:0;padding-top:var(--section-y)}
 
-  /* Three photo tiles, one line each. */
-  .op-why h2,.op-faq h2{margin:0 0 var(--s-6);font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance}
-  .op-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap);margin:0;padding:0;list-style:none}
-  .op-tile img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--panel)}
-  .op-tile h3{margin:var(--s-4) 0 var(--s-1);font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
-  .op-tile p{margin:0;color:var(--ink-2)}
-
-  /* Business band: the old /for-business/ photo hero, copy left, sign-up panel right. */
-  #list{scroll-margin-top:var(--header-h,73px)}
-  #list h2{margin:0 0 var(--s-4);font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance;color:var(--paper)}
-  .op-ticks{display:grid;gap:var(--s-2);margin:0;padding:0;list-style:none;color:rgba(243,242,238,.86)}
-  .op-ticks li{display:flex;align-items:center;gap:var(--s-2)}
-  .op-ticks svg{flex:none;width:16px;height:16px}
-  #list .biz-signup__foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap}
-  #list .biz-signup__note{margin:0;font-size:var(--t-small);color:var(--ink-2)}
-  #list .biz-signup__note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  #list .form-status{margin:0;font-weight:600}
-  #list .form-status:empty{display:none}
+  /* What is RealDays: one centred block. */
+  .op-what{text-align:center}
+  .rd .op-what .eyebrow{justify-content:center}
+  .op-what h2{margin:0 auto var(--s-4);max-width:20ch;font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance}
+  .op-what p{margin:0 auto;max-width:56ch;font-size:var(--t-title);line-height:var(--lh-body);color:var(--ink-2)}
 
   .op-faq{border-top:var(--bw) solid var(--line)}
+  .op-faq h2{margin:0 0 var(--s-6);font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
   .op-faq .faq-list{margin-top:0}
   .op-faq__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--grid-gap)}
-  @media (max-width:1023px){.op-faq__grid{grid-template-columns:minmax(0,1fr)}}
 
-  @media (max-width:1023px){.op-tiles{grid-template-columns:minmax(0,1fr)}.op-tile{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s-4);align-items:center}.op-tile img{aspect-ratio:1}.op-tile h3{margin-top:0;font-size:var(--t-title)}}
+  @media (max-width:1023px){.op-faq__grid{grid-template-columns:minmax(0,1fr)}.side__fields{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:820px){
-    .op-nav .navlink{display:none}
-    .hero-biz{margin-top:var(--s-6)}
-    #list.biz-hero{padding-block:var(--s-7)}
-    #list .grid{row-gap:var(--s-6)}
+    .op-nav .navlink:first-child{display:none}
+    .split-hero__head{padding:var(--s-7) var(--gutter) var(--s-5)}
+    .sides{grid-template-columns:minmax(0,1fr)}
+    .side{padding:var(--s-5) var(--gutter)}
+    .side+.side{border-left:0;border-top:1px solid var(--line-dark)}
+    .side__arrow{width:24px;height:24px}
+    .side__card{padding:var(--s-4)}
+    .join-row{flex-direction:column}
+    .rd .side__card .btn--primary{width:100%}
+    .op-what p{font-size:var(--t-body)}
   }
-  @media (max-width:480px){
-    .join-bar{flex-direction:column}
-    .rd .join-bar .btn--primary{width:100%}
-  }
+  @media (prefers-reduced-motion:reduce){.side,.side__panel,.side__arrow,.split-hero>video{transition:none}}
 </style>
 </head>
 <body class="rd home">
 <div>
   <header class="site-header" style="position:sticky;top:0;background:var(--paper-glass);backdrop-filter:blur(8px);z-index:20;">
     <div class="bar" style="display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;">
-      <a href="#top" class="logo">RealDays.</a>
+      <a href="#hero" class="logo">RealDays.</a>
       <nav class="op-nav" aria-label="Main">
-        <a href="#join" class="navlink">Get last-minute spots</a>
-        <a href="#list" class="btn-ghost">List a spot</a>
+        <a href="#what" class="navlink">What is RealDays?</a>
+        <a href="#faq" class="navlink">Questions</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Customers: the photo hero and the last-minute list. form[data-subscribe] posts { email } to the booking service's
-         POST /subscribe. Keep the consent line word for word. -->
-    <section id="top" class="hero-photo">
+    <section id="hero" class="split-hero" aria-labelledby="heroTitle">
+      <!-- The old homepage's background video (app.js starts it; the still stays with reduced motion). -->
       <picture>
-        <source media="(max-width:820px)" srcset="assets/photos/coastline-mobile-1080.webp 1080w, assets/photos/coastline-mobile-1620.webp 1620w" sizes="100vw" type="image/webp" />
-        <source srcset="assets/photos/coastline-1440.webp 1440w, assets/photos/coastline-2400.webp 2400w, assets/photos/coastline-3456.webp 3456w" sizes="100vw" type="image/webp" />
-        <img src="assets/photos/coastline-2400.jpg" width="2400" height="1800" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" />
+        <source media="(max-width:640px)" srcset="assets/video/hero-mobile-poster.jpg" />
+        <img src="assets/video/hero-desktop-poster.jpg" width="1920" height="1080" alt="" aria-hidden="true" loading="eager" fetchpriority="high" />
       </picture>
-      <div aria-hidden="true" class="hero-scrim"></div>
-      <div class="hero-inner" id="join">
-        <h1 class="hero-h1 hero-h1--lg">Something you'll actually remember doing.</h1>
-        <p class="hero-sub label">Last-minute spots at Melbourne classes, for less</p>
-        <form class="join-form" data-subscribe action="https://api.getrealdays.com/subscribe" method="post">
-          <div class="join-bar">
-            <label class="sr-only" for="joinEmail">Your email</label>
-            <input id="joinEmail" type="email" name="email" autocomplete="email" placeholder="Your email" required />
-            <button type="submit" class="btn--primary">Join the list</button>
-          </div>
-          <p class="hero-note">One email a week with live spots. Unsubscribe any time. <a href="/privacy/#last-minute-list">Privacy</a></p>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-        <a class="hero-biz" href="#list">Run classes? List a last-minute spot</a>
+      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <source media="(max-width:640px)" src="assets/video/hero-mobile.mp4" type="video/mp4" />
+        <source src="assets/video/hero-desktop.mp4" type="video/mp4" />
+      </video>
+      <div class="split-hero__head">
+        <h1 id="heroTitle">The best days are the ones you didn't plan.</h1>
+        <p>Spare places at Melbourne classes, workshops and adventures. Last minute, for less.</p>
       </div>
+
+      <div class="sides">
+        <!-- Customers: the last-minute list. form[data-subscribe] posts { email } to the booking
+             service's POST /subscribe (app.js). Keep the consent line word for word. -->
+        <div class="side" id="join">
+          <button type="button" class="side__toggle" aria-expanded="false" aria-controls="joinPanel">
+            <span class="side__label">Say yes to something</span>
+            <span class="side__title">I'm looking for a little last-minute happiness<svg class="side__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+          <div class="side__panel" id="joinPanel">
+            <div>
+              <form class="side__card" data-subscribe action="https://api.getrealdays.com/subscribe" method="post">
+                <label class="label" for="joinEmail">Your email</label>
+                <div class="join-row">
+                  <input id="joinEmail" type="email" name="email" autocomplete="email" required />
+                  <button type="submit" class="btn--primary">Join the list</button>
+                </div>
+                <p class="side__note">One email a week with live spots. Unsubscribe any time. <a href="/privacy/#last-minute-list">Privacy</a></p>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+          <ul class="side__ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free to join</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>The usual price next to every spot</li>
+          </ul>
+        </div>
+
+        <!-- Businesses: list a last-minute spot. form[data-spots-signup] (app.js) posts to the
+             booking service's POST /auth/signup (spots: true, plan: 'lite') with the website, which
+             the dashboard reads to fill in the business's details. Fields carry data-field, not name,
+             so details never end up in a web address. -->
+        <div class="side" id="list">
+          <button type="button" class="side__toggle" aria-expanded="false" aria-controls="listPanel">
+            <span class="side__label">For businesses</span>
+            <span class="side__title">I run something great and have a spare place to fill<svg class="side__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+          <div class="side__panel" id="listPanel">
+            <div>
+              <form class="side__card" id="spots-signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate>
+                <div class="side__fields">
+                  <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
+                  <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
+                  <label><span class="label">Business name</span><input type="text" data-field="business_name" maxlength="80" autocomplete="organization" required /><small class="biz-signup__err" data-err="business_name"></small></label>
+                  <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
+                </div>
+                <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
+                <input type="hidden" name="spots" value="1" />
+                <input type="hidden" name="lite" value="1" />
+                <div class="side__foot">
+                  <p class="side__note">We fill in your details from your website. <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a></p>
+                  <button type="submit" class="btn--primary">List a spot</button>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+          <ul class="side__ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Stripe only if someone books</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free while we grow, a month's notice before any change</li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="hero-pause" id="heroPause" hidden>Pause video</button>
     </section>
 
     <!-- Live spots (Ro, 15 Nov 2026): app.js fills #railSpots from the booking service's
@@ -195,69 +276,14 @@
       </section>
     </div>
 
-    <!-- Photos: free Unsplash photos (Unsplash licence) in assets/img/last-minute/, from the old
-         /last-minute/ page. Swap in real class photos once businesses have live spots. -->
-    <section class="section op-why" id="how-it-works" aria-labelledby="whyTitle">
+    <section class="section op-what" id="what" aria-labelledby="whatTitle">
       <div class="container">
-        <p class="label eyebrow">The last-minute list</p>
-        <h2 id="whyTitle">Real classes. Spare places. Lower price.</h2>
-        <ul class="op-tiles">
-          <li class="op-tile">
-            <img src="assets/img/last-minute/price-painting-class.jpg" width="800" height="600" alt="Friends painting together around a table at a class" loading="lazy" decoding="async" />
-            <div><h3>Same class, lower price</h3><p>The usual price sits right next to it.</p></div>
-          </li>
-          <li class="op-tile">
-            <img src="assets/img/last-minute/owners-pottery-class.jpg" width="800" height="600" alt="A teacher helping a student at a pottery wheel" loading="lazy" decoding="async" />
-            <div><h3>Small and local</h3><p>Run by the people who started them.</p></div>
-          </li>
-          <li class="op-tile">
-            <img src="assets/img/last-minute/book-clay-class.jpg" width="800" height="600" alt="A woman shaping a clay bowl at a hand-building class" loading="lazy" decoding="async" />
-            <div><h3>Thursday, midday</h3><p>The week's spots in your inbox. No spots, no email.</p></div>
-          </li>
-        </ul>
+        <p class="label eyebrow">What is RealDays?</p>
+        <h2 id="whatTitle">A little serendipity, every Thursday</h2>
+        <p>Melbourne's small classes, workshops and adventures don't always fill. When a place opens up in the next week, the business posts it on RealDays below the usual price, and every Thursday we send the week's spots to the list. You find something you'd never have planned. They fill a place that would have sat empty.</p>
       </div>
     </section>
 
-    <!-- Businesses: list a last-minute spot. form[data-spots-signup] (app.js) posts to the booking
-         service's POST /auth/signup (spots: true, plan: 'lite') with the website, which the
-         dashboard reads to fill in the business's details. Fields carry data-field, not name, so
-         details never end up in a web address. Photo: the site's own pottery wheel photo. -->
-    <section id="list" class="biz-hero biz-hero--photo" aria-labelledby="listTitle">
-      <picture class="biz-hero__bg" aria-hidden="true">
-        <source media="(max-width:820px)" srcset="assets/photos/pottery-mobile-1080.webp 1080w, assets/photos/pottery-mobile-1620.webp 1620w" sizes="100vw" type="image/webp" />
-        <source srcset="assets/photos/pottery-1440.webp 1440w, assets/photos/pottery-2400.webp 2400w, assets/photos/pottery-3456.webp 3456w" sizes="100vw" type="image/webp" />
-        <img src="assets/photos/pottery-2400.jpg" alt="" width="2400" height="1091" loading="lazy" decoding="async" />
-      </picture>
-      <div class="container grid">
-        <div class="c-1-5 biz-hero__copy">
-          <p class="label eyebrow">For businesses</p>
-          <h2 id="listTitle">Got spare places this week?</h2>
-          <p class="biz-hero__lede">Post them as a last-minute spot. Paste your website link and we fill in the rest.</p>
-          <ul class="op-ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Set up Stripe only if someone books</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free while we grow, a month's notice before any change</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Keep your own website and booking tool</li>
-          </ul>
-        </div>
-        <form class="c-7-12 biz-signup" id="spots-signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate aria-labelledby="spotsSignupTitle">
-          <h3 class="biz-signup__title" id="spotsSignupTitle">List a last-minute spot</h3>
-          <div class="biz-signup__fields">
-            <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
-            <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
-            <label><span class="label">Business name</span><input type="text" data-field="business_name" maxlength="80" autocomplete="organization" required /><small class="biz-signup__err" data-err="business_name"></small></label>
-            <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
-          </div>
-          <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
-          <input type="hidden" name="spots" value="1" />
-          <input type="hidden" name="lite" value="1" />
-          <div class="biz-signup__foot">
-            <p class="biz-signup__note">No bank details to start. <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a></p>
-            <button type="submit" class="btn--primary">List a spot</button>
-          </div>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
     <section class="section op-faq" id="faq" aria-labelledby="faqTitle">
       <div class="container op-faq__grid">
         <div><h2 id="faqTitle">Questions</h2></div>
@@ -301,5 +327,27 @@
   </footer>
 </div>
 <script src="app.js?v=1055436d"></script>
+<script>
+// The two hero halves (Ro, 4 Dec 2026): hover opens a side's form on desktop (CSS); a tap or click
+// on its heading opens it everywhere, and opening one closes the other.
+(function () {
+  var sides = [].slice.call(document.querySelectorAll('.side'));
+  function set(side, open) {
+    side.classList.toggle('is-open', open);
+    side.querySelector('.side__toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  sides.forEach(function (side) {
+    side.querySelector('.side__toggle').addEventListener('click', function () {
+      var open = !side.classList.contains('is-open');
+      sides.forEach(function (s) { set(s, s === side && open); });
+      if (open) setTimeout(function () { var i = side.querySelector('input:not([tabindex="-1"]):not([type="hidden"])'); if (i) i.focus({ preventScroll: true }); }, 200);
+    });
+  });
+  // Links to #join or #list (old addresses) open that side.
+  function fromHash() { var s = document.getElementById(location.hash.slice(1)); if (s && s.classList.contains('side')) sides.forEach(function (x) { set(x, x === s); }); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>
