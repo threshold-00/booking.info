@@ -205,7 +205,11 @@ var exploreMap = (function () {
     { business: 'Suigeneris Atelier', emoji: '🧵', place: 'Mulgrave', region: 'mornington', lat: -37.9280, lng: 145.1740 }, // Mulgrave's centre: the studio address is private
     { business: 'Peachy Keen Ceramics', emoji: '🏺', place: 'Mount Eliza', region: 'mornington', lat: -38.1890, lng: 145.0920 },
     { business: 'Aysha Hansen', emoji: '🧴', place: 'Newtown, Geelong', region: 'mornington', lat: -38.1560, lng: 144.3370 },
-    { business: 'StudioMade by Darren McGinn', emoji: '🏺', place: 'Newtown, Geelong', region: 'mornington', lat: -38.1505, lng: 144.3295 } // Newtown, near Holyrood Ave: suburb level until confirmed
+    { business: 'StudioMade by Darren McGinn', emoji: '🏺', place: 'Newtown, Geelong', region: 'mornington', lat: -38.1505, lng: 144.3295 }, // Newtown, near Holyrood Ave: suburb level until confirmed
+    // Directory listings (Ro, 4 Dec 2026), written by the private repo's tools/build-directory-cards.mjs.
+    // directory-pins:start
+
+    // directory-pins:end
   ];
 
   // Activities per pin, from the cards in the results grid (each card is there once).
@@ -252,7 +256,7 @@ var exploreMap = (function () {
     var count;
     function go(n) {
       i = (n + list.length) % list.length;
-      var c = list[i], src = c.querySelector('.card__media picture') || c.querySelector('.card__media img');
+      var c = list[i], src = c.querySelector('.card__media picture') || c.querySelector('.card__media img') || c.querySelector('.card__media .nophoto');
       card.href = book.href = c.getAttribute('href');
       book.setAttribute('aria-label', 'Book now, ' + (c.getAttribute('data-title') || ''));
       card.setAttribute('aria-label', (c.getAttribute('data-title') || '') + ', ' + pin.business + ', ' + pin.place);
