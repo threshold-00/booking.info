@@ -102,7 +102,7 @@
   .split-hero__head h1{margin:0 auto;max-width:26ch;font-size:var(--t-display);font-weight:600;line-height:1.02;letter-spacing:var(--ls-heading);text-wrap:balance;color:var(--paper)}
   .split-hero__head p{margin:var(--s-4) auto 0;max-width:52ch;font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:var(--lh-label);color:var(--paper-2)}
 
-  .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border-top:1px solid var(--line)}
+  .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .side{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s-4);padding:var(--s-6) var(--gutter);background:var(--paper);color:var(--ink);transition:background var(--dur) var(--ease-out)}
   /* The halves sit on paper, ink text (Ro, 4 Dec 2026: "have this on a light bg"). */
   .side+.side{border-left:1px solid var(--line)}
@@ -117,6 +117,15 @@
   .side.is-open,.side:focus-within{background:var(--panel)}
   .side.is-open .side__panel,.side:focus-within .side__panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
   .side.is-open .side__arrow,.side:focus-within .side__arrow{transform:rotate(180deg)}
+  /* Desktop: an open half's form rises up from it, over the video, so the row never grows and the other
+     half never moves (Ro, 4 Dec 2026: "make the one that pops out pull up rather than change the other side"). */
+  @media (min-width:821px){
+    .side__panel{position:absolute;left:0;right:0;bottom:100%;z-index:2;background:var(--panel);padding:var(--s-5) var(--gutter) 0;border-top:1px solid var(--line)}
+    .side__panel .side__card{padding:0;border:0;background:transparent}
+    .side__fields{row-gap:var(--s-2)}
+    .side__foot{margin-top:var(--s-3)}
+    .split-hero__head{padding-bottom:calc(var(--s-9) + var(--s-8))}
+  }
   @media (hover:hover) and (min-width:821px){
     .side:hover{background:var(--panel)}
     .side:hover .side__panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
