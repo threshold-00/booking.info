@@ -36,19 +36,19 @@
           "label": "Barwon Heads, 15 minutes",
           "currency": "AUD",
           "unit": "person",
-          "amount": 310
+          "amount": 365
         },
         {
           "label": "Barwon Heads, 25 minutes",
           "currency": "AUD",
           "unit": "person",
-          "amount": 420
+          "amount": 495
         },
         {
           "label": "Barwon Heads, 35 minutes",
           "currency": "AUD",
           "unit": "person",
-          "amount": 595
+          "amount": 675
         },
         {
           "label": "Moorabbin, 15 minutes",
