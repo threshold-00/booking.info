@@ -4,30 +4,28 @@
 <meta charset="utf-8" />
 <meta name="facebook-domain-verification" content="j9t60finxr5gzvf8meoi1mbrgpwsfx" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Things to do in Victoria, Australia | RealDays</title>
-<meta name="description" content="Unique experiences run by the local people who started them. In Victoria, Australia." />
+<title>Last-minute spots at Melbourne classes, for less | RealDays</title>
+<meta name="description" content="Spare places at Melbourne classes, workshops and adventures this week, below the usual price. Join the last-minute list, or list a last-minute spot for your business." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="preload" href="/assets/fonts/overusedgrotesk-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/overusedgrotesk-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="styles.css?v=853c6d23" />
-<!-- Map tiles: connect early so "View on map" fills in faster. -->
-<link rel="preconnect" href="https://tile.openstreetmap.org" />
-<link rel="stylesheet" href="assets/leaflet/leaflet.css" />
+<link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="canonical" href="https://getrealdays.com/" />
 <link rel="icon" href="assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RealDays" />
 <meta property="og:url" content="https://getrealdays.com/" />
-<meta property="og:title" content="Things to do in Victoria, Australia | RealDays" />
-<meta property="og:description" content="Unique experiences run by the local people who started them. In Victoria, Australia." />
+<meta property="og:title" content="Last-minute spots at Melbourne classes, for less | RealDays" />
+<meta property="og:description" content="Spare places at Melbourne classes, workshops and adventures this week, below the usual price. One email a week when there are spots." />
 <meta property="og:image" content="https://getrealdays.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Things to do in Victoria, Australia | RealDays" />
-<meta name="twitter:description" content="Unique experiences run by the local people who started them. In Victoria, Australia." />
+<meta name="twitter:title" content="Last-minute spots at Melbourne classes, for less | RealDays" />
+<meta name="twitter:description" content="Spare places at Melbourne classes, workshops and adventures this week, below the usual price. One email a week when there are spots." />
 <meta name="twitter:image" content="https://getrealdays.com/assets/og-image.png" />
 <script type="application/ld+json">
 {
@@ -37,23 +35,15 @@
       "@type": "Organization",
       "name": "RealDays",
       "url": "https://getrealdays.com/",
-      "logo": "https://getrealdays.com/assets/og-image.png"
+      "logo": "https://getrealdays.com/assets/og-image.png",
+      "areaServed": { "@type": "City", "name": "Melbourne" },
+      "sameAs": ["https://www.instagram.com/realdays.experiences/"]
     },
     {
       "@type": "WebSite",
       "name": "RealDays",
-      "url": "https://getrealdays.com/"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://getrealdays.com/"
-        }
-      ]
+      "url": "https://getrealdays.com/",
+      "description": "Last-minute discounted spots on experiences in Melbourne: classes, workshops and adventures."
     },
     {
       "@type": "FAQPage",
@@ -61,528 +51,244 @@
         {
           "@type": "Question",
           "name": "What is RealDays?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "RealDays is a directory of small, owner-run experiences, run by the local people who started them. You book each one on the business’s own website, and last-minute spots right here on RealDays. Every experience so far is in Victoria."
-          }
+          "acceptedAnswer": { "@type": "Answer", "text": "Last-minute spots on experiences in Melbourne. When a class, workshop or adventure has spare places in the next week, the business posts them here, usually below the usual price, and we send them to the list." }
         },
         {
           "@type": "Question",
-          "name": "What are last-minute spots?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Spare places in a class or session in the next week, posted by the business, often below their usual price. Each spot shows the price now, the usual price and how many places are left."
-          }
+          "name": "How do I book a spot?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tap the spot, add your name and email, and pay by card on Stripe's secure page. No account needed. Bookings close 2 hours before the start, and your confirmation has the business's contact details." }
         },
         {
           "@type": "Question",
-          "name": "How do I book a last-minute spot?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Tap the spot, add your name and email, and pay by card on Stripe's secure page. The price is locked when you pay. Your confirmation email has the business's mobile and email. Bookings close 2 hours before the start."
-          }
+          "name": "Can I cancel a spot?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Last-minute spots are final, so there's no refund if you cancel. If the business cancels, you get a full refund. Your rights under the Australian Consumer Law still apply." }
         },
         {
           "@type": "Question",
-          "name": "Can I cancel a last-minute spot?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Last-minute spots are final, so there's no refund if you cancel. If the business cancels, you get a full refund. Your rights under the Australian Consumer Law still apply."
-          }
+          "name": "What does listing a spot cost a business?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nothing while we grow. A booking carries only Stripe's card fee. We'll give at least a month's notice before any change." }
         },
         {
           "@type": "Question",
-          "name": "How do I hear about spots first?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Join the last-minute list. We send one email a week, on Thursdays at midday, and only when there are spots. Unsubscribe any time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need an account to book?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. You only need your name and email. Some experiences book on the business's own website, and their Book button takes you there."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How is this different from Viator or GetYourGuide?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Big travel sites list thousands of experiences. RealDays lists fewer on purpose, each run by the people who started it."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do businesses get listed on RealDays?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Businesses anywhere in Australia can get a free listing, or post last-minute spots, from our page for businesses."
-          }
+          "name": "Does a business need Stripe to start?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Post a spot with no bank details. You set up Stripe only when someone books, so you can get paid." }
         }
       ]
     }
   ]
 }
 </script>
+<!-- The one-pager (Ro, 4 Dec 2026): RealDays is a last-minute discount spot for experiences
+     in Melbourne, nothing else. One half for customers (join the last-minute list, the live
+     spots row), one half for businesses (list a last-minute spot). No business listings, no
+     gift cards, no map. The business offer ("free while we grow, a month's notice") stays in
+     the business half only. -->
+<style>
+  .op-head{position:sticky;top:0;z-index:20;background:var(--paper-glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:var(--bw) solid var(--line)}
+  .op-head__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);min-height:64px}
+  .op-head__links{display:flex;align-items:center;gap:var(--s-2)}
+  .op-head__links a:not(.btn-ghost){font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;padding:7px var(--s-2)}
+  .op-head__links a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* The two halves: customers on paper, businesses on the panel. Side by side from 1024px. */
+  .op-halves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--grid-gap);padding-block:var(--s-7) var(--s-8);align-items:stretch}
+  .op-half{display:flex;flex-direction:column;gap:var(--s-5);padding:var(--s-6);border:var(--bw) solid var(--line);scroll-margin-top:80px}
+  .op-half--biz{background:var(--panel)}
+  .op-half h1{margin:0;font-size:var(--t-display);font-weight:600;line-height:var(--lh-display);letter-spacing:var(--ls-heading);text-wrap:balance}
+  .op-half h2{margin:0;font-size:var(--t-headline);font-weight:600;line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance}
+  .op-half .eyebrow{margin:0}
+  .op-half .lede{margin:0;color:var(--ink-2);max-width:32em}
+  .op-form{display:grid;gap:var(--s-3)}
+  .op-form__row{display:flex;gap:var(--s-2)}
+  .rd .op-form input{flex:1 1 auto;min-width:0;width:100%;height:48px;min-height:48px;padding:0 var(--s-4);border:var(--bw) solid var(--ink);background:var(--paper);font-size:var(--t-body)}
+  .rd .op-form .btn--primary{flex:none;height:48px;min-height:48px;padding-inline:var(--s-5)}
+  .op-form label{display:grid;gap:var(--s-2)}
+  .op-form label .label{color:var(--ink-2)}
+  .op-form__note{margin:0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
+  .op-form__note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .op-form .form-status{margin:0;font-weight:600;color:var(--ink)}
+  .op-form .form-status:empty{display:none}
+  .op-form .biz-signup__err{font-size:var(--t-small)}
+  .op-form__pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3)}
+  .op-ticks{display:grid;gap:var(--s-2);margin:auto 0 0;padding:0;list-style:none;color:var(--ink-2)}
+  .op-ticks li{display:flex;align-items:baseline;gap:var(--s-2)}
+  .op-ticks svg{flex:none;width:16px;height:16px;align-self:center}
+
+  .op-spots .rail{margin:0;padding-bottom:var(--s-8)}
+
+  /* How it works: customers and businesses, side by side. */
+  .op-how{border-top:var(--bw) solid var(--line)}
+  .op-how__cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7) var(--grid-gap)}
+  .op-how h2{margin:0 0 var(--s-5);font-size:var(--t-subhead);line-height:var(--lh-heading)}
+  .op-steps{display:grid;gap:var(--s-5);margin:0;padding:0;list-style:none;counter-reset:step}
+  .op-steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s-3);align-items:start;counter-increment:step}
+  .op-steps li::before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;border:var(--bw) solid var(--ink);font-family:var(--mono);font-size:var(--t-label)}
+  .op-steps h3{margin:0 0 var(--s-1);font-size:var(--t-title);line-height:var(--lh-title)}
+  .op-steps p{margin:0;color:var(--ink-2)}
+
+  .op-faq{border-top:var(--bw) solid var(--line)}
+  .op-faq h2{margin:0;font-size:var(--t-subhead);line-height:var(--lh-heading)}
+
+  @media (max-width:1023px){
+    .op-halves,.op-how__cols{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:820px){
+    .op-head__in{min-height:56px}
+    .op-head__links .op-head__cust{display:none}
+    .op-halves{padding-block:var(--s-4) var(--s-6);row-gap:var(--s-4)}
+    .op-half{padding:var(--s-5) var(--s-4);gap:var(--s-4)}
+    .op-form__row{flex-direction:column}
+    .rd .op-form .btn--primary{width:100%}
+    .op-form__pair{grid-template-columns:minmax(0,1fr)}
+    .op-spots .rail{padding-bottom:var(--s-6)}
+  }
+</style>
 </head>
-<body class="rd home">
+<body class="rd">
 <div>
-  <header class="site-header" style="position:sticky;top:0;background:var(--paper-glass);backdrop-filter:blur(8px);z-index:20;">
-    <div class="bar" style="display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;">
-      <a href="#top" class="logo">RealDays.</a>
-      <nav class="nav" id="siteNav" aria-label="Main">
-        <a href="#browse" class="navlink">Browse experiences</a>
-        <a href="/last-minute/" class="navlink">Last-minute spots</a>
-        <a href="/for-business/" class="btn-ghost">For businesses</a>
+  <header class="op-head site-header">
+    <div class="container op-head__in">
+      <a href="/" class="logo">RealDays.</a>
+      <nav class="op-head__links" aria-label="On this page">
+        <a href="#join" class="op-head__cust">Get spots</a>
+        <a href="#list" class="btn-ghost">List a spot</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
-        <svg class="icon-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
-      </button>
     </div>
   </header>
 
-  <section id="top" class="hero-photo">
-    <!-- Looping background video (app.js starts it; it stays on the still with reduced motion). Portrait cut on phones. -->
-    <picture>
-      <source media="(max-width:640px)" srcset="assets/video/hero-mobile-poster.jpg" />
-      <img src="assets/video/hero-desktop-poster.jpg" width="1920" height="1080" alt="" aria-hidden="true" loading="eager" fetchpriority="high" />
-    </picture>
-    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-      <source media="(max-width:640px)" src="assets/video/hero-mobile.mp4" type="video/mp4" />
-      <source src="assets/video/hero-desktop.mp4" type="video/mp4" />
-    </video>
-    <div aria-hidden="true" class="hero-scrim"></div>
-    <div class="hero-inner">
-      <h1 class="hero-h1 hero-h1--lg">Something you'll actually remember doing.</h1>
-      <p class="hero-sub label">Unique experiences, run by the local people who started them.</p>
-    </div>
-    <a class="hero-scroll" href="#browse" aria-label="Scroll to experiences"><svg width="20" height="28" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v23M2 17l8 8 8-8"/></svg></a>
-    <button type="button" class="hero-pause" id="heroPause" hidden>Pause video</button>
-  </section>
+  <main id="main">
+    <div class="container op-halves">
+      <!-- Customers: the last-minute list. form[data-subscribe] posts { email } to the booking
+           service's POST /subscribe (app.js). Keep the consent line word for word. -->
+      <section class="op-half" id="join" aria-labelledby="joinTitle">
+        <p class="label eyebrow">Melbourne, last minute</p>
+        <h1 id="joinTitle">Last-minute spots at Melbourne classes, for less</h1>
+        <p class="lede">Spare places at classes, workshops and adventures this week, below the usual price. We email them to the list once a week.</p>
+        <form class="op-form" data-subscribe action="https://api.getrealdays.com/subscribe" method="post">
+          <label for="joinEmail"><span class="label">Your email</span></label>
+          <div class="op-form__row">
+            <input id="joinEmail" type="email" name="email" autocomplete="email" required />
+            <button type="submit" class="btn--primary">Join the list</button>
+          </div>
+          <p class="op-form__note">One email a week with live spots. Unsubscribe any time. <a href="/privacy/#last-minute-list">Privacy</a></p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="op-ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free to join</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>The usual price shown next to every spot</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Book by card, no account</li>
+        </ul>
+      </section>
 
-  
-    <section id="browse" class="rail-section" aria-label="Experiences">
-    <div class="filter-slot" id="filterSlot">
-    <div class="filter-nav" id="filterNav">
-      <div class="container">
-      <div class="fn-rows">
-        <div class="fn-row fn-row--top">
-          <div class="fn-group fn-what">
-            <span class="label fn-label" id="experienceLabel">What</span>
-            <div class="chip-list" id="chipRow" role="group" aria-labelledby="experienceLabel">
-              <button type="button" class="chip cat-chip" aria-pressed="true" data-cat="">Anything</button>
-              <button type="button" class="chip cat-chip" aria-pressed="false" data-cat="clay">Clay</button>
-              <button type="button" class="chip cat-chip" aria-pressed="false" data-cat="wood">Woodworks</button>
-              <button type="button" class="chip cat-chip" aria-pressed="false" data-cat="fashion">Fashion</button>
-              <button type="button" class="chip cat-chip" aria-pressed="false" data-cat="flying">Flying</button>
-              <button type="button" class="chip cat-chip" aria-pressed="false" data-cat="food">Food</button>
-            </div>
+      <!-- Businesses: list a last-minute spot. form[data-spots-signup] (app.js) posts to the
+           booking service's POST /auth/signup (spots: true, plan: 'lite') with the website,
+           which the dashboard reads to fill in the business's details. Fields carry
+           data-field, not name, so details never end up in a web address: without JavaScript
+           the button opens the booking service's own sign-up page. -->
+      <section class="op-half op-half--biz" id="list" aria-labelledby="listTitle">
+        <p class="label eyebrow">For businesses</p>
+        <h2 id="listTitle">List a last-minute spot</h2>
+        <p class="lede">Spare places this week? Paste your website link and we fill in your details from it. You add anything we missed, then post the spot.</p>
+        <form class="op-form" id="spots-signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate>
+          <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" maxlength="300" autocomplete="url" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
+          <label><span class="label">Business name</span><input type="text" data-field="business_name" maxlength="80" autocomplete="organization" required /><small class="biz-signup__err" data-err="business_name"></small></label>
+          <div class="op-form__pair">
+            <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
+            <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
           </div>
-          <div class="fn-group fn-who">
-            <span class="label fn-label" id="situationLabel">Situation</span>
-            <div class="chip-list" id="situationRow" role="group" aria-labelledby="situationLabel">
-              <button type="button" class="chip who-chip" aria-pressed="false" data-who="group" data-help="[3+ is a crowd]" aria-describedby="whoHelpGroup">Group</button>
-              <button type="button" class="chip who-chip" aria-pressed="false" data-who="duo" data-help="[Besties/Lovers/Situationship]" aria-describedby="whoHelpDuo">Duo</button>
-              <button type="button" class="chip who-chip" aria-pressed="false" data-who="solo" data-help="[You can do anything]" aria-describedby="whoHelpSolo">Solo</button>
-            </div>
-            <span class="sr-only" id="whoHelpGroup">3+ is a crowd</span><span class="sr-only" id="whoHelpDuo">Besties, lovers, situationship</span><span class="sr-only" id="whoHelpSolo">You can do anything</span>
-            <p class="label fn-help" id="situationHelp" aria-hidden="true"></p>
-          </div>
-        </div>
-        <div class="fn-row fn-row--bottom">
-          <button type="button" class="btn--secondary fn-filters" id="filtersBtn" aria-expanded="false" aria-controls="filterNav">Filters<span class="fn-filters__count" id="filtersCount"></span></button>
-          <div class="fn-group fn-where">
-            <label class="label fn-label" for="locationSelect" id="locationLabel">Where</label>
-            <span class="select-wrap fn-select"><select id="locationSelect" class="location-select pill-select"><option value="">Anywhere</option><option value="mornington">Victoria</option></select></span>
-          </div>
-          <div class="fn-group fn-long">
-            <label class="label fn-label" for="durationSelect" id="durationLabel">How long?</label>
-            <span class="select-wrap fn-select"><select id="durationSelect" class="location-select pill-select"><option value="">Don't mind</option><option value="1h">1 hour or less</option><option value="1-5h">1 to 5 hours</option><option value="full-day">Full day</option><option value="multi-day">Multi-day</option></select></span>
-          </div>
-          <div class="fn-group fn-sort">
-            <label class="sr-only" for="sortSelect" id="sortLabel">Sort by</label>
-            <span class="select-wrap fn-select"><select id="sortSelect" class="fn-text"><option value="recommended">Recommended</option></select></span>
-          </div>
-          <button type="button" class="fn-reset" id="resetFilters" disabled>[Reset]</button>
-          <button type="button" class="fn-map" id="mapToggle" aria-expanded="false" aria-controls="mapPanel"><span><span class="fn-map-label">View on </span>map</span><svg class="icon-arrow-ne" width="9" height="8" viewBox="0 0 8.76989 7.63636" aria-hidden="true" focusable="false" style="transform:rotate(-45deg)"><path d="M4.9517 7.63636L4.29545 6.98864L6.99716 4.28693H0V3.34943H6.99716L4.29545 0.65625L4.9517 0L8.76989 3.81818L4.9517 7.63636Z" fill="currentColor"/></svg></button>
-        </div>
-      </div>
-      </div>
-    </div>
+          <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
+          <input type="hidden" name="spots" value="1" />
+          <input type="hidden" name="lite" value="1" />
+          <button type="submit" class="btn--primary">List a spot</button>
+          <p class="op-form__note">No bank details to start. <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Already signed up? Log in</a></p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="op-ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Set up Stripe only if someone books</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free while we grow, a month's notice before any change</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Keep your own website and booking tool</li>
+        </ul>
+      </section>
     </div>
 
-    <div class="container section map-shift" id="browseResults">
-      <div id="browseRails">
-      <!-- Last-minute spots (Ro, 15 Nov 2026): filled by app.js from the booking service's /spots/live.json, shown only when a spot is live. -->
+    <!-- Live spots (Ro, 15 Nov 2026): app.js fills #railSpots from the booking service's
+         GET /spots/live.json and shows the row only when at least one spot is live. With none,
+         a failed fetch or no answer in 5 seconds it stays hidden. -->
+    <div class="container op-spots">
       <section class="rail" id="railSpotsSection" aria-labelledby="railSpotsTitle" hidden>
         <div class="rail-head">
-          <div><h2 class="section-title" id="railSpotsTitle">Last-minute spots</h2><p class="section-count label" id="railSpotsCount"></p></div>
+          <div><h2 class="section-title" id="railSpotsTitle">Spots right now</h2><p class="section-count label" id="railSpotsCount"></p></div>
           <a class="see-all" id="railSpotsAll" href="https://api.getrealdays.com/spots" hidden>See all</a>
         </div>
         <div class="card-grid" id="railSpots"></div>
       </section>
-      <!-- Last-minute discounts row (Ro, 25 Nov 2026, as on 23 Nov with Tamara's Kitchen): Dash Finishing
-           School's chocolate workshop card, no blurred placeholder cards. app.js hides it once the
-           live Last-minute spots rail above has spots. -->
-      <section class="rail" id="railSoonSection" aria-labelledby="railSoonTitle">
-        <div class="rail-head">
-          <div><h2 class="section-title" id="railSoonTitle">Last-minute discounts</h2><p class="section-count label"><a class="soon-link" href="/last-minute/">Get them first</a></p></div>
-        </div>
-        <div class="card-grid soon-grid">
-          <a class="card sc-card" href="/dash-finishing-school/" aria-label="Make your own handmade chocolates in Malvern, Dash Finishing School" data-duration="180">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/dash-finishing-school/card-bark-800.avif" /><img src="/assets/img/demo/dash-finishing-school/card-bark-800.webp" alt="Dark chocolate bark with almonds, broken into pieces and tied with string" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make your own handmade chocolates in Malvern</h3>
-            <p class="card__loc">3 hr &middot; Dash Finishing School &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$179 AUD</p></div>
-          </div>
-        </a>
-        </div>
-      </section>
-      <section class="rail" aria-labelledby="railLiveTitle">
-        <div class="rail-head">
-          <div><h2 class="section-title" id="railLiveTitle">New in Melbourne</h2><p class="section-count label">5 experiences</p></div>
-        </div>
-        <div class="card-grid" id="railLive">
-<a class="card sc-card" href="/elizabeth-peddey/" aria-label="Cook Southern Italian food over four Wednesdays, Elizabeth Peddey School of Cookery">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/elizabeth-peddey/class-800.avif" /><img src="/assets/img/demo/elizabeth-peddey/class-800.webp" alt="Students in green aprons preparing leafy greens together at a kitchen bench" width="800" height="533" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Cook Southern Italian food over four Wednesdays</h3>
-            <p class="card__loc">Wednesdays, 11am &middot; Elizabeth Peddey &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$1,150 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/elizabeth-peddey/tuesdays/" aria-label="Cook Southern Italian food over four Tuesdays, Elizabeth Peddey School of Cookery">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/elizabeth-peddey/dinner-800.avif" /><img src="/assets/img/demo/elizabeth-peddey/dinner-800.webp" alt="The class seated at a long table, sharing the dishes they cooked" width="800" height="533" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Cook Southern Italian food over four Tuesdays</h3>
-            <p class="card__loc">Tuesdays, 6pm &middot; Elizabeth Peddey &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$1,150 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/suigeneris-atelier/couple-pencil-case/" aria-label="Make leather pencil cases together, Suigeneris Atelier" data-duration="180">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/card-couple-pencil-case-800.avif" /><img src="/assets/img/demo/suigeneris-atelier/card-couple-pencil-case-800.webp" alt="Two people holding up the leather pencil cases they stitched, with their names stamped in gold" width="800" height="400" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make leather pencil cases together</h3>
-            <p class="card__loc">3 hr &middot; Suigeneris Atelier &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$120 AUD each</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/suigeneris-atelier/bakery-charm/" aria-label="Stitch a leather croissant or baguette charm, Suigeneris Atelier" data-duration="150">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/card-bakery-charm-800.avif" /><img src="/assets/img/demo/suigeneris-atelier/card-bakery-charm-800.webp" alt="A hand-stitched leather croissant charm on a gold clasp" width="783" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Stitch a leather croissant or baguette charm</h3>
-            <p class="card__loc">2.5 hr &middot; Suigeneris Atelier &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">From $123 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/suigeneris-atelier/card-holder/" aria-label="Hand-stitch a classic leather card holder, Suigeneris Atelier" data-duration="180">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/card-card-holder-800.avif" /><img src="/assets/img/demo/suigeneris-atelier/card-card-holder-800.webp" alt="A hand-stitched classic leather card holder" width="800" height="352" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Hand-stitch a classic leather card holder</h3>
-            <p class="card__loc">3 hr &middot; Suigeneris Atelier &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$120 AUD</p></div>
-          </div>
-        </a>
-        </div>
-      </section>
-
-      <section class="rail" aria-labelledby="railRegionalTitle">
-        <div class="rail-head">
-          <div><h2 class="section-title" id="railRegionalTitle">New in regional Victoria</h2><p class="section-count label">7 experiences</p></div>
-        </div>
-        <div class="card-grid" id="railRegional">
-<a class="card sc-card" href="/adventure-flight-co/" aria-label="Loop, roll and spin in a warbird over Melbourne, Adventure Flight Co" data-duration="15">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/adventure-flight-co/card-cockpit-800.avif" /><img src="/assets/img/demo/adventure-flight-co/card-cockpit-800.webp" alt="View from the back seat of a warbird, over the pilot's shoulder, with the Victorian coast far below" width="800" height="534" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Loop, roll and spin in a warbird over Melbourne</h3>
-            <p class="card__loc">15 to 35 min &middot; Adventure Flight Co &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">From $365 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/indigo-woodworks/milking-stool/" aria-label="Make a four-legged stool in a weekend, Indigo Woodworks" data-duration="960" data-days="2">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/indigo-woodworks/card-milking-stool-800.avif" /><img src="/assets/img/demo/indigo-woodworks/card-milking-stool-800.webp" alt="Stacks of round stool seats and a finished stool on the benches, with the workshop door open to paddocks and hills" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make a four-legged stool in a weekend</h3>
-            <p class="card__loc">2 days &middot; Indigo Woodworks &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">From $600 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/indigo-woodworks/perch-stool/" aria-label="Shape and turn a three-legged perch stool, Indigo Woodworks" data-title="Shape and turn a three-legged perch stool" data-business="Indigo Woodworks" data-region="mornington" data-cat="wood" data-situation="solo duo group" data-sort-aud="850" data-type="" data-rank="0" data-keywords="indigo woodworks woodworking course workshop stool furniture indigo valley yackandandah beechworth albury perch stool turning intermediate" data-duration="1440" data-days="3">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/indigo-woodworks/card-perch-stool-800.avif" /><img src="/assets/img/demo/indigo-woodworks/card-perch-stool-800.webp" alt="A tall three-legged stool with a stretcher underneath, on a workbench in the new workshop" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Shape and turn a three-legged perch stool</h3>
-            <p class="card__loc">3 days &middot; Indigo Woodworks &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">From $850 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/peachy-keen-ceramics/sunday-sessions/" aria-label="Sunday afternoon in a ceramics studio, Peachy Keen Ceramics" data-duration="120">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/peachy-keen-ceramics/card-slab-800.avif" /><img src="/assets/img/demo/peachy-keen-ceramics/card-slab-800.webp" alt="Hands lifting a rolled slab of clay at the workbench" width="800" height="534" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Sunday afternoon in a ceramics studio</h3>
-            <p class="card__loc">2 hr &middot; Peachy Keen Ceramics &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">$130 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/studiomade/" aria-label="Throw a cup on the pottery wheel in two hours, StudioMade by Darren McGinn">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/studiomade/wheel-800.avif" /><img src="/assets/img/demo/studiomade/wheel-800.webp" alt="Hands shaping a clay pot on the wheel with a rib tool" width="800" height="492" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Throw a cup on the pottery wheel in two hours</h3>
-            <p class="card__loc">2 hr &middot; StudioMade &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">$120 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/aysha-hansen/" aria-label="Make your own perfume in a Geelong atelier, Aysha Hansen" data-duration="120">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/aysha-hansen/card-workshop-800.avif" /><img src="/assets/img/demo/aysha-hansen/card-workshop-800.webp" alt="Aysha Hansen smelling a scent strip at the workshop table, with a guest in the foreground and rows of ingredient bottles beside her" width="800" height="599" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make your own perfume in a Geelong atelier</h3>
-            <p class="card__loc">2 hr &middot; Aysha Hansen &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">From $199 AUD</p></div>
-          </div>
-        </a>
-<a class="card sc-card" href="/peachy-keen-ceramics/ring-workshop/" aria-label="Carve your own ring, cast in sterling silver, Peachy Keen Ceramics" data-title="Carve your own ring, cast in sterling silver" data-business="Peachy Keen Ceramics" data-region="mornington" data-cat="" data-situation="solo duo group" data-sort-aud="280" data-type="" data-rank="0" data-keywords="peachy keen ceramics darling objects jewellery ring making lost wax casting silver gold bronze workshop mount eliza" data-duration="120">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/peachy-keen-ceramics/card-ring-800.avif" /><img src="/assets/img/demo/peachy-keen-ceramics/card-ring-800.webp" alt="A hand wearing a chunky carved ring with a flower design" width="800" height="534" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Carve your own ring, cast in sterling silver</h3>
-            <p class="card__loc">2 hr &middot; Peachy Keen Ceramics &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">$280 AUD</p></div>
-          </div>
-        </a>
-        </div>
-      </section>
-      </div>
-
-      <section class="results" aria-labelledby="allTitle">
-        <div class="rail-head">
-          <div><h2 class="section-title" id="allTitle">New experiences loading...</h2><p class="section-count label" id="browseCount"></p></div>
-          <!-- Grid / Map tabs: hidden while "View on map" is tried out (Ro to decide whether they come back). -->
-          <div class="view-tabs" role="tablist" aria-label="View" hidden>
-            <button type="button" class="view-tab" role="tab" id="tabGrid" aria-selected="true" tabindex="0">Grid</button>
-            <button type="button" class="view-tab" role="tab" id="tabMap" aria-selected="false" tabindex="-1">Map</button>
-          </div>
-        </div>
-        <p class="sr-only" id="browseStatus" aria-live="polite"></p>
-        <div id="browseEmpty" class="empty-state" hidden>
-          <p>No experiences match. Try another duration or location.</p>
-          <button type="button" id="clearFilters" class="link-btn">Clear filters</button>
-        </div>
-        <div class="card-grid" id="browseGrid" data-mobile-cap>
-        <a class="card sc-card" data-live href="/dash-finishing-school/" aria-label="Make your own handmade chocolates in Malvern, Dash Finishing School" data-title="Make your own handmade chocolates in Malvern" data-business="Dash Finishing School" data-region="mornington" data-cat="food" data-situation="solo duo group" data-sort-aud="179" data-type="" data-rank="0" data-keywords="dash finishing school chocolate making workshop class truffles tempering ganache bark christmas gift malvern melbourne" data-duration="180">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/dash-finishing-school/card-bark-800.avif" /><img src="/assets/img/demo/dash-finishing-school/card-bark-800.webp" alt="Dark chocolate bark with almonds, broken into pieces and tied with string" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make your own handmade chocolates in Malvern</h3>
-            <p class="card__loc">3 hr &middot; Dash Finishing School &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$179 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/elizabeth-peddey/" aria-label="Cook Southern Italian food over four Wednesdays, Elizabeth Peddey School of Cookery" data-title="Cook Southern Italian food over four Wednesdays" data-business="Elizabeth Peddey School of Cookery" data-region="mornington" data-cat="food" data-situation="solo duo group" data-sort-aud="1150" data-type="" data-rank="0" data-keywords="elizabeth peddey school of cookery cooking class course southern italian regional mediterranean summer masterclass food elwood melbourne lunch wednesday wine">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/elizabeth-peddey/class-800.avif" /><img src="/assets/img/demo/elizabeth-peddey/class-800.webp" alt="Students in green aprons preparing leafy greens together at a kitchen bench" width="800" height="533" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Cook Southern Italian food over four Wednesdays</h3>
-            <p class="card__loc">Wednesdays, 11am &middot; Elizabeth Peddey &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$1,150 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/elizabeth-peddey/tuesdays/" aria-label="Cook Southern Italian food over four Tuesdays, Elizabeth Peddey School of Cookery" data-title="Cook Southern Italian food over four Tuesdays" data-business="Elizabeth Peddey School of Cookery" data-region="mornington" data-cat="food" data-situation="solo duo group" data-sort-aud="1150" data-type="" data-rank="0" data-keywords="elizabeth peddey school of cookery cooking class course southern italian regional mediterranean summer masterclass food elwood melbourne evening dinner tuesday wine">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/elizabeth-peddey/dinner-800.avif" /><img src="/assets/img/demo/elizabeth-peddey/dinner-800.webp" alt="The class seated at a long table, sharing the dishes they cooked" width="800" height="533" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Cook Southern Italian food over four Tuesdays</h3>
-            <p class="card__loc">Tuesdays, 6pm &middot; Elizabeth Peddey &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$1,150 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/suigeneris-atelier/couple-pencil-case/" aria-label="Make leather pencil cases together, Suigeneris Atelier" data-title="Make leather pencil cases together" data-business="Suigeneris Atelier" data-region="mornington" data-cat="fashion" data-situation="duo" data-sort-aud="120" data-type="" data-rank="0" data-keywords="suigeneris atelier sui workshop leather class mulgrave couple pencil case date" data-duration="180">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/card-couple-pencil-case-800.avif" /><img src="/assets/img/demo/suigeneris-atelier/card-couple-pencil-case-800.webp" alt="Two people holding up the leather pencil cases they stitched, with their names stamped in gold" width="800" height="400" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make leather pencil cases together</h3>
-            <p class="card__loc">3 hr &middot; Suigeneris Atelier &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$120 AUD each</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/suigeneris-atelier/bakery-charm/" aria-label="Stitch a leather croissant or baguette charm, Suigeneris Atelier" data-title="Stitch a leather croissant or baguette charm" data-business="Suigeneris Atelier" data-region="mornington" data-cat="fashion" data-situation="solo duo group" data-sort-aud="123" data-type="" data-rank="0" data-keywords="suigeneris atelier sui workshop leather class mulgrave croissant baguette charm" data-duration="150">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/card-bakery-charm-800.avif" /><img src="/assets/img/demo/suigeneris-atelier/card-bakery-charm-800.webp" alt="A hand-stitched leather croissant charm on a gold clasp" width="783" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Stitch a leather croissant or baguette charm</h3>
-            <p class="card__loc">2.5 hr &middot; Suigeneris Atelier &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">From $123 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/suigeneris-atelier/card-holder/" aria-label="Hand-stitch a classic leather card holder, Suigeneris Atelier" data-title="Hand-stitch a classic leather card holder" data-business="Suigeneris Atelier" data-region="mornington" data-cat="fashion" data-situation="solo duo group" data-sort-aud="120" data-type="" data-rank="0" data-keywords="suigeneris atelier sui workshop leather class mulgrave card holder hand stitching beginner" data-duration="180">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/card-card-holder-800.avif" /><img src="/assets/img/demo/suigeneris-atelier/card-card-holder-800.webp" alt="A hand-stitched classic leather card holder" width="800" height="352" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Hand-stitch a classic leather card holder</h3>
-            <p class="card__loc">3 hr &middot; Suigeneris Atelier &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">$120 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/indigo-woodworks/milking-stool/" aria-label="Make a four-legged stool in a weekend, Indigo Woodworks" data-title="Make a four-legged stool in a weekend" data-business="Indigo Woodworks" data-region="mornington" data-cat="wood" data-situation="solo duo group" data-sort-aud="600" data-type="" data-rank="0" data-keywords="indigo woodworks woodworking course workshop stool furniture indigo valley yackandandah beechworth albury milking stool beginner weekend" data-duration="960" data-days="2">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/indigo-woodworks/card-milking-stool-800.avif" /><img src="/assets/img/demo/indigo-woodworks/card-milking-stool-800.webp" alt="Stacks of round stool seats and a finished stool on the benches, with the workshop door open to paddocks and hills" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make a four-legged stool in a weekend</h3>
-            <p class="card__loc">2 days &middot; Indigo Woodworks &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">From $600 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/indigo-woodworks/perch-stool/" aria-label="Shape and turn a three-legged perch stool, Indigo Woodworks" data-title="Shape and turn a three-legged perch stool" data-business="Indigo Woodworks" data-region="mornington" data-cat="wood" data-situation="solo duo group" data-sort-aud="850" data-type="" data-rank="0" data-keywords="indigo woodworks woodworking course workshop stool furniture indigo valley yackandandah beechworth albury perch stool turning intermediate" data-duration="1440" data-days="3">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/indigo-woodworks/card-perch-stool-800.avif" /><img src="/assets/img/demo/indigo-woodworks/card-perch-stool-800.webp" alt="A tall three-legged stool with a stretcher underneath, on a workbench in the new workshop" width="800" height="600" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Shape and turn a three-legged perch stool</h3>
-            <p class="card__loc">3 days &middot; Indigo Woodworks &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">From $850 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/adventure-flight-co/" aria-label="Loop, roll and spin in a warbird over Melbourne, Adventure Flight Co" data-title="Loop, roll and spin in a warbird over Melbourne" data-business="Adventure Flight Co" data-region="mornington" data-cat="flying" data-situation="solo" data-sort-aud="365" data-type="" data-rank="0" data-keywords="adventure flight co aerobatic flight warbird plane flying loop roll spin moorabbin barwon heads melbourne combat nanchang" data-duration="15">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/adventure-flight-co/card-cockpit-800.avif" /><img src="/assets/img/demo/adventure-flight-co/card-cockpit-800.webp" alt="View from the back seat of a warbird, over the pilot's shoulder, with the Victorian coast far below" width="800" height="534" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Loop, roll and spin in a warbird over Melbourne</h3>
-            <p class="card__loc">15 to 35 min &middot; Adventure Flight Co &middot; Melbourne</p>
-            <div class="card__meta card__row"><p class="card__price">From $365 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/studiomade/" aria-label="Throw a cup on the pottery wheel in two hours, StudioMade by Darren McGinn" data-title="Throw a cup on the pottery wheel in two hours" data-business="StudioMade by Darren McGinn" data-region="mornington" data-cat="clay" data-situation="solo duo group" data-sort-aud="120" data-type="" data-rank="0" data-keywords="studiomade darren mcginn pottery ceramics clay class taster wheel throwing geelong newtown">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/studiomade/wheel-800.avif" /><img src="/assets/img/demo/studiomade/wheel-800.webp" alt="Hands shaping a clay pot on the wheel with a rib tool" width="800" height="492" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Throw a cup on the pottery wheel in two hours</h3>
-            <p class="card__loc">2 hr &middot; StudioMade &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">$120 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/peachy-keen-ceramics/sunday-sessions/" aria-label="Sunday afternoon in a ceramics studio, Peachy Keen Ceramics" data-title="Sunday afternoon in a ceramics studio" data-business="Peachy Keen Ceramics" data-region="mornington" data-cat="clay" data-situation="solo duo group" data-sort-aud="130" data-type="" data-rank="0" data-keywords="peachy keen ceramics pottery clay workshop mount eliza sunday session" data-duration="120">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/peachy-keen-ceramics/card-slab-800.avif" /><img src="/assets/img/demo/peachy-keen-ceramics/card-slab-800.webp" alt="Hands lifting a rolled slab of clay at the workbench" width="800" height="534" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Sunday afternoon in a ceramics studio</h3>
-            <p class="card__loc">2 hr &middot; Peachy Keen Ceramics &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">$130 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/peachy-keen-ceramics/ring-workshop/" aria-label="Carve your own ring, cast in sterling silver, Peachy Keen Ceramics" data-title="Carve your own ring, cast in sterling silver" data-business="Peachy Keen Ceramics" data-region="mornington" data-cat="" data-situation="solo duo group" data-sort-aud="280" data-type="" data-rank="0" data-keywords="peachy keen ceramics darling objects jewellery ring making lost wax casting silver gold bronze workshop mount eliza" data-duration="120">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/peachy-keen-ceramics/card-ring-800.avif" /><img src="/assets/img/demo/peachy-keen-ceramics/card-ring-800.webp" alt="A hand wearing a chunky carved ring with a flower design" width="800" height="534" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Carve your own ring, cast in sterling silver</h3>
-            <p class="card__loc">2 hr &middot; Peachy Keen Ceramics &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">$280 AUD</p></div>
-          </div>
-        </a>
-        <a class="card sc-card" data-live href="/aysha-hansen/" aria-label="Make your own perfume in a Geelong atelier, Aysha Hansen" data-title="Make your own perfume in a Geelong atelier" data-business="Aysha Hansen" data-region="mornington" data-cat="" data-situation="solo duo group" data-sort-aud="199" data-type="" data-rank="0" data-keywords="aysha hansen perfume fragrance scent workshop geelong newtown" data-duration="120">
-          <div class="card__media"><picture style="display:block;height:100%;"><source type="image/avif" srcset="/assets/img/demo/aysha-hansen/card-workshop-800.avif" /><img src="/assets/img/demo/aysha-hansen/card-workshop-800.webp" alt="Aysha Hansen smelling a scent strip at the workshop table, with a guest in the foreground and rows of ingredient bottles beside her" width="800" height="599" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;" /></picture></div>
-          <div class="card__body">
-            <h3 class="card__title">Make your own perfume in a Geelong atelier</h3>
-            <p class="card__loc">2 hr &middot; Aysha Hansen &middot; Victoria</p>
-            <div class="card__meta card__row"><p class="card__price">From $199 AUD</p></div>
-          </div>
-        </a>
-        </div>
-        <button type="button" class="card-cap-more" aria-controls="browseGrid" aria-expanded="false">See all experiences</button>
-      </section>
     </div>
-  </section>
 
-  <div class="map-scrim" id="mapScrim" hidden></div>
-  <aside class="map-panel" id="mapPanel" role="region" aria-labelledby="mapPanelTitle" hidden>
-    <div class="map-panel__head">
-      <h2 class="label map-panel__title" id="mapPanelTitle" tabindex="-1">Map</h2>
-      <button type="button" class="fn-map map-panel__close" id="mapClose"><span>Close map</span><svg class="icon-arrow-ne" width="9" height="8" viewBox="0 0 8.76989 7.63636" aria-hidden="true" focusable="false" style="transform:rotate(135deg)"><path d="M4.9517 7.63636L4.29545 6.98864L6.99716 4.28693H0V3.34943H6.99716L4.29545 0.65625L4.9517 0L8.76989 3.81818L4.9517 7.63636Z" fill="currentColor"/></svg></button>
-    </div>
-    <div id="exploreMap"></div>
-  </aside>
-
-
-  <section id="faq" class="faq-section map-shift" aria-labelledby="faqTitle">
-    <div class="container">
-      <h2 class="section-title" id="faqTitle">Frequently asked questions</h2>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>What is RealDays?</summary>
-          <p>RealDays is a directory of small, owner-run experiences, run by the local people who started them. You book each one on the business’s own website, and last-minute spots right here on RealDays. Every experience so far is in Victoria.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What are last-minute spots?</summary>
-          <p>Spare places in a class or session in the next week, posted by the business, often below their usual price. Each spot shows the price now, the usual price and how many places are left.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do I book a last-minute spot?</summary>
-          <p>Tap the spot, add your name and email, and pay by card on Stripe’s secure page. The price is locked when you pay. Your confirmation email has the business’s mobile and email. Bookings close 2 hours before the start.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I cancel a last-minute spot?</summary>
-          <p>Last-minute spots are final, so there’s no refund if you cancel. If the business cancels, you get a full refund. Your rights under the Australian Consumer Law still apply.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do I hear about spots first?</summary>
-          <p><a href="/last-minute/">Join the last-minute list</a>. We send one email a week, on Thursdays at midday, and only when there are spots. Unsubscribe any time.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Do I need an account to book?</summary>
-          <p>No. Experiences book on the business’s own website: their Book button takes you there. For a last-minute spot you only need your name and email.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How is this different from Viator or GetYourGuide?</summary>
-          <p>Big travel sites list thousands of experiences. RealDays lists fewer on purpose, each run by the people who started it.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do businesses get listed on RealDays?</summary>
-          <p>Businesses anywhere in Australia can sign up on our <a href="for-business/">page for businesses</a> and list their experiences.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="get-listed" class="on-dark band-dark section map-shift" aria-labelledby="getListedTitle">
-    <!-- "Get last-minute discounted spots first" (Ro, 15 and 16 Nov 2026): a box at the top of the footer, or above the business block where a page has one; joins the booking service's list (app.js). The full sign-up page is /last-minute/. -->
-    <div class="container footer-spots on-dark" id="spots-list">
-      <div class="footer-spots__head"><p class="label eyebrow">For customers</p><h2 class="footer-spots__title">Get last-minute discounted spots first</h2><a class="footer-spots__more" href="/last-minute/">How it works</a></div>
-      <form class="spots-signup__form" data-subscribe action="https://api.getrealdays.com/subscribe" method="post">
-        <label class="spots-signup__field"><span class="label">Email</span><input type="email" name="email" autocomplete="email" required /></label>
-        <button type="submit" class="btn">Join the list</button>
-        <p class="spots-signup__note">One email a week with live spots. Unsubscribe any time. <a href="/privacy/#last-minute-list">Privacy</a></p>
-        <p class="form-status spots-signup__status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="container grid">
-      <div class="c-1-5">
-        <p class="label eyebrow">For businesses</p>
-        <h2 class="section-title" id="getListedTitle">Want to get listed as a business?</h2>
-        <div class="signup-founder">
-          <img src="assets/founder-portrait.png" alt="" width="40" height="40" loading="lazy" />
-          <p class="label">You'll speak directly with Ro<br />[RealDays founder]</p>
+    <section class="section op-how" id="how-it-works" aria-label="How it works">
+      <div class="container op-how__cols">
+        <div>
+          <p class="label eyebrow">How it works</p>
+          <h2>For you</h2>
+          <ol class="op-steps">
+            <li><div><h3>Join with your email</h3><p>That's all we ask for.</p></div></li>
+            <li><div><h3>Thursday, midday</h3><p>The week's spots land in your inbox. No spots, no email.</p></div></li>
+            <li><div><h3>Tap a spot and book</h3><p>Pay by card, up to 2 hours before it starts.</p></div></li>
+          </ol>
+        </div>
+        <div>
+          <p class="label eyebrow">How it works</p>
+          <h2>For businesses</h2>
+          <ol class="op-steps">
+            <li><div><h3>Paste your website link</h3><p>We fill in your details from it. You check them and add anything missing.</p></div></li>
+            <li><div><h3>Post a spot</h3><p>The class, the time, how many places and your last-minute price.</p></div></li>
+            <li><div><h3>Someone books, you set up Stripe</h3><p>Only then, so you can get paid. No spots sold, nothing to set up.</p></div></li>
+          </ol>
         </div>
       </div>
-      <form class="c-7-12 signup-form" id="lead" data-subject="RealDays enquiry" data-success="Thanks. Ro will call you within 2 business days with a preview of your listing. Nothing goes live until you approve it.">
-        <div class="signup-form__fields">
-          <label><span class="label">Business name</span><input type="text" name="business" required /></label>
-          <label><span class="label">Your name</span><input type="text" name="name" required /></label>
-          <label><span class="label">Phone</span><input type="tel" name="phone" autocomplete="tel" required /></label>
-          <label><span class="label">Email</span><input type="email" name="email" autocomplete="email" required /></label>
-        </div>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
-        <div class="signup-form__foot">
-          <p id="leadStatus" class="form-status" role="status" aria-live="polite"></p>
-          <button type="submit" class="btn--on-dark">Get listed</button>
-        </div>
-      </form>
-    </div>
-  </section>
+    </section>
 
-  <footer class="map-shift">
+    <section class="section op-faq" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <h2 id="faqTitle">Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is RealDays?</summary>
+            <p>Last-minute spots on experiences in Melbourne. When a class, workshop or adventure has spare places in the next week, the business posts them here, usually below the usual price, and we send them to the list.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I book a spot?</summary>
+            <p>Tap the spot, add your name and email, and pay by card on Stripe's secure page. No account needed. Bookings close 2 hours before the start, and your confirmation has the business's contact details.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I cancel a spot?</summary>
+            <p>Last-minute spots are final, so there's no refund if you cancel. If the business cancels, you get a full refund. Your rights under the Australian Consumer Law still apply. <a href="/booking-terms/">Booking terms</a></p>
+          </details>
+          <details class="faq-item">
+            <summary>What does listing a spot cost a business?</summary>
+            <p>Nothing while we grow. A booking carries only Stripe's card fee. We'll give at least a month's notice before any change. <a href="/for-business/terms/">Business terms</a></p>
+          </details>
+          <details class="faq-item">
+            <summary>Does a business need Stripe to start?</summary>
+            <p>No. Post a spot with no bank details. You set up Stripe only when someone books, so you can get paid.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
     <div class="container label">
     <span>&copy; 2026 RealDays</span>
     <nav aria-label="Footer">
-      <a href="for-business/" class="navlink">For businesses</a>
-      <a href="#faq" class="navlink">FAQ</a>
       <a href="privacy/" class="navlink">Privacy</a>
       <a href="booking-terms/" class="navlink">Booking terms</a>
-      <a href="#get-listed" class="navlink">Contact</a>
+      <a href="for-business/terms/" class="navlink">Business terms</a>
+      <a href="mailto:rowena@getrealdays.com" class="navlink">Contact</a>
       <a href="https://www.instagram.com/realdays.experiences/" class="navlink" target="_blank" rel="noopener" aria-label="RealDays on Instagram, @realdays.experiences">Instagram</a>
     </nav>
   </div>
   </footer>
 </div>
-<script src="assets/rough.js"></script>
-<script src="assets/leaflet/leaflet.js"></script>
-<script src="app.js?v=6feca4ff"></script>
+<script src="app.js?v=1055436d"></script>
 </body>
 </html>

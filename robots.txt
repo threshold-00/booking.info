@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /sitev2/
-Disallow: /demo/phones/
-Disallow: /demo/b/
 
 Sitemap: https://getrealdays.com/sitemap.xml
