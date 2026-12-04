@@ -209,7 +209,11 @@ var exploreMap = (function () {
     // Directory listings (Ro, 4 Dec 2026), written by the private repo's tools/build-directory-cards.mjs.
     // directory-pins:start
     { business: "Al Dente Cooking", emoji: "🍝", place: "Chirnside Park", region: 'mornington', lat: -37.7577, lng: 145.3128 }, // suburb level
+    { business: "Cooking on the Bay Cooking School", emoji: "🍋", place: "St Kilda", region: 'mornington', lat: -37.8682, lng: 144.9796 }, // suburb level
     { business: "Glorious Studio", emoji: "🎨", place: "Ashwood", region: 'mornington', lat: -37.8667, lng: 145.1022 }, // suburb level
+    { business: "HEE CHO", emoji: "💍", place: "Melbourne CBD", region: 'mornington', lat: -37.8131, lng: 144.9600 }, // suburb level
+    { business: "HEER Pottery", emoji: "🏺", place: "Box Hill South", region: 'mornington', lat: -37.8373, lng: 145.1116 }, // suburb level
+    { business: "Hothaus", emoji: "🔥", place: "Heidelberg West", region: 'mornington', lat: -37.7340, lng: 145.0477 }, // suburb level
     { business: "Kingston Clay Studio", emoji: "🏺", place: "Braeside", region: 'mornington', lat: -38.0005, lng: 145.1230 }, // suburb level
     { business: "Kite Republic", emoji: "🪁", place: "St Kilda West", region: 'mornington', lat: -37.8580, lng: 144.9712 }, // suburb level
     { business: "Melbourne Art Class", emoji: "🖌️", place: "Hawthorn", region: 'mornington', lat: -37.8244, lng: 145.0317 }, // suburb level
@@ -217,6 +221,7 @@ var exploreMap = (function () {
     { business: "The Adventure Merchants", emoji: "🛶", place: "Wonga Park", region: 'mornington', lat: -37.7390, lng: 145.2670 }, // suburb level
     { business: "Tuft & Touch Tufting Studio", emoji: "🧶", place: "North Melbourne", region: 'mornington', lat: -37.8076, lng: 144.9424 }, // suburb level
     { business: "Yachtmaster Sailing School", emoji: "⛵", place: "Brighton", region: 'mornington', lat: -37.9149, lng: 144.9965 }, // suburb level
+    { business: "Yes Chef Cooking School", emoji: "🥘", place: "North Melbourne", region: 'mornington', lat: -37.8000, lng: 144.9450 }, // suburb level
     // directory-pins:end
   ];
 
