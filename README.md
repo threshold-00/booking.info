@@ -1,6 +1,6 @@
 # RealDays, booking.info
 
-Static marketing site for RealDays, a booking site for small, owner-run experience businesses on the Mornington Peninsula and in Bali.
+Static marketing site for RealDays, a directory of small, owner-run experience businesses in Victoria, with last-minute spots booked on RealDays.
 
 Live at **https://getrealdays.com/**
 
