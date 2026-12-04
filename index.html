@@ -107,7 +107,7 @@
   .side+.side{border-left:1px solid var(--line-dark)}
   .side__toggle{display:grid;gap:var(--s-2);width:100%;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
   .side__label{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--paper-2)}
-  .side__title{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);font-family:var(--display);font-weight:600;font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);color:var(--paper)}
+  .side__title{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);font-family:var(--display);font-weight:600;font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:pretty;color:var(--paper)}
   .side__arrow{flex:none;width:28px;height:28px;transition:transform var(--dur) var(--ease-out)}
   .side__toggle:focus-visible{outline:1px solid var(--focus-dark);outline-offset:var(--focus-offset)}
   /* The panel: closed until the side is hovered, focused or opened by a tap. */
@@ -149,7 +149,7 @@
   .rd .op-what .eyebrow{justify-content:center}
   .op-what h2{margin:0 auto var(--s-5);max-width:30ch;font-size:var(--t-headline);line-height:1.08;letter-spacing:var(--ls-heading);text-wrap:balance}
   .op-what .eyebrow{margin:0 0 var(--s-3)}
-  .op-what p:not(.eyebrow){margin:0 auto;max-width:68ch;font-size:var(--t-subhead);line-height:var(--lh-title);color:var(--ink)}
+  .op-what p:not(.eyebrow){margin:0 auto;max-width:68ch;font-size:var(--t-title);line-height:var(--lh-body);color:var(--ink)}
 
   .op-faq{border-top:var(--bw) solid var(--line)}
   .op-faq h2{margin:0 0 var(--s-6);font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
@@ -167,7 +167,7 @@
     .side__card{padding:var(--s-4)}
     .join-row{flex-direction:column}
     .rd .side__card .btn--primary{width:100%}
-    .op-what p:not(.eyebrow){font-size:var(--t-title)}
+    .op-what p:not(.eyebrow){font-size:var(--t-body)}
   }
   @media (prefers-reduced-motion:reduce){.side,.side__panel,.side__arrow,.split-hero>video{transition:none}}
 </style>
@@ -197,7 +197,7 @@
       </video>
       <div class="split-hero__head">
         <h1 id="heroTitle">The best days are the ones you didn't plan.</h1>
-        <p>Spare places at Melbourne classes, workshops and adventures. Last minute, for less.</p>
+        <p>Discounted last-minute spots at classes, workshops and adventures around Melbourne, Victoria, Australia</p>
       </div>
 
       <div class="sides">
@@ -222,8 +222,8 @@
             </div>
           </div>
           <ul class="side__ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free to join</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>The usual price next to every spot</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Classes for less than the usual price</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>An email only when a discounted spot opens up around Melbourne</li>
           </ul>
         </div>
 
