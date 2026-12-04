@@ -20,6 +20,10 @@ RealDays is a directory of small, owner-run experience businesses. Each listing 
 High-G aerobatic flights in an ex-military warbird from Barwon Heads and Moorabbin airports, just you and the pilot.
 - [Warbird aerobatic flight](https://getrealdays.com/adventure-flight-co/): $365 to $695 AUD per person, 15, 25 or 35 minutes in the air. Loop, roll and spin in an ex-military Nanchang CJ-6A warbird, with just you and the pilot.
 
+### Al Dente Cooking, Chirnside Park
+A four-hour fresh pasta workshop at a winery in Chirnside Park, ending with a sit-down meal of what you made and local wine.
+- [Fresh Pasta Workshop](https://getrealdays.com/al-dente-cooking/): $165 AUD per person, 4 hours, a morning class. A four-hour fresh pasta workshop at a winery in Chirnside Park, ending with a sit-down meal of what you made and local wine.
+
 ### Aysha Hansen, Newtown, Geelong
 Perfume workshops in Newtown, Geelong, run by perfumer Aysha Hansen.
 - [Make your own perfume in a Geelong atelier](https://getrealdays.com/aysha-hansen/): $199 to $249 AUD per person, 2 hours. Blend your own fragrance from 70 ingredients with perfumer Aysha Hansen.
@@ -32,10 +36,30 @@ A hands-on chocolate making workshop in Malvern, Melbourne: tempering, truffles,
 Mediterranean and Italian home cooking classes in Elizabeth Peddey's kitchen in Elwood, Melbourne.
 - [Southern Italian Regional Cooking, Wednesdays](https://getrealdays.com/elizabeth-peddey/): $1,150 AUD per person, 3-hour classes, one a week for 4 weeks. A 4-week summer masterclass in Southern Italian regional cooking, in a small group, each class ending with lunch at the table.
 
+### Glorious Studio, Ashwood
+Small-group art classes for adults in Ashwood, with a single 1.5-hour trial lesson to start.
+- [Adult Art Class, trial lesson](https://getrealdays.com/glorious-studio/): $57 AUD per person, 1.5 hours. Small-group art classes for adults in Ashwood, with a single 1.5-hour trial lesson to start.
+
 ### Indigo Woodworks, Indigo Valley
 Woodworking courses in an off-grid workshop in the Indigo Valley, North East Victoria, run by Andy Hooke.
 - [Four-Legged Milking Stool](https://getrealdays.com/indigo-woodworks/milking-stool/): $600 AUD per person, 2 full days, Saturday and Sunday. Build a four-legged stool from scratch over a weekend, for complete beginners.
 - [Three Legged Perch Stool](https://getrealdays.com/indigo-woodworks/perch-stool/): $850 AUD per person, 3 full days. Shape and turn a three-legged perch stool over three days, for people with some woodworking experience.
+
+### Kingston Clay Studio, Braeside
+A two-hour beginner class on the pottery wheel in Braeside, with your best piece fired and glazed for you.
+- [Unwind with Clay Class](https://getrealdays.com/kingston-clay-studio/): $99 to $109 AUD per person, 2 hours. A two-hour beginner class on the pottery wheel in Braeside, with your best piece fired and glazed for you.
+
+### Kite Republic, St Kilda West
+A two-hour beginner kiteboarding lesson on St Kilda West Beach with a certified instructor and all the gear.
+- [2 Hour Kite Lesson](https://getrealdays.com/kite-republic/): $299 AUD for one person, 2 hours. A two-hour beginner kiteboarding lesson on St Kilda West Beach with a certified instructor and all the gear.
+
+### Melbourne Art Class, Hawthorn
+A five-week evening short course in abstract painting for adults, taught by practising artists in Hawthorn.
+- [Introduction to Abstraction Short Course](https://getrealdays.com/melbourne-art-class/): $420 AUD for the 5-session course, 5 weekly evening sessions of 2.5 hours. A five-week evening short course in abstract painting for adults, taught by practising artists in Hawthorn.
+
+### Melbourne Wine School, Richmond
+A four-evening tutored wine tasting course in Richmond, each course exploring one country's wines.
+- [4 Week Wine Evening](https://getrealdays.com/melbourne-wine-school/): $399 AUD for all four evenings, 4 weekly evenings of about 2 hours. A four-evening tutored wine tasting course in Richmond, each course exploring one country's wines.
 
 ### Peachy Keen Ceramics, Mount Eliza
 Ceramics sessions and a lost wax ring workshop in a home studio in Mount Eliza.
@@ -51,4 +75,16 @@ Leather-making classes at Sui Workshop, the class studio of Suigeneris Atelier i
 - [Couple Leather Pencil Case Class](https://getrealdays.com/suigeneris-atelier/couple-pencil-case/): $120 to $135 AUD per person, 3 hours. Make matching leather pencil cases for two and stamp your names on them.
 - [Classic Card Holder Class](https://getrealdays.com/suigeneris-atelier/card-holder/): $120 AUD per person, 3 hours. Make a classic leather card holder and learn stitching, gluing and edge finishing.
 - [French Bakery Leather Charm Making Class](https://getrealdays.com/suigeneris-atelier/bakery-charm/): $123 to $150 AUD per person, Baguette 2.5 to 3 hours, croissant 4 to 4.5 hours. Make a leather croissant or baguette charm in Italian leather, step by step.
+
+### The Adventure Merchants, Wonga Park
+A guided two-hour whitewater trip down grade 2 rapids on the Yarra, in two-person inflatable kayaks from Wonga Park.
+- [Whitewater Kayaking](https://getrealdays.com/the-adventure-merchants/): $109 AUD per adult, About 2 hours on the river. A guided two-hour whitewater trip down grade 2 rapids on the Yarra, in two-person inflatable kayaks from Wonga Park.
+
+### Tuft & Touch Tufting Studio, North Melbourne
+A hands-on tufting class in North Melbourne where you design and make your own small rug, cushion or wall piece.
+- [Tufting Experience Class](https://getrealdays.com/tuft-and-touch/): From $115 AUD a piece, by canvas size, 1.5 hours or more. A hands-on tufting class in North Melbourne where you design and make your own small rug, cushion or wall piece.
+
+### Yachtmaster Sailing School, Brighton
+An evening taster sail on Port Phillip from the Royal Brighton Yacht Club, run by a sailing school that has taught since 1988.
+- [Taster](https://getrealdays.com/yachtmaster-sailing-school/): $270 AUD per person, An evening sail of about 2.5 hours, during daylight saving. An evening taster sail on Port Phillip from the Royal Brighton Yacht Club, run by a sailing school that has taught since 1988.
 <!-- open-listings:end -->

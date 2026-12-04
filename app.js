@@ -208,7 +208,15 @@ var exploreMap = (function () {
     { business: 'StudioMade by Darren McGinn', emoji: '🏺', place: 'Newtown, Geelong', region: 'mornington', lat: -38.1505, lng: 144.3295 }, // Newtown, near Holyrood Ave: suburb level until confirmed
     // Directory listings (Ro, 4 Dec 2026), written by the private repo's tools/build-directory-cards.mjs.
     // directory-pins:start
-
+    { business: "Al Dente Cooking", emoji: "🍝", place: "Chirnside Park", region: 'mornington', lat: -37.7577, lng: 145.3128 }, // suburb level
+    { business: "Glorious Studio", emoji: "🎨", place: "Ashwood", region: 'mornington', lat: -37.8667, lng: 145.1022 }, // suburb level
+    { business: "Kingston Clay Studio", emoji: "🏺", place: "Braeside", region: 'mornington', lat: -38.0005, lng: 145.1230 }, // suburb level
+    { business: "Kite Republic", emoji: "🪁", place: "St Kilda West", region: 'mornington', lat: -37.8580, lng: 144.9712 }, // suburb level
+    { business: "Melbourne Art Class", emoji: "🖌️", place: "Hawthorn", region: 'mornington', lat: -37.8244, lng: 145.0317 }, // suburb level
+    { business: "Melbourne Wine School", emoji: "🍷", place: "Richmond", region: 'mornington', lat: -37.8180, lng: 144.9949 }, // suburb level
+    { business: "The Adventure Merchants", emoji: "🛶", place: "Wonga Park", region: 'mornington', lat: -37.7390, lng: 145.2670 }, // suburb level
+    { business: "Tuft & Touch Tufting Studio", emoji: "🧶", place: "North Melbourne", region: 'mornington', lat: -37.8076, lng: 144.9424 }, // suburb level
+    { business: "Yachtmaster Sailing School", emoji: "⛵", place: "Brighton", region: 'mornington', lat: -37.9149, lng: 144.9965 }, // suburb level
     // directory-pins:end
   ];
 
