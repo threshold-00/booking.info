@@ -16,7 +16,7 @@
 <link rel="icon" href="../../assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
 <!-- Business terms, signed online (Ro, 7 Nov 2026). Styled after the info deck
      (threshold-00/realdays-info): wordmark cover, square eyebrows, big Overused Grotesk headings.
-     The text is legal/business-terms-2026-12-04.md in the private repo (~/Documents/RealDays/Product/private). Changing a
+     The text is legal/business-terms-2026-12-05.md in the private repo (~/Documents/RealDays/Product/private). Changing a
      word means a new version: a new date here and in TERMS_VERSIONS (workers/api/src/routes/terms.ts).
      ?for=Business%20Name fills the cover and the form, as on the deck. -->
 <style>
@@ -144,7 +144,7 @@
       </div>
       <img class="cover-photo" src="../../assets/img/terms/friends-1200.webp" srcset="../../assets/img/terms/friends-1200.webp 1200w, ../../assets/img/terms/friends-2400.webp 2400w" sizes="(min-width:1440px) 1344px, 100vw" width="2400" height="1600" alt="Four friends laughing together outdoors in the late afternoon sun" fetchpriority="high" />
       <div class="foot label">
-        <span>Version 4 December 2026</span>
+        <span>Version 5 December 2026</span>
         <span>Photo: <a href="https://unsplash.com/photos/three-men-and-one-woman-laughing-during-daytime-e3OUQGT9bWU" target="_blank" rel="noopener">Helena Lopes on Unsplash</a></span>
         <span>getrealdays.com · rowena@getrealdays.com</span>
       </div>
@@ -152,26 +152,26 @@
 
     <section class="block" aria-labelledby="shortHead">
       <p class="eyebrow">The short version</p>
-      <h2 class="big" id="shortHead">From a customer booking to money in your bank.</h2>
+      <h2 class="big" id="shortHead">Your listing, and your last-minute spots.</h2>
+      <p>Your listing is free, and customers who find you on RealDays book and pay on your own website. Last-minute spots are booked and paid on RealDays. This is how a spot booking reaches your bank.</p>
       <ol class="journey">
-        <li><span class="who">Customer</span><h3>1. They book</h3><p>They choose a date, time and number of people on your RealDays page and add their card. It's held, not charged.</p></li>
-        <li><span class="who">You</span><h3>2. You get an email</h3><p>It has the booking details, the customer's contact details, and an Accept or decline button. The customer gets an email saying their request is in.</p></li>
-        <li><span class="who">You</span><h3>3. You answer within 24 hours</h3>
+        <li><span class="who">Customer</span><h3>1. They book a spot</h3><p>They pick your spot on RealDays and pay by card. If you haven't set up Stripe yet, their card is saved, not charged.</p></li>
+        <li><span class="who">You</span><h3>2. You get an email</h3><p>It has the booking and the customer's contact details. Spots don't need accepting, so only release places you can take.</p>
           <div class="fork">
-            <p><b>Accept</b>The card is charged and you both get a confirmation.</p>
-            <p><b>Decline or no answer</b>The hold is released and the customer isn't charged.</p>
+            <p><b>Stripe set up</b>The card is charged and the booking is confirmed.</p>
+            <p><b>Not set up yet</b>Set up payouts with Stripe by the time in the email, and the card is charged then. If you don't, the booking lapses and the customer isn't charged.</p>
           </div></li>
-        <li><span class="who">You</span><h3>4. You run the experience</h3>
+        <li><span class="who">You</span><h3>3. You run the experience</h3>
           <div class="fork">
-            <p><b>If the customer cancels</b>Your own cancellation policy decides any refund, and we process it.</p>
+            <p><b>If the customer cancels</b>Spots are final, so there's no refund.</p>
             <p><b>If you cancel</b>The customer gets a full refund, and you cover that booking's card fee.</p>
           </div></li>
-        <li><span class="who">RealDays</span><h3>5. We send your money</h3><p>At about 6am the day after, to your Stripe account, less the fee. We email you the amount.</p>
+        <li><span class="who">RealDays</span><h3>4. We send your money</h3><p>At about 6am the day after, to your Stripe account, less the fee. We email you the amount.</p>
           <div class="fork">
             <p><b>For now, while we grow</b>Only Stripe's card fee. Nothing on bookings you take yourself.</p>
             <p><b>If our pricing changes</b>We'll tell you at least a month before, and we intend to stay cheaper than the other experience marketplaces.</p>
           </div></li>
-        <li><span class="who">Stripe</span><h3>6. It reaches your bank</h3><p>Stripe pays it into your bank account on its normal schedule, usually within a few business days.</p></li>
+        <li><span class="who">Stripe</span><h3>5. It reaches your bank</h3><p>Stripe pays it into your bank account on its normal schedule, usually within a few business days.</p></li>
       </ol>
       <p class="lockin"><b>No lock-in.</b> You can end the agreement at any time.</p>
       <p class="note">This summary is here to help. The terms below are what you agree to.</p>
@@ -186,10 +186,10 @@
       <h3 class="expect-h">Payments and Stripe</h3>
       <ul class="expect-list">
         <li><b>Who Stripe is.</b> Stripe is one of the world's biggest payment companies, used by businesses such as Uber and Shopify. It handles every card payment, so your details and your customers' are kept secure. RealDays never sees card or bank account numbers.</li>
-        <li><b>Setting up.</b> You open a Stripe account through RealDays in about ten minutes, with your ABN, your bank details and ID. That's where your money goes.</li>
-        <li><b>Holding the money.</b> When you accept a booking, the customer's card is charged and we hold the money until the day after the experience. Then we send it to you, and Stripe pays it into your bank.</li>
+        <li><b>Setting up.</b> You don't need Stripe to be listed. When your first booking made through RealDays arrives, you open a Stripe account through RealDays in about ten minutes, with your ABN, your bank details and ID. That's where your money goes.</li>
+        <li><b>Holding the money.</b> When a booking made through RealDays is charged, we hold the money until the day after the experience. Then we send it to you, and Stripe pays it into your bank.</li>
         <li><b>Refunds.</b> We process every refund through Stripe within 5 business days. Because the money is held until after the experience, a refund before then never comes out of your bank.</li>
-        <li><b>Disputes.</b> If a customer's bank queries a charge, we answer it with Stripe and ask you for anything that shows the booking went ahead. Because every booking is one you accepted, they're rare. RealDays pays Stripe's dispute fee.</li>
+        <li><b>Disputes.</b> If a customer's bank queries a charge, we answer it with Stripe and ask you for anything that shows the booking went ahead. Because you choose every place you release, they're rare. RealDays pays Stripe's dispute fee.</li>
         <li><b>On their statement.</b> Your business name appears on the customer's card statement.</li>
       </ul>
 
@@ -218,9 +218,10 @@
         <div class="terms-scroll" id="termsScroll" tabindex="0" role="region" aria-label="The terms, sections 1 to 13 (scroll to read them all)">
       <section class="term" id="s1" aria-labelledby="t1">
         <h2 id="t1"><span class="num">1</span>What RealDays does</h2>
-        <p><span class="num">1.1</span><span>RealDays lists your experiences on getrealdays.com, takes booking requests and payments from customers, and sends you your share. If you use last-minute spots (clause 14), RealDays also shares your spare places at a last-minute price, and customers book and pay for them on RealDays.</span></p>
+        <p><span class="num">1.1</span><span>RealDays is a directory of experiences on getrealdays.com. We list your experiences, and each listing's Book button goes to your own website, where customers book and pay you directly. If you use last-minute spots (clause 14), RealDays also shares your spare places at a last-minute price, customers book and pay for them on RealDays, and we send you your share.</span></p>
         <p><span class="num">1.2</span><span>You run the experience. The contract for the experience is between you and the customer. RealDays isn't a party to it and doesn't run, supervise or guarantee it.</span></p>
         <p><span class="num">1.3</span><span>There's no lock-in and no exclusivity. You can list your experiences elsewhere too.</span></p>
+        <p><span class="num">1.4</span><span>Bookings customers make on your own website are between you and them. RealDays doesn't take part in them and charges nothing on them.</span></p>
       </section>
       <section class="term" id="s2" aria-labelledby="t2">
         <h2 id="t2"><span class="num">2</span>Your listing</h2>
@@ -231,7 +232,7 @@
       </section>
       <section class="term" id="s3" aria-labelledby="t3">
         <h2 id="t3"><span class="num">3</span>Bookings</h2>
-        <p><span class="num">3.1</span><span>A customer books on your page and pays by card through Stripe. The card is held, not charged, and the place is held for them.</span></p>
+        <p><span class="num">3.1</span><span>Clauses 3, 4, 6 and 7 apply to bookings made through RealDays: last-minute spots, and any experience we agree with you in writing to take bookings for. For such an experience, a customer books on your page and pays by card through Stripe. The card is held, not charged, and the place is held for them.</span></p>
         <p><span class="num">3.2</span><span>We email you each request with Accept and Decline buttons. If you accept, the card is charged and the booking is confirmed to you both. If you decline, or don't answer within 24 hours, the hold is released and the customer isn't charged. This clause doesn't apply to last-minute spots, see clause 14.4.</span></p>
         <p><span class="num">3.3</span><span>You only accept a booking you can honour, and keep your availability on RealDays up to date so customers can't book times you can't run.</span></p>
         <p><span class="num">3.4</span><span>We share the customer's name, email, mobile and booking answers with you so you can run the booking.</span></p>
@@ -239,7 +240,7 @@
       <section class="term" id="s4" aria-labelledby="t4">
         <h2 id="t4"><span class="num">4</span>Payments</h2>
         <p><span class="num">4.1</span><span><strong>RealDays collects payment as your agent.</strong> When a customer pays RealDays for your booking, that counts as the customer paying you. If we fail to send you your share, that's a matter between you and RealDays, not the customer.</span></p>
-        <p><span class="num">4.2</span><span>Payments are processed by Stripe. To receive them you set up a Stripe Express account from the link we send and accept Stripe's Connected Account Agreement (<a href="https://stripe.com/au/legal/connect-account" target="_blank" rel="noopener">stripe.com/au/legal/connect-account</a>), which forms part of these terms. Your business name appears on the customer's card statement.</span></p>
+        <p><span class="num">4.2</span><span>Payments are processed by Stripe. To receive them you set up a Stripe Express account from the link we send and accept Stripe's Connected Account Agreement (<a href="https://stripe.com/au/legal/connect-account" target="_blank" rel="noopener">stripe.com/au/legal/connect-account</a>), which forms part of these terms. Your business name appears on the customer's card statement. You don't need a Stripe account to be listed or to release last-minute spots: you set it up when your first booking made through RealDays arrives (clause 14.4).</span></p>
         <p><span class="num">4.3</span><span><strong>When you're paid.</strong> We send your share to your Stripe account at about 6am Melbourne time on the day after the experience. Stripe then pays it into your bank on its normal schedule, usually within a few business days. For a course of several weekly classes, we send it the day after the first class.</span></p>
         <p><span class="num">4.4</span><span>We take card bookings up to 80 days before the experience. We hold the customer's money until we send your share, so a refund before the experience never comes out of your bank account.</span></p>
         <p><span class="num">4.5</span><span>If your Stripe account can't receive money (for example Stripe needs more details from you), we hold your share, tell you, and send it once Stripe allows.</span></p>
@@ -309,7 +310,7 @@
         <p><span class="num">14.1</span><span><strong>What it is.</strong> From your RealDays dashboard you can release spare places in a class or experience you run, starting in the next 7 days, at a last-minute price (a "spot"). Each spot gets its own page on RealDays, where customers book and pay. RealDays may share your spots, for example on social media, in our ads, by email to people who asked for them, and on getrealdays.com. We decide whether, where and when to share a spot, and we don't promise that any place will sell.</span></p>
         <p><span class="num">14.2</span><span><strong>Places you can take.</strong> Only release places you can take. Customers are booked as soon as they pay (clause 14.4), so if those places are also on sale somewhere else, block them there. If a place is sold twice, or the class can't take everyone who booked, tell us straight away (a reply to the booking email is enough) and we cancel the RealDays booking with a full refund to the customer (clause 14.8).</span></p>
         <p><span class="num">14.3</span><span><strong>Keeping a spot right.</strong> You make sure each spot is accurate: the class, date, start time, length, number of places, address, normal price, last-minute price and description. If anything changes, or the places are gone, you change the spot or pull it back in your dashboard straight away. Once a customer has started paying, the date, time, length and prices can't change; to move the class, ask us to cancel the booking with a full refund, and release it again.</span></p>
-        <p><span class="num">14.4</span><span><strong>Confirmed when the customer pays.</strong> A spot booking is confirmed and charged as soon as the customer pays. There's no request to accept: we email you each booking with the customer's details. Customers can book until 2 hours before the class.</span></p>
+        <p><span class="num">14.4</span><span><strong>Confirming a spot booking.</strong> If your Stripe account can receive payments, a spot booking is confirmed and charged as soon as the customer pays. If it can't yet, the customer's card is saved, not charged, and we email you to set up payouts with Stripe by the time in that email. Once Stripe can pay you, the card is charged and the booking is confirmed. If payouts aren't set up by then, the booking lapses, the place is released and the customer isn't charged. There's no request to accept: we email you each booking with the customer's details. Customers can book until 2 hours before the class.</span></p>
         <p><span class="num">14.5</span><span><strong>Genuine prices.</strong> The normal price you give is the price you genuinely charge for that class, so that the "usually" price on the spot page isn't misleading under the Australian Consumer Law. If you're registered for GST, the prices you give include GST. The last-minute price is the price customers pay; RealDays adds no booking fee or surcharge. One tick in your dashboard confirms clauses 14.2 and 14.5 when you release a spot, add places to it or change its normal price. For a spot you add as you sign up, your tick accepting these terms confirms them.</span></p>
         <p><span class="num">14.6</span><span><strong>Price drops, if you choose them.</strong> When you release a spot you can add up to two lower prices that start closer to the class, for example one from 24 hours before and one from 6 hours before. Each is lower than the price before it, and the last starts at least 3 hours before the class. You don't have to use price drops. The customer pays the price showing when they start paying, and that price stays the same for their booking. Our fee in clause 14.7 is worked out on what they pay.</span></p>
         <p><span class="num">14.7</span><span><strong>Our fee.</strong> Spot bookings pay the same fees as your other bookings made through RealDays (clause 5), worked out on the price the customer pays. For now, that's only Stripe's card fee. Any fee is taken off what we send you, and your dashboard shows it and what you receive, in dollars, for each booking. We send your share as in clause 4.3, the day after the class.</span></p>
@@ -347,7 +348,7 @@
         <label class="hp" aria-hidden="true">Company website <input type="text" name="company_url" tabindex="-1" autocomplete="off" /></label>
         <label class="agree">
           <input type="checkbox" name="agree" required />
-          <span>I've read the RealDays business terms (version 4 December 2026), I agree to them on behalf of this business, and I'm authorised to sign for it.</span>
+          <span>I've read the RealDays business terms (version 5 December 2026), I agree to them on behalf of this business, and I'm authorised to sign for it.</span>
         </label>
         <span class="err" data-err="agree"></span>
         <button type="submit" id="signBtn">Sign the terms</button>
@@ -362,7 +363,7 @@
           <dt>Business</dt><dd id="d_business"></dd>
           <dt>Signed by</dt><dd id="d_name"></dd>
           <dt>Signed</dt><dd id="d_at"></dd>
-          <dt>Version</dt><dd>4 December 2026</dd>
+          <dt>Version</dt><dd>5 December 2026</dd>
         </dl>
         <button type="button" class="no-print" id="printBtn">Save a copy</button>
       </div>
@@ -383,7 +384,7 @@
 </div>
 <script>
 (function () {
-  var VERSION = '2026-12-04';
+  var VERSION = '2026-12-05';
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8787' : 'https://api-test.getrealdays.com';
   var form = document.getElementById('signForm');
   var btn = document.getElementById('signBtn');
