@@ -63,9 +63,8 @@
     <div class="bar" style="display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;">
       <a href="../" class="logo">RealDays.</a>
       <nav class="nav" id="siteNav" aria-label="Main">
-        <a href="/#browse" class="navlink">Browse experiences</a>
-        <a href="/last-minute/" class="navlink">Last-minute spots</a>
-        <a href="/for-business/" class="btn-ghost">For businesses</a>
+        <a href="/#join" class="navlink">Get last-minute spots</a>
+        <a href="/#list" class="btn-ghost">List a spot</a>
       </nav>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
         <svg class="icon-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -146,9 +145,9 @@
   </main>
 
   <footer>
-    <!-- "Get last-minute discounted spots first" (Ro, 15 and 16 Nov 2026): a box at the top of the footer, or above the business block where a page has one; joins the booking service's list (app.js). The full sign-up page is /last-minute/. -->
+    <!-- "Get last-minute discounted spots first" (Ro, 15 and 16 Nov 2026): a box at the top of the footer, or above the business block where a page has one; joins the booking service's list (app.js). The full sign-up is on the home page (one-pager, 4 Dec 2026). -->
     <div class="container footer-spots on-dark" id="spots-list">
-      <div class="footer-spots__head"><p class="label eyebrow">For customers</p><h2 class="footer-spots__title">Get last-minute discounted spots first</h2><a class="footer-spots__more" href="/last-minute/">How it works</a></div>
+      <div class="footer-spots__head"><p class="label eyebrow">For customers</p><h2 class="footer-spots__title">Get last-minute discounted spots first</h2><a class="footer-spots__more" href="/#how-it-works">How it works</a></div>
       <form class="spots-signup__form" data-subscribe action="https://api.getrealdays.com/subscribe" method="post">
         <label class="spots-signup__field"><span class="label">Email</span><input type="email" name="email" autocomplete="email" required /></label>
         <button type="submit" class="btn">Join the list</button>
@@ -159,7 +158,7 @@
     <div class="container label">
     <span>&copy; 2026 RealDays</span>
     <nav aria-label="Footer">
-      <a href="../for-business/" class="navlink">For businesses</a>
+      <a href="/#list" class="navlink">List a spot</a>
       <a href="./" class="navlink" aria-current="page">Privacy</a>
       <a href="../booking-terms/" class="navlink">Booking terms</a>
       <a href="mailto:rowena@getrealdays.com" class="navlink">Contact</a>
@@ -168,6 +167,6 @@
   </div>
   </footer>
 </div>
-<script src="../app.js?v=6feca4ff"></script>
+<script src="../app.js?v=1055436d"></script>
 </body>
 </html>

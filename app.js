@@ -392,15 +392,15 @@ var exploreMap = (function () {
 })();
 
 // Mobile menu (640px and under): the same full-screen panel on every page, built here
-// so generated pages get it too. Three links, the same as the desktop nav (Ro, 17 Nov
-// 2026): Browse experiences, Last-minute spots, For businesses. It goes inside #siteNav, which the hamburger opens as the
+// so generated pages get it too. Two links since the one-pager (Ro, 4 Dec 2026): Get
+// last-minute spots and List a last-minute spot. It goes inside #siteNav, which the hamburger opens as the
 // overlay; the desktop links in #siteNav are hidden while it's open (styles.css).
 // Runs before the currency code binds its pickers on DOMContentLoaded.
 (function () {
   var nav = document.getElementById('siteNav');
   if (!nav || nav.querySelector('.menu-panel')) return;
   var groups = [
-    [null, [['Browse experiences', '/#browse'], ['Last-minute spots', '/last-minute/'], ['For businesses', '/for-business/']]]
+    [null, [['Get last-minute spots', '/#join'], ['List a last-minute spot', '/#list']]]
   ];
   var here = location.pathname.replace(/index\.html$/, '');
   var panel = document.createElement('div');
@@ -1924,9 +1924,11 @@ var SPOT_PLACES_LEFT = true;
       }
       fetch(api + '/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) {
-          if (r.status === 200 || r.status === 201) { say("You're on the list."); input.value = ''; }
-          // Meta Subscribe (Ro, 17 Nov 2026), only for someone new to the list (201, not 200).
-          if (r.status === 201 && eventId) pixel('track', 'Subscribe', { content_name: 'last-minute-list' }, eventId);
+          if (r.status === 200 || r.status === 201) {
+            say("You're on the list."); input.value = '';
+            // Meta Subscribe (Ro, 17 Nov 2026), only for someone new to the list (201, not 200).
+            if (r.status === 201 && eventId) pixel('track', 'Subscribe', { content_name: 'last-minute-list' }, eventId);
+          }
           else if (r.status === 400) say('Check the email address and try again.');
           else if (r.status === 429) say('Please try again in a few minutes.');
           else say("That didn't send. Try again.");
@@ -1970,7 +1972,7 @@ var SPOT_PLACES_LEFT = true;
   }
   function carryOn(v, why) {
     var q = new URLSearchParams();
-    ['business_name', 'name', 'email'].forEach(function (k) { if (v[k]) q.set(k, v[k]); });
+    ['business_name', 'name', 'email', 'website'].forEach(function (k) { if (v[k]) q.set(k, v[k]); });
     say(why);
     setTimeout(function () { location.href = signupPage + '#' + q.toString(); }, 1200);
   }
@@ -1986,8 +1988,17 @@ var SPOT_PLACES_LEFT = true;
         first = first || el;
       }
     });
+    // The website (one-pager, Ro, 4 Dec 2026): the booking service keeps it and the dashboard
+    // fills in the business's details from it. It needs at least a dot, like yourbusiness.com.au.
+    var site = form.querySelector('[data-field="website"]');
+    if (!first && site && site.required && !/\S+\.\S+/.test(v.website || '')) {
+      var siteErr = form.querySelector('[data-err="website"]');
+      if (siteErr) siteErr.textContent = 'Add your website, like yourbusiness.com.au.';
+      first = site;
+    }
     if (first) { say(''); first.focus(); return; }
     var body = { business_name: v.business_name, name: v.name, email: v.email, company_url: v.company_url, spots: true, plan: 'lite', source: source };
+    if (v.website) body.website = v.website;
     btn.disabled = true;
     say('Sending...');
     fetch(api + '/auth/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })

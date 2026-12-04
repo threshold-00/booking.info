@@ -2,59 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getrealdays.com/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://getrealdays.com/mornington-peninsula/</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://getrealdays.com/for-business/</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- open-listings:start -->
-  <url><loc>https://getrealdays.com/melbourne/</loc></url>
-  <url><loc>https://getrealdays.com/regional-victoria/</loc></url>
-  <url><loc>https://getrealdays.com/workshops/</loc></url>
-  <url><loc>https://getrealdays.com/adventure-flight-co/</loc></url>
-  <url><loc>https://getrealdays.com/aysha-hansen/</loc></url>
-  <url><loc>https://getrealdays.com/dash-finishing-school/</loc></url>
-  <url><loc>https://getrealdays.com/elizabeth-peddey/</loc></url>
-  <url><loc>https://getrealdays.com/indigo-woodworks/</loc></url>
-  <url><loc>https://getrealdays.com/indigo-woodworks/milking-stool/</loc></url>
-  <url><loc>https://getrealdays.com/indigo-woodworks/perch-stool/</loc></url>
-  <url><loc>https://getrealdays.com/peachy-keen-ceramics/</loc></url>
-  <url><loc>https://getrealdays.com/peachy-keen-ceramics/sunday-sessions/</loc></url>
-  <url><loc>https://getrealdays.com/peachy-keen-ceramics/ring-workshop/</loc></url>
-  <url><loc>https://getrealdays.com/studiomade/</loc></url>
-  <url><loc>https://getrealdays.com/suigeneris-atelier/</loc></url>
-  <url><loc>https://getrealdays.com/suigeneris-atelier/couple-pencil-case/</loc></url>
-  <url><loc>https://getrealdays.com/suigeneris-atelier/card-holder/</loc></url>
-  <url><loc>https://getrealdays.com/suigeneris-atelier/bakery-charm/</loc></url>
-<!-- open-listings:end -->
-  <url>
-    <loc>https://getrealdays.com/last-minute/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://getrealdays.com/privacy/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://getrealdays.com/booking-terms/</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
