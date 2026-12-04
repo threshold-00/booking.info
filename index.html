@@ -103,7 +103,8 @@
   .split-hero__head p{margin:var(--s-4) auto 0;max-width:52ch;font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:var(--lh-label);color:var(--paper-2)}
 
   .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border-top:1px solid var(--line-dark)}
-  .side{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s-4);padding:var(--s-6) var(--gutter);transition:background var(--dur) var(--ease-out)}
+  .side{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s-4);padding:var(--s-6) var(--gutter);background:rgba(23,23,26,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background var(--dur) var(--ease-out)}
+  /* A dark, blurred panel behind each half so the text reads over any frame of the video (Ro, 4 Dec 2026: "difficult to read"). */
   .side+.side{border-left:1px solid var(--line-dark)}
   .side__toggle{display:grid;gap:var(--s-2);width:100%;margin:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
   .side__label{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--paper-2)}
@@ -113,11 +114,11 @@
   /* The panel: closed until the side is hovered, focused or opened by a tap. */
   .side__panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out),visibility 0s linear var(--dur)}
   .side__panel>div{min-height:0;overflow:hidden}
-  .side.is-open,.side:focus-within{background:rgba(23,23,26,.5)}
+  .side.is-open,.side:focus-within{background:rgba(23,23,26,.86)}
   .side.is-open .side__panel,.side:focus-within .side__panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
   .side.is-open .side__arrow,.side:focus-within .side__arrow{transform:rotate(180deg)}
   @media (hover:hover) and (min-width:821px){
-    .side:hover{background:rgba(23,23,26,.5)}
+    .side:hover{background:rgba(23,23,26,.86)}
     .side:hover .side__panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
     .side:hover .side__arrow{transform:rotate(180deg)}
   }
@@ -136,7 +137,7 @@
   .side__card .form-status{margin:var(--s-2) 0 0;font-weight:600;color:var(--ink)}
   .side__card .form-status:empty{display:none}
   .side__card .biz-signup__err{font-size:var(--t-small)}
-  .side__ticks{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);margin:0;padding:0;list-style:none;font-size:var(--t-small);color:var(--paper-2)}
+  .side__ticks{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);margin:0;padding:0;list-style:none;font-size:var(--t-small);color:var(--paper)}
   .side__ticks li{display:flex;align-items:center;gap:var(--s-2)}
   .side__ticks svg{flex:none;width:14px;height:14px}
 
