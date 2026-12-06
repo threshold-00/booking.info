@@ -9,7 +9,7 @@
 - **What is RealDays?** (`#what`): one centred heading and one short paragraph.
 - **Questions** (`#faq`, five, collapsed) and the footer (Privacy, Booking terms, Business terms, Contact, Instagram).
 
-Copy is aspirational, serendipitous and fun, and short: one heading and one line per block, details in the FAQ.
+Copy is aspirational, serendipitous and fun, and short: one heading and one line per block, details in the FAQ. Customer copy follows the playbook's value proposition (Ro, 6 Dec 2026, realdays-private `docs/strategy/realdays-strategy-playbook.md` 3.3): the price drops because of when, never what. Say the experience, then the timing, then the price beside the usual price; the line is "The price drops. The class value doesn't." No percentages, deal, cheap, sale, leftover or unsold.
 
 RealDays lists no businesses. Don't bring back a business listing, demo page, directory, map, browse filters or rails, category or region pages, the gift cards page, a business story or `experiences.json` without Ro's yes. All were removed on 4 Dec 2026, with /for-business/ and /last-minute/ (folded into the two halves) and the Victoria hub and index pages. Customer-facing wording says Melbourne. For what businesses do on RealDays say "list a last-minute spot", never "directory", "listing" or "marketplace"; "the other experience marketplaces" (competitors) is fine.
 
