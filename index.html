@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=5ff5326a" />
+<link rel="stylesheet" href="styles.css?v=8708b3f9" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="preload" as="image" href="assets/img/demo/elizabeth-peddey/class-1600.webp" imagesrcset="assets/img/demo/elizabeth-peddey/class-800.webp 800w, assets/img/demo/elizabeth-peddey/class-1600.webp 1600w" imagesizes="100vw" />
 <link rel="canonical" href="https://getrealdays.com/" />
@@ -129,7 +129,7 @@
   .footer-biz .btn{min-width:140px;height:44px;justify-content:center}
   .footer-biz__foot a{color:var(--paper)!important;text-decoration:underline;text-underline-offset:3px;display:inline;min-height:0}
 
-  .op-spots .rail{margin:0;padding-top:var(--section-y)}
+  .op-spots .rail{margin:0;padding-block:var(--section-y)}   /* room above the dark What is RealDays block too (Ro, 6 Dec 2026) */
 
   /* What is RealDays (Ro, 6 Dec 2026): more room, text on the left, a carousel of photos from the
      businesses on RealDays on the right. */
@@ -253,39 +253,28 @@
           <h2 id="whatTitle">Book last-minute discount spots, without the value changing</h2>
           <p>Melbourne's small classes, workshops and adventures sometimes have a spare place. When one comes up, the business posts it on RealDays below the usual price, and you can book it any day it's on. The price drops. The class value doesn't. The list gets one round-up email a week, only when there are spots. You find something you'd never have planned, and the class gets one more person at the table.</p>
         </div>
-        <!-- Photos from the businesses on RealDays (Ro, 6 Dec 2026): the five in "Full price listings on RealDays" (#also),
+        <!-- Photos from the businesses on RealDays (Ro, 6 Dec 2026): three of the five in "Full price listings on RealDays" (#also;
+             Peachy Keen and Suigeneris left out, Ro, 6 Dec 2026: "not interested in the last min spot thing"),
              so take these slides away with that section after its month. Swipes without JavaScript;
              the script below adds the arrows' clicks and turns it every 5 seconds (not with reduced motion). -->
         <div class="reel" data-reel aria-roledescription="carousel" aria-label="Photos from businesses on RealDays">
           <div class="reel__track" tabindex="0">
-            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Peachy Keen Ceramics">
-              <a href="/peachy-keen-ceramics/">
-                <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/peachy-keen-ceramics/slab-800.avif 800w, /assets/img/demo/peachy-keen-ceramics/slab-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/peachy-keen-ceramics/slab-800.webp" srcset="/assets/img/demo/peachy-keen-ceramics/slab-800.webp 800w, /assets/img/demo/peachy-keen-ceramics/slab-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Hands lifting a rolled slab of clay at the workbench" loading="lazy" decoding="async" /></picture></div>
-                <p class="reel__cap">Peachy Keen Ceramics</p>
-              </a>
-            </div>
-            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Indigo Woodworks">
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Indigo Woodworks">
               <a href="/indigo-woodworks/">
                 <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/indigo-woodworks/new-workshop-class-800.avif 800w, /assets/img/demo/indigo-woodworks/new-workshop-class-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/indigo-woodworks/new-workshop-class-800.webp" srcset="/assets/img/demo/indigo-woodworks/new-workshop-class-800.webp 800w, /assets/img/demo/indigo-woodworks/new-workshop-class-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="People on a course oiling their upturned stools at a workbench in the new workshop, with the big door open to the paddock" loading="lazy" decoding="async" /></picture></div>
                 <p class="reel__cap">Indigo Woodworks</p>
               </a>
             </div>
-            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Elizabeth Peddey School of Cookery">
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Elizabeth Peddey School of Cookery">
               <a href="/elizabeth-peddey/">
                 <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/elizabeth-peddey/class-800.avif 800w, /assets/img/demo/elizabeth-peddey/class-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/elizabeth-peddey/class-800.webp" srcset="/assets/img/demo/elizabeth-peddey/class-800.webp 800w, /assets/img/demo/elizabeth-peddey/class-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Students in green aprons preparing leafy greens together at a kitchen bench" loading="lazy" decoding="async" /></picture></div>
                 <p class="reel__cap">Elizabeth Peddey School of Cookery</p>
               </a>
             </div>
-            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5: StudioMade">
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3: StudioMade">
               <a href="/studiomade/">
                 <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/studiomade/wheel-800.avif 800w, /assets/img/demo/studiomade/wheel-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/studiomade/wheel-800.webp" srcset="/assets/img/demo/studiomade/wheel-800.webp 800w, /assets/img/demo/studiomade/wheel-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Hands shaping a clay pot on the wheel with a rib tool" loading="lazy" decoding="async" /></picture></div>
                 <p class="reel__cap">StudioMade</p>
-              </a>
-            </div>
-            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Suigeneris Atelier">
-              <a href="/suigeneris-atelier/">
-                <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/couple-pencil-case/03-800.avif 800w, /assets/img/demo/suigeneris-atelier/couple-pencil-case/03-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/suigeneris-atelier/couple-pencil-case/03-800.webp" srcset="/assets/img/demo/suigeneris-atelier/couple-pencil-case/03-800.webp 800w, /assets/img/demo/suigeneris-atelier/couple-pencil-case/03-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Two people holding up the leather pencil cases they stitched, with their names stamped in gold" loading="lazy" decoding="async" /></picture></div>
-                <p class="reel__cap">Suigeneris Atelier</p>
               </a>
             </div>
           </div>
