@@ -154,19 +154,35 @@
 
   .op-spots .rail{margin:0;padding-top:var(--section-y)}
 
-  /* What is RealDays: one centred block. */
-  .op-what{text-align:center}
-  .rd .op-what .eyebrow{justify-content:center}
-  .op-what h2{margin:0 auto var(--s-5);max-width:30ch;font-size:var(--t-headline);line-height:1.08;letter-spacing:var(--ls-heading);text-wrap:balance}
+  /* What is RealDays (Ro, 6 Dec 2026): more room, text on the left, a carousel of photos from the
+     businesses on RealDays on the right. */
+  .rd .op-what{padding-block:var(--s-10)}
+  .op-what__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-9);align-items:center}
+  .op-what h2{margin:0 0 var(--s-5);max-width:16ch;font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance}
   .op-what .eyebrow{margin:0 0 var(--s-3)}
-  .op-what p:not(.eyebrow){margin:0 auto;max-width:68ch;font-size:var(--t-title);line-height:var(--lh-body);color:var(--ink)}
+  .op-what__copy p:not(.eyebrow){margin:0;max-width:52ch;font-size:var(--t-title);line-height:var(--lh-body);color:var(--ink)}
+
+  .reel{position:relative}
+  .reel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:4px}
+  .reel__track::-webkit-scrollbar{display:none}
+  .reel__slide{flex:0 0 100%;margin:0;scroll-snap-align:start}
+  .reel__slide a{display:block;color:inherit;text-decoration:none}
+  .reel__media{aspect-ratio:4/3;overflow:hidden;background:var(--panel)}
+  .reel__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .reel__slide a:hover img{transform:scale(1.02)}
+  .reel__cap{display:flex;align-items:center;min-height:40px;margin:var(--s-3) 0 0;padding-right:calc(2 * 40px + var(--s-2) + var(--s-4));font-family:var(--mono);font-size:var(--t-label);line-height:var(--lh-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink-2)}
+  .reel__slide a:hover .reel__cap{color:var(--ink)}
+  .reel__nav{position:absolute;right:0;bottom:0;display:flex;gap:var(--s-2)}
+  .reel__btn{display:grid;place-items:center;width:40px;height:40px;padding:0;background:transparent;color:var(--ink);border:var(--bw) solid var(--line);cursor:pointer}
+  .reel__btn:hover{background:var(--color-hover)}
+  .reel__btn svg{width:16px;height:16px}
 
   .op-faq{border-top:var(--bw) solid var(--line)}
   .op-faq h2{margin:0 0 var(--s-6);font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
   .op-faq .faq-list{margin-top:0}
   .op-faq__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--grid-gap)}
 
-  @media (max-width:1023px){.op-faq__grid{grid-template-columns:minmax(0,1fr)}.side__fields{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:1023px){.op-faq__grid,.op-what__grid{grid-template-columns:minmax(0,1fr)}.op-what__grid{gap:var(--s-7)}.side__fields{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:820px){
     .op-nav .navlink:first-child{display:none}
     .split-hero__head{padding:var(--s-8) var(--gutter) var(--s-6)}
@@ -177,9 +193,10 @@
     .side__card{padding:var(--s-4)}
     .join-row{flex-direction:column}
     .rd .side__card .btn--primary{width:100%}
-    .op-what p:not(.eyebrow){font-size:var(--t-body)}
+    .rd .op-what{padding-block:var(--s-9)}
+    .op-what__copy p:not(.eyebrow){font-size:var(--t-body)}
   }
-  @media (prefers-reduced-motion:reduce){.side,.side__panel,.side__arrow,.split-hero>video{transition:none}}
+  @media (prefers-reduced-motion:reduce){.side,.side__panel,.side__arrow,.split-hero>video,.reel__media img{transition:none}}
 </style>
 </head>
 <body class="rd home">
@@ -288,10 +305,53 @@
     </div>
 
     <section class="section op-what" id="what" aria-labelledby="whatTitle">
-      <div class="container">
-        <p class="label eyebrow">What is RealDays?</p>
-        <h2 id="whatTitle">A little serendipity, any day of the week</h2>
-        <p>Melbourne's small classes, workshops and adventures don't always fill. When a place opens up, the business posts it on RealDays below the usual price, and you can book it any day it's on. The price drops. The class value doesn't. The list gets one round-up email a week, only when there are spots. You find something you'd never have planned. They fill a place that would have sat empty.</p>
+      <div class="container op-what__grid">
+        <div class="op-what__copy">
+          <p class="label eyebrow">What is RealDays?</p>
+          <h2 id="whatTitle">Unplanned fun, real connection</h2>
+          <p>Melbourne's small classes, workshops and adventures don't always fill. When a place opens up, the business posts it on RealDays below the usual price, and you can book it any day it's on. The price drops. The class value doesn't. The list gets one round-up email a week, only when there are spots. You find something you'd never have planned. They fill a place that would have sat empty.</p>
+        </div>
+        <!-- Photos from the businesses on RealDays (Ro, 6 Dec 2026): the five in "Also on RealDays",
+             so take these slides away with that section after its month. Swipes without JavaScript;
+             the script below adds the arrows' clicks and turns it every 5 seconds (not with reduced motion). -->
+        <div class="reel" data-reel aria-roledescription="carousel" aria-label="Photos from businesses on RealDays">
+          <div class="reel__track" tabindex="0">
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Peachy Keen Ceramics">
+              <a href="/peachy-keen-ceramics/">
+                <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/peachy-keen-ceramics/slab-800.avif 800w, /assets/img/demo/peachy-keen-ceramics/slab-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/peachy-keen-ceramics/slab-800.webp" srcset="/assets/img/demo/peachy-keen-ceramics/slab-800.webp 800w, /assets/img/demo/peachy-keen-ceramics/slab-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Hands lifting a rolled slab of clay at the workbench" loading="lazy" decoding="async" /></picture></div>
+                <p class="reel__cap">Peachy Keen Ceramics</p>
+              </a>
+            </div>
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Indigo Woodworks">
+              <a href="/indigo-woodworks/">
+                <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/indigo-woodworks/new-workshop-class-800.avif 800w, /assets/img/demo/indigo-woodworks/new-workshop-class-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/indigo-woodworks/new-workshop-class-800.webp" srcset="/assets/img/demo/indigo-woodworks/new-workshop-class-800.webp 800w, /assets/img/demo/indigo-woodworks/new-workshop-class-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="People on a course oiling their upturned stools at a workbench in the new workshop, with the big door open to the paddock" loading="lazy" decoding="async" /></picture></div>
+                <p class="reel__cap">Indigo Woodworks</p>
+              </a>
+            </div>
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Elizabeth Peddey School of Cookery">
+              <a href="/elizabeth-peddey/">
+                <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/elizabeth-peddey/class-800.avif 800w, /assets/img/demo/elizabeth-peddey/class-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/elizabeth-peddey/class-800.webp" srcset="/assets/img/demo/elizabeth-peddey/class-800.webp 800w, /assets/img/demo/elizabeth-peddey/class-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Students in green aprons preparing leafy greens together at a kitchen bench" loading="lazy" decoding="async" /></picture></div>
+                <p class="reel__cap">Elizabeth Peddey School of Cookery</p>
+              </a>
+            </div>
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5: StudioMade">
+              <a href="/studiomade/">
+                <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/studiomade/wheel-800.avif 800w, /assets/img/demo/studiomade/wheel-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/studiomade/wheel-800.webp" srcset="/assets/img/demo/studiomade/wheel-800.webp 800w, /assets/img/demo/studiomade/wheel-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Hands shaping a clay pot on the wheel with a rib tool" loading="lazy" decoding="async" /></picture></div>
+                <p class="reel__cap">StudioMade</p>
+              </a>
+            </div>
+            <div class="reel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Suigeneris Atelier">
+              <a href="/suigeneris-atelier/">
+                <div class="reel__media"><picture><source type="image/avif" srcset="/assets/img/demo/suigeneris-atelier/couple-pencil-case/03-800.avif 800w, /assets/img/demo/suigeneris-atelier/couple-pencil-case/03-1600.avif 1600w" sizes="(min-width:1024px) 56vw, 100vw" /><img src="/assets/img/demo/suigeneris-atelier/couple-pencil-case/03-800.webp" srcset="/assets/img/demo/suigeneris-atelier/couple-pencil-case/03-800.webp 800w, /assets/img/demo/suigeneris-atelier/couple-pencil-case/03-1600.webp 1600w" sizes="(min-width:1024px) 56vw, 100vw" alt="Two people holding up the leather pencil cases they stitched, with their names stamped in gold" loading="lazy" decoding="async" /></picture></div>
+                <p class="reel__cap">Suigeneris Atelier</p>
+              </a>
+            </div>
+          </div>
+          <div class="reel__nav">
+            <button class="reel__btn" type="button" data-reel-prev aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button class="reel__btn" type="button" data-reel-next aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -451,6 +511,30 @@
   function fromHash() { var s = document.getElementById(location.hash.slice(1)); if (s && s.classList.contains('side')) sides.forEach(function (x) { set(x, x === s); }); }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+})();
+// The What is RealDays carousel (Ro, 6 Dec 2026): arrows go a photo at a time (wrapping round),
+// and it turns every 5 seconds while it's on screen and nobody is pointing at or in it.
+(function () {
+  var reel = document.querySelector('[data-reel]');
+  if (!reel) return;
+  var track = reel.querySelector('.reel__track');
+  var n = track.children.length;
+  function at() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function go(i) { track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' }); }
+  reel.querySelector('[data-reel-prev]').addEventListener('click', function () { go(at() - 1); });
+  reel.querySelector('[data-reel-next]').addEventListener('click', function () { go(at() + 1); });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(at() + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var held = false, seen = false;
+  reel.addEventListener('pointerenter', function () { held = true; });
+  reel.addEventListener('pointerleave', function () { held = false; });
+  reel.addEventListener('focusin', function () { held = true; });
+  reel.addEventListener('focusout', function () { held = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.5 }).observe(reel);
+  else seen = true;
+  setInterval(function () { if (seen && !held && !document.hidden) go(at() + 1); }, 5000);
 })();
 </script>
 </body>
