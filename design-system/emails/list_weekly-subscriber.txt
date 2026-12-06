@@ -1,0 +1,21 @@
+Subject: Last-minute spots this week
+
+Spare places this week
+Spare places at small, owner-run classes this week, at a last-minute price. Book and pay on RealDays.
+
+SUN 22 NOV
+10am  Wheel throwing taster, Example business, Sorrento. $130 per person, usually $170. 2 places left.
+https://api.getrealdays.com/spots/LS-ABC234
+6:30pm  Evening glaze night, Example business, Sorrento. $65 per person, usually $90. 1 place left.
+https://api.getrealdays.com/spots/LS-DEF567
+
+TUE 24 NOV
+6am  Sunrise paddle, Example business, Sorrento. $50 per person, usually $70. Drops to $40 at 12am Tue. 4 places left.
+https://api.getrealdays.com/spots/LS-GHJ892
+
+See all live spots: https://api.getrealdays.com/spots
+
+Places can go quickly; the page shows what's left. You can book up to 2 hours before the start.
+
+You're getting this because you joined the RealDays last-minute list. It comes on Thursdays at midday, only when there are spots.
+Unsubscribe: https://api.getrealdays.com/unsubscribe?t=0123456789abcdef0123456789abcdef
