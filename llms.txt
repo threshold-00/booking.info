@@ -7,7 +7,7 @@ Businesses can list a last-minute spot from the home page or the page for busine
 
 ## Pages
 - [Home: join the last-minute list, or list a last-minute spot](https://getrealdays.com/)
-- [For businesses: how listing a last-minute spot works, and sign-up](https://getrealdays.com/for-business/)
-- [Live spots, as JSON](https://api.getrealdays.com/spots/live.json): the spots on sale right now, soonest first. Empty when none are live.
+- [For businesses: how a business lists a last-minute spot, and sign-up](https://getrealdays.com/for-business/)
+- [Live spots, as JSON](https://api.getrealdays.com/spots/live.json): the spots bookable right now, soonest first. Empty when none are live.
 - [Privacy](https://getrealdays.com/privacy/)
 - [Booking terms](https://getrealdays.com/booking-terms/)
