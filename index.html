@@ -137,7 +137,7 @@
   /* A dark contrast block with a smaller photo (Ro, 6 Dec 2026: "smaller pic and have this in a divider/colour contrast block"). */
   .rd .op-what{padding-block:var(--s-9);background:var(--ink);color:var(--paper)}
   .op-what__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-9);align-items:center}
-  .op-what h2,.op-what__copy p:not(.eyebrow){color:var(--paper)!important}
+  .op-what h2,.op-what__copy>p:not(.eyebrow){color:var(--paper)!important}
   .op-what .eyebrow{color:var(--paper-2)}
   .op-what .eyebrow::before{background:var(--paper)}
   .op-what .reel{max-width:520px;justify-self:end;width:100%}
@@ -148,7 +148,12 @@
   .op-what .reel__btn:hover{background:var(--color-hover-dark)}
   .op-what h2{margin:0 0 var(--s-5);max-width:22ch;font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance}
   .op-what .eyebrow{margin:0 0 var(--s-3)}
-  .op-what__copy p:not(.eyebrow){margin:0;max-width:56ch;font-size:var(--t-title);line-height:var(--lh-body)}
+  .op-what__copy>p:not(.eyebrow){margin:0;max-width:56ch;font-size:var(--t-title);line-height:var(--lh-body)}
+  .op-what__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);margin:var(--s-7) 0 0;padding:0;list-style:none}
+  .op-what__steps li{padding-top:var(--s-4);border-top:var(--bw) solid var(--line-ui-dark)}
+  .op-what__steps .label{display:block;margin:0 0 var(--s-3);color:var(--paper-2)}
+  .op-what__steps h3{margin:0 0 var(--s-2);color:var(--paper);font-size:var(--t-title);font-weight:600;line-height:var(--lh-title);letter-spacing:var(--ls-heading)}
+  .op-what__steps p{margin:0;color:var(--paper-2)!important;font-size:var(--t-small);line-height:var(--lh-small);letter-spacing:var(--ls-small)}
 
   .reel{position:relative}
   .reel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:4px}
@@ -183,7 +188,8 @@
     .hero-card .join-row{flex-direction:column}
     .rd .hero-card .btn--primary{width:100%;justify-content:center}
     .footer-biz .biz-fields{grid-template-columns:minmax(0,1fr)}
-    .op-what__copy p:not(.eyebrow){font-size:var(--t-body)}
+    .op-what__copy>p:not(.eyebrow){font-size:var(--t-body)}
+    .op-what__steps{grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
     .rd .op-what{padding-block:var(--s-8)}
     .rd .op-faq{padding-block:var(--s-9)}
     .op-what .reel{justify-self:stretch;max-width:none}
@@ -250,8 +256,14 @@
       <div class="container op-what__grid">
         <div class="op-what__copy">
           <p class="label eyebrow">What is RealDays?</p>
-          <h2 id="whatTitle">Book last-minute discount spots, without the value changing</h2>
-          <p>Melbourne's small classes, workshops and adventures sometimes have a spare place. When one comes up, the business posts it on RealDays below the usual price, and you can book it any day it's on. The price drops. The class value doesn't. The list gets one round-up email a week, only when there are spots. You find something you'd never have planned, and the class gets one more person at the table.</p>
+          <h2 id="whatTitle">Same class, booked later, for less</h2>
+          <p>When a Melbourne class, workshop or adventure has a spare place, the business posts it here below the usual price. The price drops. The class value doesn't.</p>
+          <!-- Booking from the customer's side, in three steps (Ro, 6 Dec 2026: "demonstrate the process of booking from a customer pov and make it sound simple") -->
+          <ol class="op-what__steps">
+            <li><span class="label">01</span><h3>Join the list</h3><p>One email a week, only when there are spots.</p></li>
+            <li><span class="label">02</span><h3>Pick a spot</h3><p>Each one shows its price beside the usual price.</p></li>
+            <li><span class="label">03</span><h3>Book and turn up</h3><p>Your name, your email and a card. No account needed.</p></li>
+          </ol>
         </div>
         <!-- Photos from the businesses on RealDays (Ro, 6 Dec 2026): three of the five in "Full price listings on RealDays" (#also;
              Peachy Keen and Suigeneris left out, Ro, 6 Dec 2026: "not interested in the last min spot thing"),
