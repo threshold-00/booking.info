@@ -11,8 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css?v=edb2df04" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
-<link rel="preload" as="image" href="assets/video/hero-desktop-poster.jpg" media="(min-width:641px)" />
-<link rel="preload" as="image" href="assets/video/hero-mobile-poster.jpg" media="(max-width:640px)" />
+<link rel="preload" as="image" href="assets/img/terms/friends-2400.webp" imagesrcset="assets/img/terms/friends-1200.webp 1200w, assets/img/terms/friends-2400.webp 2400w" imagesizes="100vw" />
 <link rel="canonical" href="https://getrealdays.com/" />
 <link rel="icon" href="assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
 <meta property="og:type" content="website" />
@@ -91,7 +90,7 @@
   .op-nav .navlink{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase}
 
   /* Headings here are set tighter than the --lh tokens (Ro, 4 Dec 2026: "decrease leading of heading text"). */
-  /* The hero fills the screen under the header: the video, the heading, two halves. */
+  /* The hero fills the screen under the header: a still photo, the heading, two halves. */
   .split-hero{position:relative;isolation:isolate;display:grid;grid-template-rows:1fr auto;min-height:calc(100svh - var(--header-h,73px));color:var(--paper);background:var(--ink);overflow:hidden}
   .split-hero>picture{position:absolute;inset:0;z-index:-2}
   .split-hero>picture img,.split-hero>video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
@@ -149,6 +148,15 @@
   .side__ticks{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);margin:0;padding:0;list-style:none;font-size:var(--t-small);color:var(--ink-2)}
   .side__ticks li{display:flex;align-items:center;gap:var(--s-2)}
   .side__ticks svg{flex:none;width:14px;height:14px}
+  .side__more{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  /* The customer half is always open: the email box shows straight away, in the row, on every screen. */
+  .side--static .side__toggle{cursor:default}
+  .side--static .side__title{margin:0}
+  .rd .side--static .side__panel{position:static;grid-template-rows:1fr;opacity:1;visibility:visible;padding:0;border:0;background:none}
+  .rd .side--static .side__card{padding:0;border:0;background:transparent}
+  .side--static .side__card .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .side--static .join-row{margin-top:0;max-width:560px}
+  .side--static.side:hover,.side--static.side:focus-within{background:var(--paper)}
 
   .split-hero .hero-pause{top:var(--s-4);bottom:auto;right:var(--gutter)}
 
@@ -207,21 +215,17 @@
       <nav class="op-nav" aria-label="Main">
         <a href="#what" class="navlink">What is RealDays?</a>
         <a href="#faq" class="navlink">Questions</a>
+        <a href="/for-business/" class="navlink">For businesses</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section id="hero" class="split-hero" aria-labelledby="heroTitle">
-      <!-- The old homepage's background video (app.js starts it; the still stays with reduced motion). -->
+      <!-- A still photo, no video (Ro, 6 Dec 2026: "dont have the video in the background. static high res image only"). -->
       <picture>
-        <source media="(max-width:640px)" srcset="assets/video/hero-mobile-poster.jpg" />
-        <img src="assets/video/hero-desktop-poster.jpg" width="1920" height="1080" alt="" aria-hidden="true" loading="eager" fetchpriority="high" />
+        <img src="assets/img/terms/friends-2400.webp" srcset="assets/img/terms/friends-1200.webp 1200w, assets/img/terms/friends-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" aria-hidden="true" loading="eager" fetchpriority="high" />
       </picture>
-      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-        <source media="(max-width:640px)" src="assets/video/hero-mobile.mp4" type="video/mp4" />
-        <source src="assets/video/hero-desktop.mp4" type="video/mp4" />
-      </video>
       <div class="split-hero__head">
         <h1 id="heroTitle">The best days are the ones you didn't plan.</h1>
         <p>Discounted last-minute spots at classes, workshops and adventures around Melbourne, Victoria, Australia</p>
@@ -230,17 +234,18 @@
       <div class="sides">
         <!-- Customers: the last-minute list. form[data-subscribe] posts { email } to the booking
              service's POST /subscribe (app.js). Keep the consent line word for word. -->
-        <div class="side" id="join">
-          <button type="button" class="side__toggle" aria-expanded="false" aria-controls="joinPanel">
+        <!-- Always open, so joining is one email away (Ro, 6 Dec 2026: "want to make it rlly easy for customer to sign up"). -->
+        <div class="side side--static" id="join">
+          <div class="side__toggle">
             <span class="side__label">Say yes to something</span>
-            <span class="side__title">I'm looking for a little last-minute happiness<svg class="side__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-          </button>
+            <h2 class="side__title">I'm looking for a little last-minute happiness</h2>
+          </div>
           <div class="side__panel" id="joinPanel">
             <div>
               <form class="side__card" data-subscribe action="https://api.getrealdays.com/subscribe" method="post">
                 <label class="label" for="joinEmail">Your email</label>
                 <div class="join-row">
-                  <input id="joinEmail" type="email" name="email" autocomplete="email" required />
+                  <input id="joinEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
                   <button type="submit" class="btn--primary">Join the list</button>
                 </div>
                 <p class="side__note">One email a week with live spots. Unsubscribe any time. <a href="/privacy/#last-minute-list">Privacy</a></p>
@@ -286,10 +291,10 @@
           <ul class="side__ticks">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Stripe only if someone books</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free while we grow, a month's notice before any change</li>
+            <li><a class="side__more" href="/for-business/">How it works for businesses</a></li>
           </ul>
         </div>
       </div>
-      <button type="button" class="hero-pause" id="heroPause" hidden>Pause video</button>
     </section>
 
     <!-- Live spots (Ro, 15 Nov 2026): app.js fills #railSpots from the booking service's
@@ -495,7 +500,7 @@
 // The two hero halves (Ro, 4 Dec 2026): hover opens a side's form on desktop (CSS); a tap or click
 // on its heading opens it everywhere, and opening one closes the other.
 (function () {
-  var sides = [].slice.call(document.querySelectorAll('.side'));
+  var sides = [].slice.call(document.querySelectorAll('.side:not(.side--static)'));
   function set(side, open) {
     side.classList.toggle('is-open', open);
     side.querySelector('.side__toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
