@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=5ff5326a" />
+<link rel="stylesheet" href="../styles.css?v=88cd2b6c" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="canonical" href="https://getrealdays.com/for-business/" />
 <link rel="icon" href="../assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
@@ -53,6 +53,13 @@
   .op-nav .navlink{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase}
 
   .fb-hero{padding-block:var(--s-8) var(--s-9);border-bottom:var(--bw) solid var(--line)}
+  /* The hero on ink (Ro, 6 Dec 2026: "make this the dark bg instead"), like the home page's What is RealDays? block; the sign-up card stays light */
+  .rd .fb-hero{background:var(--ink);color:var(--paper);border-bottom:0}
+  .fb-hero h1,.fb-hero .fb-ticks{color:var(--paper)}
+  .fb-hero .lede{color:var(--paper-2)}
+  .fb-hero .eyebrow{color:var(--paper-2)}
+  .fb-hero .eyebrow::before{background:var(--paper)}
+  .fb-hero .fb-card{color:var(--ink);border-color:var(--panel)}
   .fb-hero__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s-9);align-items:center}
   .fb-hero h1{margin:0 0 var(--s-5);max-width:18ch;font-size:var(--t-display);font-weight:600;line-height:var(--lh-display);letter-spacing:var(--ls-heading);text-wrap:balance}
   .fb-hero .eyebrow{margin:0 0 var(--s-3)}
@@ -79,6 +86,8 @@
   .fb-section h2{margin:0 0 var(--s-7);max-width:22ch;font-size:var(--t-headline);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);text-wrap:balance}
   .fb-section .eyebrow{margin:0 0 var(--s-3)}
   .fb-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-7) var(--grid-gap);margin:0;padding:0;list-style:none}
+  /* Google Material Symbols, outlined (Apache 2.0), inlined so nothing loads from Google (Ro, 6 Dec 2026) */
+  .fb-icon{display:block;width:28px;height:28px;margin:0 0 var(--s-3);fill:var(--ink)}
   .fb-benefits h3,.fb-steps h3{margin:0 0 var(--s-2);font-size:var(--t-title);line-height:var(--lh-title);letter-spacing:var(--ls-text)}
   .fb-benefits p,.fb-steps p{margin:0;max-width:40ch;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
   .fb-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap);margin:0;padding:0;list-style:none;counter-reset:step}
@@ -163,12 +172,11 @@
         <p class="label eyebrow">Why RealDays</p>
         <h2 id="whyTitle">A spare place is a booking waiting to happen</h2>
         <ul class="fb-benefits">
-          <li><h3>A fuller room</h3><p>The class runs anyway. A spare place that books at the last minute is money you'd otherwise never see, and one more person at the table.</p></li>
-          <li><h3>Reach new people</h3><p>People on the list are looking for something to do this week, and many won't have found you yet.</p></li>
-          <li><h3>Free while we grow</h3><p>No fee on bookings for now, and at least a month's notice before any change.</p></li>
-          <li><h3>You stay in charge</h3><p>You choose the class, the time, how many places and the last-minute price. Your usual price stays your usual price.</p></li>
-          <li><h3>Quick to set up</h3><p>Paste your website link and we fill in your details. Posting a spot takes a couple of minutes.</p></li>
-          <li><h3>No bank details to start</h3><p>Post a spot with nothing set up. You connect Stripe only when someone books, so you can get paid.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M0-240v-53q0-38.57 41.5-62.78Q83-380 150.38-380q12.16 0 23.39.5t22.23 2.15q-8 17.35-12 35.17-4 17.81-4 37.18v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-19.86-3.5-37.43T765-377.27q11-1.73 22.17-2.23 11.17-.5 22.83-.5 67.5 0 108.75 23.77T960-293v53H780Zm-480-60h360v-6q0-37-50.5-60.5T480-390q-79 0-129.5 23.5T300-305v5ZM149.57-410q-28.57 0-49.07-20.56Q80-451.13 80-480q0-29 20.56-49.5Q121.13-550 150-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T149.57-410Zm660 0q-28.57 0-49.07-20.56Q740-451.13 740-480q0-29 20.56-49.5Q781.13-550 810-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T809.57-410ZM480-480q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm.35-60Q506-540 523-557.35t17-43Q540-626 522.85-643t-42.5-17q-25.35 0-42.85 17.15t-17.5 42.5q0 25.35 17.35 42.85t43 17.5ZM480-300Zm0-300Z"/></svg><h3>A fuller room</h3><p>The class runs anyway. A spare place that books at the last minute is money you'd otherwise never see, and one more person at the table.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M730-450v-60h150v60H730Zm50 290-121-90 36-48 121 90-36 48Zm-82-503-36-48 118-89 36 48-118 89ZM210-200v-160h-70q-24.75 0-42.37-17.63Q80-395.25 80-420v-120q0-24.75 17.63-42.38Q115.25-600 140-600h180l200-120v480L320-360h-50v160h-60Zm250-146v-268l-124 74H140v120h196l124 74Zm100 0v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg><h3>Reach new people</h3><p>People on the list are looking for something to do this week, and many won't have found you yet.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M668.5-531.5Q680-543 680-560t-11.5-28.5Q657-600 640-600t-28.5 11.5Q600-577 600-560t11.5 28.5Q623-520 640-520t28.5-11.5ZM320-620h200v-60H320v60ZM180-120q-34-114-67-227.5T80-580q0-92 64-156t156-64h200q29-38 70.5-59t89.5-21q25 0 42.5 17.5T720-820q0 6-1.5 12t-3.5 11q-4 11-7.5 22.5T702-751l91 91h87v279l-113 37-67 224H480v-80h-80v80H180Zm45-60h115v-80h200v80h115l63-210 102-35v-175h-52L640-728q1-25 6.5-48.5T658-824q-38 10-72 29.5T534-740H300q-66.29 0-113.14 46.86Q140-646.29 140-580q0 103.16 29 201.58Q198-280 225-180Zm255-322Z"/></svg><h3>Free while we grow</h3><p>No fee on bookings for now, and at least a month's notice before any change.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg><h3>You stay in charge</h3><p>You choose the class, the time, how many places and the last-minute price. Your usual price stays your usual price.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m393-165 279-335H492l36-286-253 366h154l-36 255Zm-73 85 40-280H160l360-520h80l-40 320h240L400-80h-80Zm154-396Z"/></svg><h3>Quick to set up</h3><p>Paste your website link and we fill in your details. Posting a spot takes a couple of minutes.</p></li>
         </ul>
       </div>
     </section>
