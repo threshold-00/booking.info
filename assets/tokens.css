@@ -3,7 +3,7 @@
 :root{
   /* 4.1 fonts. Chivo Mono is the only mono; all mono text is uppercase. The site loads
      Overused Grotesk 400 and 600 only (no 500 face: a 500 falls back to 400). */
-  --display:'Manrope','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --display:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;
   --mono:'Chivo Mono',ui-monospace,monospace;
   --font-body:var(--display);
   --w-regular:400;--w-strong:600;--w-mono:400;

@@ -1,12 +1,9 @@
-/* Manrope for headings and text (Ro, 6 Dec 2026: "I kind of want to see what manrope looks like on it"),
-   from Google Fonts like Chivo Mono, free under the SIL Open Font License. Helvetica Neue stays as the fallback. */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
-/* Self-hosted font for headings and text: Overused Grotesk (Ro, 1 Dec 2026, replacing Overused Grotesk),
+/* Self-hosted font for headings and text: Overused Grotesk (Ro, 1 Dec 2026; back again 6 Dec 2026 after Helvetica Neue and a Manrope preview),
    Roman (400) and SemiBold (600), free under the SIL Open Font License
    (assets/fonts/overusedgrotesk-LICENSE.txt). */
 @font-face{font-family:'Overused Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/overusedgrotesk-400.woff2') format('woff2')}
 @font-face{font-family:'Overused Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/overusedgrotesk-600.woff2') format('woff2')}
-:root{--ink:#17171a;--paper:#f3f2ee;--panel:#f7f6f3;--line:rgba(23,23,26,0.14);--display:'Manrope','Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'Chivo Mono',ui-monospace,monospace;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--gutter:20px;--section-y:var(--s-8);--r-pill:999px;
+:root{--ink:#17171a;--paper:#f3f2ee;--panel:#f7f6f3;--line:rgba(23,23,26,0.14);--display:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'Chivo Mono',ui-monospace,monospace;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--gutter:20px;--section-y:var(--s-8);--r-pill:999px;
   --ink-2:rgba(23,23,26,.70);--ink-3:rgba(23,23,26,.62);--ink-disabled:rgba(23,23,26,.45);--paper-2:rgba(243,242,238,.78);--paper-3:rgba(243,242,238,.62);--line-ui:rgba(23,23,26,.50);--line-dark:rgba(243,242,238,.18);--line-ui-dark:rgba(243,242,238,.40);--tint-hover:rgba(23,23,26,.04);--tint-hover-dark:rgba(243,242,238,.12);--paper-glass:rgba(243,242,238,.92);--scrim:linear-gradient(180deg,rgba(23,23,26,.5),rgba(23,23,26,.65));--scrim-side:linear-gradient(90deg,rgba(23,23,26,.9),rgba(23,23,26,.82) 55%,rgba(23,23,26,.6));--scrim-strong:rgba(23,23,26,.95);--focus:var(--ink);--focus-dark:var(--paper);--focus-offset:2px;--shadow-float:0 6px 20px rgba(23,23,26,.18);--shadow-bar:0 -6px 20px rgba(23,23,26,.12);
   /* Type system (Ro, 20 Nov 2026): one scale for every page, seven sizes, each with one job.
      Display 40 to 72px: the homepage and /last-minute/ hero headings only.
