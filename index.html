@@ -152,7 +152,7 @@
 
   .split-hero .hero-pause{top:var(--s-4);bottom:auto;right:var(--gutter)}
 
-  .op-spots .rail{margin:0;padding-block:var(--s-6) var(--s-7)}
+  .op-spots .rail{margin:0;padding-top:var(--section-y)}
 
   /* What is RealDays (Ro, 6 Dec 2026): more room, text on the left, a carousel of photos from the
      businesses on RealDays on the right. */
@@ -212,19 +212,6 @@
   </header>
 
   <main id="main">
-    <!-- Live spots (Ro, 15 Nov 2026): app.js fills #railSpots from the booking service's
-         GET /spots/live.json and shows the row only when at least one spot is live.
-         Right under the header, above the hero, when there are spots (Ro, 6 Dec 2026). -->
-    <div class="container op-spots">
-      <section class="rail" id="railSpotsSection" aria-labelledby="railSpotsTitle" hidden>
-        <div class="rail-head">
-          <div><h2 class="section-title" id="railSpotsTitle">Spots right now</h2><p class="section-count label" id="railSpotsCount"></p></div>
-          <a class="see-all" id="railSpotsAll" href="https://api.getrealdays.com/spots" hidden>See all</a>
-        </div>
-        <div class="card-grid" id="railSpots"></div>
-      </section>
-    </div>
-
     <section id="hero" class="split-hero" aria-labelledby="heroTitle">
       <!-- The old homepage's background video (app.js starts it; the still stays with reduced motion). -->
       <picture>
@@ -304,6 +291,18 @@
       </div>
       <button type="button" class="hero-pause" id="heroPause" hidden>Pause video</button>
     </section>
+
+    <!-- Live spots (Ro, 15 Nov 2026): app.js fills #railSpots from the booking service's
+         GET /spots/live.json and shows the row only when at least one spot is live. -->
+    <div class="container op-spots">
+      <section class="rail" id="railSpotsSection" aria-labelledby="railSpotsTitle" hidden>
+        <div class="rail-head">
+          <div><h2 class="section-title" id="railSpotsTitle">Spots right now</h2><p class="section-count label" id="railSpotsCount"></p></div>
+          <a class="see-all" id="railSpotsAll" href="https://api.getrealdays.com/spots" hidden>See all</a>
+        </div>
+        <div class="card-grid" id="railSpots"></div>
+      </section>
+    </div>
 
     <section class="section op-what" id="what" aria-labelledby="whatTitle">
       <div class="container op-what__grid">
