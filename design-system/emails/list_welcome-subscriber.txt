@@ -1,0 +1,34 @@
+Subject: You're on the RealDays last-minute list
+
+You're on the list.
+
+Coming up
+Every last-minute spot coming up right now. Tap one to book.
+
+Wheel throwing taster, Example business, Sorrento. $130 per person, usually $170.
+Sun 22 Nov, 10am. 2 places left.
+https://api.getrealdays.com/spots/LS-ABC234?utm_source=realdays&utm_medium=email&utm_campaign=list-welcome
+
+Evening glaze night, Example business, Sorrento. $65 per person, usually $90.
+Sun 22 Nov, 6:30pm. 1 place left.
+https://api.getrealdays.com/spots/LS-DEF567?utm_source=realdays&utm_medium=email&utm_campaign=list-welcome
+
+Sunrise paddle, Example business, Sorrento. $50 per person, usually $70. Drops to $40 at 12am Tue.
+Tue 24 Nov, 6am. 4 places left.
+https://api.getrealdays.com/spots/LS-GHJ892?utm_source=realdays&utm_medium=email&utm_campaign=list-welcome
+
+Natural wine and cheese tasting, Example business, Sorrento. $60 per person, usually $85.
+Wed 25 Nov, 7pm. 3 places left.
+https://api.getrealdays.com/spots/LS-KLM345?utm_source=realdays&utm_medium=email&utm_campaign=list-welcome
+
+Thanks for joining. Small, owner-run classes sometimes have a spare place or two in the last week. When they do, the business can offer it at a last-minute price, and you hear about it first.
+
+How it works
+1. Once a week we email you the spare places for the week ahead. No spots that week, no email.
+2. Each spot shows the time, the last-minute price, the usual price and how many places are left.
+3. Tap Book this spot, then book and pay on RealDays. Places can go quickly, and you can book up to 2 hours before the start.
+
+Add hello@getrealdays.com to your contacts so the emails land in your inbox, not junk.
+
+You're getting this because you joined the RealDays last-minute list.
+Unsubscribe: https://api.getrealdays.com/unsubscribe?t=0123456789abcdef0123456789abcdef

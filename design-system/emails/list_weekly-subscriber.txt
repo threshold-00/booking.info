@@ -3,19 +3,23 @@ Subject: Last-minute spots this week
 Spare places this week
 Spare places at small, owner-run classes this week, at a last-minute price. Book and pay on RealDays.
 
-SUN 22 NOV
-10am  Wheel throwing taster, Example business, Sorrento. $130 per person, usually $170. 2 places left.
-https://api.getrealdays.com/spots/LS-ABC234
-6:30pm  Evening glaze night, Example business, Sorrento. $65 per person, usually $90. 1 place left.
-https://api.getrealdays.com/spots/LS-DEF567
+Wheel throwing taster, Example business, Sorrento. $130 per person, usually $170.
+Sun 22 Nov, 10am. 2 places left.
+https://api.getrealdays.com/spots/LS-ABC234?utm_source=realdays&utm_medium=email&utm_campaign=list-weekly
 
-TUE 24 NOV
-6am  Sunrise paddle, Example business, Sorrento. $50 per person, usually $70. Drops to $40 at 12am Tue. 4 places left.
-https://api.getrealdays.com/spots/LS-GHJ892
+Evening glaze night, Example business, Sorrento. $65 per person, usually $90.
+Sun 22 Nov, 6:30pm. 1 place left.
+https://api.getrealdays.com/spots/LS-DEF567?utm_source=realdays&utm_medium=email&utm_campaign=list-weekly
 
-See all live spots: https://api.getrealdays.com/spots
+Sunrise paddle, Example business, Sorrento. $50 per person, usually $70. Drops to $40 at 12am Tue.
+Tue 24 Nov, 6am. 4 places left.
+https://api.getrealdays.com/spots/LS-GHJ892?utm_source=realdays&utm_medium=email&utm_campaign=list-weekly
 
-Places can go quickly; the page shows what's left. You can book up to 2 hours before the start.
+Natural wine and cheese tasting, Example business, Sorrento. $60 per person, usually $85.
+Wed 25 Nov, 7pm. 3 places left.
+https://api.getrealdays.com/spots/LS-KLM345?utm_source=realdays&utm_medium=email&utm_campaign=list-weekly
 
-You're getting this because you joined the RealDays last-minute list. It comes on Thursdays at midday, only when there are spots.
+Places can go quickly. You can book up to 2 hours before the start.
+
+You're getting this because you joined the RealDays last-minute list.
 Unsubscribe: https://api.getrealdays.com/unsubscribe?t=0123456789abcdef0123456789abcdef
