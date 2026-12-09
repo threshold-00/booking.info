@@ -1973,9 +1973,15 @@ var SPOT_PLACES_LEFT = true;
   }
   function carryOn(v, why) {
     var q = new URLSearchParams();
-    ['business_name', 'name', 'email', 'website'].forEach(function (k) { if (v[k]) q.set(k, v[k]); });
+    ['business_name', 'name', 'email', 'website', 'auto_hours', 'auto_off'].forEach(function (k) { if (v[k]) q.set(k, v[k]); });
     say(why);
     setTimeout(function () { location.href = signupPage + '#' + q.toString(); }, 1200);
+  }
+  var autoWhen = form.querySelector('[data-field="auto_hours"]'), autoOff = form.querySelector('[data-field="auto_off"]');
+  if (autoWhen && autoOff) {
+    var syncAuto = function () { autoOff.disabled = autoWhen.value === 'off'; };
+    autoWhen.addEventListener('change', syncAuto);
+    syncAuto();
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -2000,6 +2006,9 @@ var SPOT_PLACES_LEFT = true;
     if (first) { say(''); first.focus(); return; }
     var body = { business_name: v.business_name, name: v.name, email: v.email, company_url: v.company_url, spots: true, plan: 'lite', source: source };
     if (v.website) body.website = v.website;
+    // Fill spare places automatically (Ro, 9 Dec 2026): a standing rule, sent as auto_list. The booking service stores and runs it once its side is built.
+    if (v.auto_hours === 'off') body.auto_list = null;
+    else if (v.auto_hours) body.auto_list = { hours_before: Number(v.auto_hours), percent_off: Number(v.auto_off) };
     btn.disabled = true;
     say('Sending...');
     fetch(api + '/auth/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
