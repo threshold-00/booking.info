@@ -1850,10 +1850,11 @@ var SPOT_PLACES_LEFT = true;
     .then(function (data) {
       clearTimeout(timer);
       if (late || !data || !Array.isArray(data.spots)) return;
-      var cards = data.spots.map(card).filter(Boolean);
+      var biz = section.getAttribute('data-business');
+      var cards = data.spots.filter(function (s) { return !biz || s.business_name === biz; }).map(card).filter(Boolean);
       if (!cards.length) return;
       cards.forEach(function (c) { grid.appendChild(c); });
-      var total = Math.max(+data.count || 0, cards.length);
+      var total = biz ? cards.length : Math.max(+data.count || 0, cards.length);
       var countEl = document.getElementById('railSpotsCount');
       if (countEl) countEl.textContent = total === 1 ? '1 spot' : total + ' spots';
       var all = document.getElementById('railSpotsAll'), list = own(data.list_url);
