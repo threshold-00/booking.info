@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=0209c3a3" />
+<link rel="stylesheet" href="../styles.css?v=971a35c7" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="canonical" href="https://getrealdays.com/for-business/" />
 <link rel="icon" href="../assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
@@ -81,6 +81,9 @@
   .fb-fields label{display:grid;gap:var(--s-1)}
   .fb-fields .label{color:var(--ink-2)}
   .rd .fb-card input{display:block;width:100%;min-width:0;height:48px;min-height:48px;padding:0 var(--s-3);border:var(--bw) solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:var(--t-body)}
+  .fb-card .auto-list legend,.fb-card .auto-list__sub{color:var(--ink-2)}
+  .fb-card .auto-list select{border:var(--bw) solid var(--ink);height:48px}
+  .fb-card .auto-list__help{color:var(--ink-2)}
   .rd .fb-card .btn--primary{width:100%;justify-content:center;height:48px;min-height:48px;margin-top:var(--s-5)}
   .fb-card .biz-signup__err{font-size:var(--t-small)}
   .fb-note{margin:var(--s-3) 0 0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
@@ -188,6 +191,14 @@
             <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
             <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
           </div>
+          <fieldset class="auto-list">
+            <legend class="label">Fill spare places automatically</legend>
+            <div class="auto-list__row">
+              <label><span class="auto-list__sub">When</span><select data-field="auto_hours"><option value="48" selected>48 hours before</option><option value="24">24 hours before</option><option value="72">72 hours before</option><option value="off">Off, I'll post spots myself</option></select></label>
+              <label><span class="auto-list__sub">Last-minute price</span><select data-field="auto_off"><option value="10">10% off</option><option value="15" selected>15% off</option><option value="20">20% off</option><option value="25">25% off</option></select></label>
+            </div>
+            <p class="auto-list__help">We list your classes that haven't sold out. You accept each booking, so a full class is one tap to decline.</p>
+          </fieldset>
           <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
           <input type="hidden" name="spots" value="1" />
           <input type="hidden" name="lite" value="1" />
@@ -285,6 +296,6 @@
   </div>
   </footer>
 </div>
-<script src="../app.js?v=81284e30"></script>
+<script src="../app.js?v=be694a92"></script>
 </body>
 </html>
