@@ -121,6 +121,7 @@
   .fb-faq .faq-item p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
   .fb-cta .footer-spots__head p:not(.eyebrow),.fb-cta__go p{margin:var(--s-3) 0 0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--paper-2)}
+  .fb-cta .footer-spots__head a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   .fb-cta__go{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;align-self:end}
   .fb-cta__go p{margin:0;max-width:36ch}
   .fb-cta .btn{min-width:140px;height:44px;justify-content:center}
@@ -191,7 +192,7 @@
           <input type="hidden" name="spots" value="1" />
           <input type="hidden" name="lite" value="1" />
           <button type="submit" class="btn--primary">List a spot</button>
-          <p class="fb-note">By signing up you agree to the <a href="/for-business/terms/">business terms</a>. Already signed up? <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a></p>
+          <p class="fb-note">By signing up you agree to the <a href="/for-business/terms/">business terms</a>. Already signed up? <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a>. Questions? Call Ro on <a href="tel:+61466567953">0466 567 953</a>.</p>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -254,6 +255,10 @@
             <summary>What if a customer cancels?</summary>
             <p>Last-minute spots are final, so there's no refund if the customer cancels. If you cancel, they get a full refund. <a href="/booking-terms/">Booking terms</a></p>
           </details>
+          <details class="faq-item">
+            <summary>Can I talk to someone?</summary>
+            <p>Yes. Call Ro on <a href="tel:+61466567953">0466 567 953</a> or email <a href="mailto:rowena@getrealdays.com">rowena@getrealdays.com</a>.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -264,7 +269,7 @@
     <!-- The closing call to sign up, the home page's footer business box (Ro, 6 Dec 2026: "make it like the one on the
          homepage"). A button up to the sign-up form, not a second form: app.js wires one form[data-spots-signup] a page. -->
     <div class="container footer-spots on-dark fb-cta">
-      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">Got a spare place this week?</h2><p>Free while we grow, with a month's notice before any change. Stripe only if someone books.</p></div>
+      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">Got a spare place this week?</h2><p>Free while we grow, with a month's notice before any change. Stripe only if someone books. Questions? Call Ro on <a href="tel:+61466567953">0466 567 953</a>.</p></div>
       <div class="fb-cta__go"><p>Paste your website and we'll fill in your details. It takes a couple of minutes.</p><a class="btn" href="#signup">List a spot</a></div>
     </div>
     <div class="container label">
