@@ -3,7 +3,7 @@
 
 RealDays is one page. When a small Melbourne business has spare places in a class, workshop or adventure in the next week, it posts them on RealDays as last-minute spots, usually below the usual price. Spots go up as businesses post them and can be booked any day they're on. People can join the last-minute list for one round-up email a week, sent only when there are spots. Spots are booked and paid by card on RealDays, with no account, up to 2 hours before the start. Last-minute spots are final: no refund if the customer cancels, a full refund if the business cancels. RealDays doesn't list businesses or experiences beyond their live spots.
 
-Businesses sign up from the home page or the page for businesses with their website link. RealDays reads their booking calendar and lists classes that haven't filled 24, 48 or 72 hours before, at the business's last-minute price, and emails the business before each one goes live. Businesses can also post spots themselves. They set up Stripe only when someone books.
+Businesses sign up from the home page or the page for businesses with their website link. RealDays reads the public booking calendar on their website (or a private calendar link the business shares) and lists classes that haven't filled 24, 48 or 72 hours before, at the business's last-minute price, and emails the business before each one goes live. Businesses can also post spots themselves. They set up Stripe only when someone books.
 
 ## Pages
 - [Home: join the last-minute list, or list a last-minute spot](https://getrealdays.com/)
