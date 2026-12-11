@@ -6,8 +6,8 @@
 <!-- For businesses (Ro, 6 Dec 2026: "add in a for business page with the basic detail needed for business,
      highlighting benefits for them. they can sign up here"). The sign-up form is the homepage's
      business form, wired by app.js (form[data-spots-signup]). -->
-<title>List a last-minute spot | RealDays for businesses</title>
-<meta name="description" content="RealDays reads your booking calendar and fills your empty places: classes that haven't filled go up 24, 48 or 72 hours before at a discount you choose." />
+<title>Fill the spare places in your classes | RealDays for businesses</title>
+<meta name="description" content="RealDays reads your booking calendar and lists classes that haven't filled 24, 48 or 72 hours before, at a discount you choose, for Melbourne customers. Nothing to post." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -18,14 +18,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RealDays" />
 <meta property="og:url" content="https://getrealdays.com/for-business/" />
-<meta property="og:title" content="List a last-minute spot | RealDays for businesses" />
-<meta property="og:description" content="RealDays reads your booking calendar and fills your empty places: classes that haven't filled go up 24, 48 or 72 hours before at a discount you choose." />
+<meta property="og:title" content="Fill the spare places in your classes | RealDays for businesses" />
+<meta property="og:description" content="RealDays reads your booking calendar and lists classes that haven't filled 24, 48 or 72 hours before, at a discount you choose, for Melbourne customers. Nothing to post." />
 <meta property="og:image" content="https://getrealdays.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="List a last-minute spot | RealDays for businesses" />
-<meta name="twitter:description" content="RealDays reads your booking calendar and fills your empty places: classes that haven't filled go up 24, 48 or 72 hours before at a discount you choose." />
+<meta name="twitter:title" content="Fill the spare places in your classes | RealDays for businesses" />
+<meta name="twitter:description" content="RealDays reads your booking calendar and lists classes that haven't filled 24, 48 or 72 hours before, at a discount you choose, for Melbourne customers. Nothing to post." />
 <meta name="twitter:image" content="https://getrealdays.com/assets/og-image.png" />
 <script type="application/ld+json">
 {
@@ -41,7 +41,7 @@
     },
     {
       "@type": "WebPage",
-      "name": "List a last-minute spot",
+      "name": "RealDays for businesses",
       "url": "https://getrealdays.com/for-business/",
       "dateModified": "2026-12-06"
     }
@@ -169,13 +169,13 @@
       <div class="container fb-hero__grid">
         <div class="fb-hero__copy on-dark">
           <p class="label eyebrow">For businesses</p>
-          <h1 id="fbTitle">We read your calendar and fill your empty places.</h1>
+          <h1 id="fbTitle">We fill the spare places in your classes, automatically.</h1>
           <p class="label fb-free">Completely free for businesses while we grow</p>
-          <p class="lede">Any class that hasn't filled goes up on RealDays 24, 48 or 72 hours before, at a discount you choose, for people around Melbourne looking for something to do.</p>
+          <p class="lede">We read the booking calendar on your website. When a class hasn't filled, the spare places go to Melbourne people looking for something to do, 24, 48 or 72 hours before, at a discount you choose.</p>
           <ul class="fb-ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free while we grow, with a month's notice before any change</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>We read your calendar for you, nothing to post</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Nothing to post. Set it up once with your website link</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>You choose 24, 48 or 72 hours before, and your discount</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>We email you before a spot goes live, and you can remove it</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No bank details until someone books</li>
           </ul>
         </div>
@@ -184,8 +184,8 @@
              plan: 'lite') with the website, which the dashboard reads to fill in the business's details.
              Fields carry data-field, not name, so details never end up in a web address. -->
         <form class="fb-card" id="signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate>
-          <h2>Fill your spare places</h2>
-          <p class="fb-card__intro">Paste your website and we'll fill in your details from it.</p>
+          <h2>Set up in a couple of minutes</h2>
+          <p class="fb-card__intro">Paste your website and we'll fill in your details from it. No bank details to start.</p>
           <div class="fb-fields">
             <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
             <label><span class="label">Business name</span><input type="text" data-field="business_name" maxlength="80" autocomplete="organization" required /><small class="biz-signup__err" data-err="business_name"></small></label>
@@ -193,12 +193,12 @@
             <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
           </div>
           <fieldset class="auto-list">
-            <legend class="label">Fill spare places automatically</legend>
+            <legend class="label">List my spare places automatically</legend>
             <div class="auto-list__row">
               <label><span class="auto-list__sub">When</span><select data-field="auto_hours"><option value="48" selected>48 hours before</option><option value="24">24 hours before</option><option value="72">72 hours before</option><option value="off">Off, I'll post spots myself</option></select></label>
               <label><span class="auto-list__sub">Last-minute price</span><select data-field="auto_off"><option value="10">10% off</option><option value="15" selected>15% off</option><option value="20">20% off</option><option value="25">25% off</option></select></label>
             </div>
-            <p class="auto-list__help">We list your classes that haven't sold out and email you first, so you can remove any that are full.</p>
+            <p class="auto-list__help">We list classes that haven't filled and email you before each one goes live, so you can remove it.</p>
           </fieldset>
           <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
           <input type="hidden" name="spots" value="1" />
@@ -213,13 +213,13 @@
     <section class="fb-section" aria-labelledby="whyTitle">
       <div class="container">
         <p class="label eyebrow">Why RealDays</p>
-        <h2 id="whyTitle">A spare place is a booking waiting to happen</h2>
+        <h2 id="whyTitle">Income from places that would have sat empty</h2>
         <ul class="fb-benefits">
-          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M0-240v-53q0-38.57 41.5-62.78Q83-380 150.38-380q12.16 0 23.39.5t22.23 2.15q-8 17.35-12 35.17-4 17.81-4 37.18v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-19.86-3.5-37.43T765-377.27q11-1.73 22.17-2.23 11.17-.5 22.83-.5 67.5 0 108.75 23.77T960-293v53H780Zm-480-60h360v-6q0-37-50.5-60.5T480-390q-79 0-129.5 23.5T300-305v5ZM149.57-410q-28.57 0-49.07-20.56Q80-451.13 80-480q0-29 20.56-49.5Q121.13-550 150-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T149.57-410Zm660 0q-28.57 0-49.07-20.56Q740-451.13 740-480q0-29 20.56-49.5Q781.13-550 810-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T809.57-410ZM480-480q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm.35-60Q506-540 523-557.35t17-43Q540-626 522.85-643t-42.5-17q-25.35 0-42.85 17.15t-17.5 42.5q0 25.35 17.35 42.85t43 17.5ZM480-300Zm0-300Z"/></svg><h3>A fuller room</h3><p>The class runs anyway. A spare place that books at the last minute is money you'd otherwise never see, and one more person at the table.</p></li>
-          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M730-450v-60h150v60H730Zm50 290-121-90 36-48 121 90-36 48Zm-82-503-36-48 118-89 36 48-118 89ZM210-200v-160h-70q-24.75 0-42.37-17.63Q80-395.25 80-420v-120q0-24.75 17.63-42.38Q115.25-600 140-600h180l200-120v480L320-360h-50v160h-60Zm250-146v-268l-124 74H140v120h196l124 74Zm100 0v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg><h3>Reach new people</h3><p>People on the list are looking for something to do this week, and many won't have found you yet.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M0-240v-53q0-38.57 41.5-62.78Q83-380 150.38-380q12.16 0 23.39.5t22.23 2.15q-8 17.35-12 35.17-4 17.81-4 37.18v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-19.86-3.5-37.43T765-377.27q11-1.73 22.17-2.23 11.17-.5 22.83-.5 67.5 0 108.75 23.77T960-293v53H780Zm-480-60h360v-6q0-37-50.5-60.5T480-390q-79 0-129.5 23.5T300-305v5ZM149.57-410q-28.57 0-49.07-20.56Q80-451.13 80-480q0-29 20.56-49.5Q121.13-550 150-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T149.57-410Zm660 0q-28.57 0-49.07-20.56Q740-451.13 740-480q0-29 20.56-49.5Q781.13-550 810-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T809.57-410ZM480-480q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm.35-60Q506-540 523-557.35t17-43Q540-626 522.85-643t-42.5-17q-25.35 0-42.85 17.15t-17.5 42.5q0 25.35 17.35 42.85t43 17.5ZM480-300Zm0-300Z"/></svg><h3>Money you'd otherwise miss</h3><p>The class runs anyway. A spare place booked at the last minute is income you wouldn't have had, and one more person at the table.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M730-450v-60h150v60H730Zm50 290-121-90 36-48 121 90-36 48Zm-82-503-36-48 118-89 36 48-118 89ZM210-200v-160h-70q-24.75 0-42.37-17.63Q80-395.25 80-420v-120q0-24.75 17.63-42.38Q115.25-600 140-600h180l200-120v480L320-360h-50v160h-60Zm250-146v-268l-124 74H140v120h196l124 74Zm100 0v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg><h3>New people in your class</h3><p>Your spare places go to Melbourne people looking for something to do this week. Many won't have found you yet.</p></li>
           <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M668.5-531.5Q680-543 680-560t-11.5-28.5Q657-600 640-600t-28.5 11.5Q600-577 600-560t11.5 28.5Q623-520 640-520t28.5-11.5ZM320-620h200v-60H320v60ZM180-120q-34-114-67-227.5T80-580q0-92 64-156t156-64h200q29-38 70.5-59t89.5-21q25 0 42.5 17.5T720-820q0 6-1.5 12t-3.5 11q-4 11-7.5 22.5T702-751l91 91h87v279l-113 37-67 224H480v-80h-80v80H180Zm45-60h115v-80h200v80h115l63-210 102-35v-175h-52L640-728q1-25 6.5-48.5T658-824q-38 10-72 29.5T534-740H300q-66.29 0-113.14 46.86Q140-646.29 140-580q0 103.16 29 201.58Q198-280 225-180Zm255-322Z"/></svg><h3>Free while we grow</h3><p>No fee on bookings for now, and at least a month's notice before any change.</p></li>
-          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg><h3>You stay in charge</h3><p>You choose when we list and your last-minute price, and we email you before anything goes live. Remove any spot with one tap, or post spots yourself.</p></li>
-          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m393-165 279-335H492l36-286-253 366h154l-36 255Zm-73 85 40-280H160l360-520h80l-40 320h240L400-80h-80Zm154-396Z"/></svg><h3>Quick to set up</h3><p>Paste your website link and we fill in your details. After that there's nothing to post.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg><h3>You stay in charge</h3><p>You choose 24, 48 or 72 hours before and your discount. We email you before a spot goes live, and you can remove it with one tap.</p></li>
+          <li><svg class="fb-icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m393-165 279-335H492l36-286-253 366h154l-36 255Zm-73 85 40-280H160l360-520h80l-40 320h240L400-80h-80Zm154-396Z"/></svg><h3>Set up once, then nothing to do</h3><p>Paste your website link and we fill in your details. After that we read your booking calendar for you. Nothing to post.</p></li>
         </ul>
       </div>
     </section>
@@ -231,11 +231,11 @@
         <ol class="fb-steps">
           <li>
             <div class="fb-art" aria-hidden="true"><span class="label">Your website</span><span class="fb-art__in">pastaclub.com.au<i class="fb-art__caret"></i></span>
-            <span class="fb-art__found"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Address</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Instagram</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Photo</span></span></div><h3>Sign up with your website</h3><p>We read your details from it, like your address, Instagram and a photo, and you check them.</p></li>
+            <span class="fb-art__found"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Address</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Instagram</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Photo</span></span></div><h3>Paste your website link</h3><p>We fill in your details from it, like your address, Instagram and a photo. You check them and choose your timing and discount.</p></li>
           <li>
             <div class="fb-art" aria-hidden="true"><span class="label">Going live in 2 hours</span><span class="fb-art__row"><b>Fresh pasta class</b><span>Sat 12 Dec, 6pm</span></span>
             <span class="fb-art__row"><span>Places</span><span class="fb-art__step">2</span></span>
-            <span class="fb-art__row"><span>Price</span><span><b>$70</b> usually <s>$85</s></span></span></div><h3>We list your spare places</h3><p>We list your publicly listed spare places 24, 48 or 72 hours before, at a discounted price.</p></li>
+            <span class="fb-art__row"><span>Price</span><span><b>$70</b> usually <s>$85</s></span></span></div><h3>We list your spare places</h3><p>We list the spare places your website shows, 24, 48 or 72 hours before, at a discounted price.</p></li>
           <li>
             <div class="fb-art" aria-hidden="true"><span class="label">New booking</span><span class="fb-art__row"><b>2 places</b><span>$140 paid</span></span>
             <span class="fb-art__note">Fresh pasta class, Sat 12 Dec, 6pm. Sam and a friend are coming.</span><span class="fb-art__btn">See booking</span></div><h3>People book</h3><p>Your spot shows on RealDays and goes out in our weekly email to the list. Customers pay by card and we email you each booking.</p></li>
@@ -249,11 +249,11 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>What does it cost?</summary>
-            <p>Nothing while we grow. A booking carries only Stripe's card fee. We'll give at least a month's notice before any change, and we intend to stay cheaper than the other experience marketplaces. <a href="/for-business/terms/">Business terms</a></p>
+            <p>Nothing while we grow. A booking made through RealDays carries only Stripe's card fee. We'll give at least a month's notice before any change, and we intend to stay cheaper than the other experience marketplaces. <a href="/for-business/terms/">Business terms</a></p>
           </details>
           <details class="faq-item">
-            <summary>What can I list?</summary>
-            <p>Classes, workshops and adventures in and around Melbourne with spare places in the next week. Cooking, pottery, woodwork, cocktails, anything people would love to try.</p>
+            <summary>Is my business a fit?</summary>
+            <p>Classes, workshops and adventures in and around Melbourne that anyone can book. Cooking, pottery, woodwork, cocktails, anything people would love to try.</p>
           </details>
           <details class="faq-item">
             <summary>How do you know which places are spare?</summary>
@@ -261,15 +261,15 @@
           </details>
           <details class="faq-item">
             <summary>Can I post spots myself?</summary>
-            <p>Yes. Turn automatic listing off when you sign up or in your dashboard, and post spots whenever you like.</p>
+            <p>Yes. Switch the automatic option off when you sign up or in your dashboard, and post spots whenever you like.</p>
           </details>
           <details class="faq-item">
-            <summary>Do I need Stripe to start?</summary>
-            <p>No. Start with no bank details. You set up Stripe only when someone books, so you can get paid.</p>
+            <summary>Do I need to give bank details?</summary>
+            <p>Not to start. You set up payouts with Stripe only when someone books, so you can get paid.</p>
           </details>
           <details class="faq-item">
             <summary>Will a last-minute price hurt my usual price?</summary>
-            <p>The price drops because of when, not what. It's the same class with the same teacher, booked later, and your usual price shows beside it, so people see what it's worth.</p>
+            <p>The price drops because of when, not what. It's the same class with the same teacher, and your usual price shows beside it, so people see what it's worth. It only drops in the last 24, 48 or 72 hours, so your usual price is still what people pay to be sure of a place.</p>
           </details>
           <details class="faq-item">
             <summary>What if a customer cancels?</summary>
@@ -289,7 +289,7 @@
     <!-- The closing call to sign up, the home page's footer business box (Ro, 6 Dec 2026: "make it like the one on the
          homepage"). A button up to the sign-up form, not a second form: app.js wires one form[data-spots-signup] a page. -->
     <div class="container footer-spots on-dark fb-cta">
-      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">Got a spare place this week?</h2><p>Free while we grow, with a month's notice before any change. Stripe only if someone books. Questions? Call Ro on <a href="tel:+61466567953">0466 567 953</a>.</p></div>
+      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">Set it up once. We do the rest.</h2><p>Free while we grow, with a month's notice before any change. No bank details until someone books. Questions? Call Ro on <a href="tel:+61466567953">0466 567 953</a>.</p></div>
       <div class="fb-cta__go"><p>Paste your website and we'll fill in your details. It takes a couple of minutes.</p><a class="btn" href="#signup">Sign up</a></div>
     </div>
     <div class="container label">
