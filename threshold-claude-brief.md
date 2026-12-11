@@ -214,7 +214,7 @@ Shared facts: closed Sundays and Saturday afternoons; arrive 15 minutes early. C
 | 4 | horse-grooming | Horse grooming class with the stable manager | Horse grooming (wet or dry) | lessons | 1 hr: 1,250,000; 1.5 hr: 1,875,000 (8:30, 9:30, 10:30am) | up to 2 people | from IDR 1,250,000 | grooming.jpg |
 | 5 | join-up-lesson | Join Up: natural horsemanship lesson, no riding | Join Up Lesson | lessons | 1 hr: 2,500,000; 1.5 hr: 3,150,000 (8:30am, 9:30am) | per person, up to 2 | from IDR 2,500,000 / person | join-up.jpg |
 | 6 | stable-photoshoot | Western stable photoshoot with horses behind you | Stable Photoshoot | photoshoots | 1 hr: 1,750,000 (8:30, 10:30am, 2:30, 4:30pm); 1.5 hr: 2,250,000 (8:30, 10:00am, 2:30, 4:00pm); 2 hr: 2,750,000 (8:30, 9:30am, 2:30, 3:30pm); 3 hr: 3,750,000 (8:30am, 2:30pm) | up to 5 people on the team | from IDR 1,750,000 | photo-stable.jpg, gallery-stable-1..4.jpg |
-| 7 | paddock-photoshoot | Green paddock photoshoot with grazing horses | Paddock Photoshoot | photoshoots | same as stable | up to 5 people on the team | from IDR 1,750,000 | photo-paddock-card.jpg, gallery-paddock-1..4.jpg |
+| 7 | paddock-photoshoot | Green paddock photoshoot with grazing horses | Paddock Photoshoot | photoshoots | same as stable | up to 5 people on the team | from IDR 1,750,000 | photo-paddock-card.jpg, gallery-paddock-2..4.jpg |
 | 8 | dressage-masterclass | Private dressage lesson in the arena | Dressage Masterclass (Private lesson) | lessons | 50 min: 2,900,000 (8:30am, 9:30am) | private, 1 rider | IDR 2,900,000 | dressage.jpg |
 | 9 | cottages-photoshoot | Rustic wooden cottage photoshoot (no horses) | Cottages Photoshoot | photoshoots | 3 hr session: 4,500,000 (8:30am, 2:30pm) | per session, up to 6 people | IDR 4,500,000 / session | photo-cottages.jpg, gallery-cottages-1..4.jpg |
 | 10 | group-clinic | Leadership and trust clinic with horses, for groups | Group Clinic (Leadership/horsemanship class) | lessons | 1.5 hr: 6,000,000 (8:30am) | flat per group, 3 to 6 people | IDR 6,000,000 / group | group-clinic.jpg |
@@ -269,7 +269,7 @@ Card data-cat values: rides 1 and 2 are "horse". Photoshoots are "photoshoots" a
   - gallery-beach-1 and -2
   - gallery-ricefield-1 and -2
   - gallery-stable-1 and -2
-  - gallery-paddock-1 to -4
+  - gallery-paddock-2 to -4
   - gallery-cottages-2 to -4
 - Borderline:
   - join-up
