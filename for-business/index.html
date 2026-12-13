@@ -98,6 +98,26 @@
   .rd-cal__key i{width:10px;height:10px;border-radius:50%;background:var(--dim)}
   .rd-cal__key i.rd{background:var(--fg)}
   @media (max-width:440px){.rd-cal{padding:var(--s-4)}.rd-cal__c{padding:var(--s-2)}.rd-cal__dots{grid-template-columns:repeat(4,8px);gap:4px}.rd-cal__dots i{width:8px;height:8px}}
+  .fb-hero{background:var(--ink)}
+  .fb-hero::before{display:none}
+  .fb-hero .fb-hero__copy{padding:0;background:none;margin-left:0}
+  .fb-hero__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}
+  .fb-hero__cal{justify-self:stretch!important;max-width:none!important;background:none!important}
+  .fb-hero .fb-hero__cal .rd-cal{padding:0;border:0}
+  .rd-cal--hero .rd-cal__grid{gap:var(--s-3)}
+  .rd-cal--hero .rd-cal__c{padding:var(--s-5);gap:var(--s-3);min-height:280px}
+  .rd-cal--hero .rd-cal__n{font-size:var(--t-title);line-height:var(--lh-title)}
+  .rd-cal__meta{font-size:var(--t-small);line-height:var(--lh-small);color:var(--mute)}
+  .rd-cal--hero .rd-cal__dots{grid-template-columns:repeat(4,14px);gap:8px;margin-top:var(--s-2)}
+  .rd-cal--hero .rd-cal__dots i{width:14px;height:14px}
+  .rd-cal__dots i.o{background:none;box-shadow:inset 0 0 0 1px var(--dim)}
+  .rd-cal--hero .rd-cal__tag{font-size:var(--t-small)}
+  .rd-cal__earn{font-size:var(--t-subhead);line-height:var(--lh-heading);font-weight:600;letter-spacing:var(--ls-heading)}
+  .rd-cal__sum{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);margin-top:var(--s-3);padding:var(--s-5);border:1px solid var(--fg)}
+  .rd-cal__sum span{font-size:var(--t-small);line-height:var(--lh-small);color:var(--mute)}
+  .rd-cal__sum b{font-size:var(--t-headline);line-height:1;font-weight:600;letter-spacing:var(--ls-heading)}
+  @media (max-width:1023px){.fb-hero__grid{grid-template-columns:minmax(0,1fr)!important}}
+  @media (max-width:600px){.rd-cal--hero .rd-cal__c{padding:var(--s-3);min-height:0}.rd-cal--hero .rd-cal__n{font-size:var(--t-small)}.rd-cal--hero .rd-cal__dots{grid-template-columns:repeat(4,9px);gap:4px}.rd-cal--hero .rd-cal__dots i{width:9px;height:9px}.rd-cal__earn{font-size:var(--t-title)}.rd-cal__meta{font-size:12px}.rd-cal__sum b{font-size:var(--t-subhead)}}
   .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none;font-size:var(--t-body);line-height:var(--lh-small)}
   .fb-ticks li{display:flex;align-items:flex-start;gap:var(--s-2)}
   .fb-ticks svg{flex:none;width:16px;height:16px;margin-top:3px}
@@ -216,11 +236,7 @@
 
   <main id="main">
     <section class="fb-hero" aria-labelledby="fbTitle">
-      <picture>
-        <source type="image/avif" srcset="/assets/img/demo/indigo-woodworks/class-800.avif 800w, /assets/img/demo/indigo-woodworks/class-1600.avif 1500w" sizes="100vw" />
-        <img src="/assets/img/demo/indigo-woodworks/class-1600.webp" srcset="/assets/img/demo/indigo-woodworks/class-800.webp 800w, /assets/img/demo/indigo-woodworks/class-1600.webp 1500w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
-      </picture>
-      <div class="container fb-hero__grid">
+            <div class="container fb-hero__grid">
         <div class="fb-hero__copy on-dark">
           <p class="label eyebrow">For businesses</p>
           <h1 id="fbTitle">Fill the empty spots in your classes or tours.</h1>
@@ -233,7 +249,7 @@
           
         </div>
 
-        <div class="fb-hero__cal"><div class="rd-cal rd-cal--dark" aria-hidden="true"><p class="rd-cal__head">Your calendar this week</p><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Wed 7am</span><span class="rd-cal__n">Reformer pilates</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span></div><div class="rd-cal__c"><span class="rd-cal__d">Thu 6pm</span><span class="rd-cal__n">Wheel throwing</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div></div>
+        <div class="fb-hero__cal"><div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Wed 7am</span><span class="rd-cal__n">Reformer pilates</span><span class="rd-cal__meta">6 places, $35</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span><span class="rd-cal__earn">+$60</span></div><div class="rd-cal__c"><span class="rd-cal__d">Thu 6pm</span><span class="rd-cal__n">Wheel throwing</span><span class="rd-cal__meta">8 places, $95</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__meta">8 places, $120</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span><span class="rd-cal__earn">+$102</span></div></div><div class="rd-cal__sum"><span>This week, from spots that would have sat empty</span><b>+$162</b></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div></div>
       </div>
     </section>
 
