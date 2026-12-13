@@ -92,6 +92,7 @@
   .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none;font-size:var(--t-body);line-height:var(--lh-small)}
   .fb-ticks li{display:flex;align-items:flex-start;gap:var(--s-2)}
   .fb-ticks svg{flex:none;width:16px;height:16px;margin-top:3px}
+  .fb-ticks__n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;font-family:var(--mono);font-size:var(--t-label);line-height:1}
 
   .fb-card{position:relative;padding:var(--s-6);background:var(--paper);color:var(--ink)}
   .fb-card h2{margin:0 0 var(--s-2);font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
@@ -192,7 +193,12 @@
           <p class="label eyebrow">For businesses</p>
           <h1 id="fbTitle">We aim to fill spots in your class or tour that would otherwise sit empty.</h1>
           <p class="label fb-free">Completely free for businesses while we grow</p>
-          <p class="lede">We read your booking calendar, and 48 or 24 hours before a class, we list any empty spots at your discount for people in Melbourne.</p>
+          <ol class="fb-ticks fb-ticks--steps">
+            <li><span class="fb-ticks__n">1</span>We read your booking calendar.</li>
+            <li><span class="fb-ticks__n">2</span>48 or 24 hours before each class, we check for empty spots.</li>
+            <li><span class="fb-ticks__n">3</span>We list them at your discount.</li>
+            <li><span class="fb-ticks__n">4</span>Someone books, and you earn from a spot that would have sat empty.</li>
+          </ol>
           <div class="rd-cal rd-cal--dark" aria-hidden="true"><p class="rd-cal__head">Your calendar this week</p><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Wed 7am</span><span class="rd-cal__n">Reformer pilates</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span></div><div class="rd-cal__c"><span class="rd-cal__d">Thu 6pm</span><span class="rd-cal__n">Wheel throwing</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div>
         </div>
 
