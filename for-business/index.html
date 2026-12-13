@@ -106,6 +106,7 @@
   .fb-card .auto-list__help{color:var(--ink-2)}
   .rd .fb-card .btn--primary{width:100%;justify-content:center;height:48px;min-height:48px;margin-top:var(--s-5)}
   .fb-card .biz-signup__err{font-size:var(--t-small)}
+  .fb-hint{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
   .fb-note{margin:var(--s-3) 0 0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
   .fb-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   .fb-card .form-status{margin:var(--s-3) 0 0;font-weight:600;color:var(--ink)}
@@ -210,6 +211,7 @@
           <p class="fb-card__intro">Paste your website and we'll fill in your details from it. No bank details to start.</p>
           <div class="fb-fields">
             <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
+            <label><span class="label">Booking calendar link (optional)</span><input type="text" data-field="calendar" inputmode="url" maxlength="500" placeholder="If your times aren't on your site" /><small class="fb-hint">Your booking page, or a Google, Outlook or Apple calendar link. We read your classes from it.</small><small class="biz-signup__err" data-err="calendar"></small></label>
             <label><span class="label">Business name</span><input type="text" data-field="business_name" maxlength="80" autocomplete="organization" required /><small class="biz-signup__err" data-err="business_name"></small></label>
             <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
             <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
@@ -325,6 +327,6 @@
   </div>
   </footer>
 </div>
-<script src="../app.js?v=be694a92"></script>
+<script src="../app.js?v=ca5ab02c"></script>
 </body>
 </html>

@@ -2006,6 +2006,8 @@ var SPOT_PLACES_LEFT = true;
     if (first) { say(''); first.focus(); return; }
     var body = { business_name: v.business_name, name: v.name, email: v.email, company_url: v.company_url, spots: true, plan: 'lite', source: source };
     if (v.website) body.website = v.website;
+    // An optional calendar link (Ro, 13 Dec 2026): read for classes instead of the website.
+    if (v.calendar) body.calendar = v.calendar;
     // Fill spare places automatically (Ro, 9 Dec 2026): a standing rule, sent as auto_list. The booking service stores and runs it once its side is built.
     if (v.auto_hours === 'off') body.auto_list = null;
     else if (v.auto_hours) body.auto_list = { hours_before: Number(v.auto_hours), percent_off: Number(v.auto_off) };
