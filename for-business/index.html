@@ -71,27 +71,24 @@
   .fb-hero .eyebrow{margin:0 0 var(--s-3)}
   .fb-hero .lede{margin:0;max-width:46ch;color:var(--paper-2)}
   .fb-hero .rd-cal{margin-top:var(--s-6)}
-  .rd-cal{--fg:var(--ink);--dim:var(--ink-3);--ln:rgba(23,23,26,.18);--hi:var(--ink);--hi-fg:var(--paper);--hi-dim:var(--paper-3);padding:var(--s-4);border:1px solid var(--ln);color:var(--fg);text-transform:none;letter-spacing:0}
-  .rd-cal--dark{--fg:var(--paper);--dim:var(--paper-3);--ln:rgba(243,242,238,.28);--hi:var(--paper);--hi-fg:var(--ink);--hi-dim:var(--ink-3)}
-  .rd-cal__head{display:flex;justify-content:space-between;gap:var(--s-3);margin:0 0 var(--s-3);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--dim)}
-  .rd-cal__grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-  .rd-cal__day{display:flex;flex-direction:column;gap:4px;min-width:0}
-  .rd-cal__d{padding:0 0 4px;border-bottom:1px solid var(--ln);font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--dim)}
-  .rd-cal__c{display:flex;flex-direction:column;gap:5px;min-height:60px;padding:6px 5px;border:1px solid var(--ln)}
-  .rd-cal__t{font-family:var(--mono);font-size:11px;line-height:1}
-  .rd-cal__dots{display:grid;grid-template-columns:repeat(4,6px);gap:3px}
-  .rd-cal__dots i{width:6px;height:6px;border-radius:50%;background:var(--dim)}
-  .rd-cal__dots i.o{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
-  .rd-cal__c.is-listed{background:var(--hi);border-color:var(--hi);color:var(--hi-fg)}
-  .rd-cal__c.is-listed .rd-cal__dots i{background:var(--hi-dim)}
-  .rd-cal__c.is-listed .rd-cal__dots i.o{background:transparent}
-  .rd-cal__tag{margin-top:auto;font-family:var(--mono);font-size:10px;line-height:1.1;text-transform:uppercase}
-  .rd-cal__key{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);margin:var(--s-3) 0 0;font-family:var(--display);font-size:var(--t-small);line-height:1.3;color:var(--dim)}
+  .rd-cal{--fg:var(--ink);--dim:rgba(23,23,26,.32);--mute:var(--ink-2);--ln:rgba(23,23,26,.18);--bg:var(--paper);padding:var(--s-5);border:1px solid var(--ln);background:var(--bg);color:var(--fg);text-transform:none;letter-spacing:0}
+  .rd-cal--dark{--fg:var(--paper);--dim:rgba(243,242,238,.36);--mute:var(--paper-2);--ln:rgba(243,242,238,.28);--bg:transparent}
+  .rd-cal__head{margin:0 0 var(--s-4);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--mute)}
+  .rd-cal__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+  .rd-cal__c{display:flex;flex-direction:column;gap:var(--s-2);min-width:0;padding:var(--s-3);border:1px solid var(--ln)}
+  .rd-cal__c.is-filled{border-color:var(--fg)}
+  .rd-cal__d{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--mute)}
+  .rd-cal__n{font-family:var(--display);font-size:var(--t-small);line-height:1.25;font-weight:600}
+  .rd-cal__dots{display:grid;grid-template-columns:repeat(4,10px);gap:5px;margin-top:2px}
+  .rd-cal__dots i{width:10px;height:10px;border-radius:50%;background:var(--dim)}
+  .rd-cal__dots i.rd{background:var(--fg)}
+  .rd-cal__tag{margin-top:auto;font-family:var(--display);font-size:var(--t-small);line-height:1.25;color:var(--mute)}
+  .rd-cal__c.is-filled .rd-cal__tag{color:var(--fg)}
+  .rd-cal__key{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin:var(--s-4) 0 0;font-family:var(--display);font-size:var(--t-small);line-height:1.3;color:var(--mute)}
   .rd-cal__key span{display:inline-flex;align-items:center;gap:6px}
-  .rd-cal__key i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
-  .rd-cal__key i.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--fg)}
-  .rd-cal__key b{width:12px;height:12px;background:var(--hi)}
-  @media (max-width:440px){.rd-cal{padding:var(--s-3)}.rd-cal__tag{display:none}.rd-cal__c{min-height:48px;padding:5px 3px}.rd-cal__dots{grid-template-columns:repeat(4,5px)}.rd-cal__dots i{width:5px;height:5px}}
+  .rd-cal__key i{width:10px;height:10px;border-radius:50%;background:var(--dim)}
+  .rd-cal__key i.rd{background:var(--fg)}
+  @media (max-width:440px){.rd-cal{padding:var(--s-4)}.rd-cal__c{padding:var(--s-2)}.rd-cal__dots{grid-template-columns:repeat(4,8px);gap:4px}.rd-cal__dots i{width:8px;height:8px}}
   .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none;font-size:var(--t-body);line-height:var(--lh-small)}
   .fb-ticks li{display:flex;align-items:flex-start;gap:var(--s-2)}
   .fb-ticks svg{flex:none;width:16px;height:16px;margin-top:3px}
@@ -196,7 +193,7 @@
           <h1 id="fbTitle">We fill the empty spots in your classes.</h1>
           <p class="label fb-free">Completely free for businesses while we grow</p>
           <p class="lede">We read your booking calendar. If a class still has room 48 or 24 hours before, we list the empty spots at your discount and send them to people in Melbourne. Nothing sells, nothing to pay.</p>
-          <div class="rd-cal rd-cal--dark" aria-hidden="true"><p class="rd-cal__head"><span>Your calendar</span><span>This week</span></p><div class="rd-cal__grid"><div class="rd-cal__day"><span class="rd-cal__d">Mon</span><div class="rd-cal__c"><span class="rd-cal__t">7am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="rd-cal__day"><span class="rd-cal__d">Tue</span><div class="rd-cal__c"><span class="rd-cal__t">6pm</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="rd-cal__day"><span class="rd-cal__d">Wed</span><div class="rd-cal__c is-listed"><span class="rd-cal__t">7am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span><span class="rd-cal__tag">2 listed</span></div><div class="rd-cal__c"><span class="rd-cal__t">6pm</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="rd-cal__day"><span class="rd-cal__d">Thu</span><div class="rd-cal__c"><span class="rd-cal__t">6pm</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="rd-cal__day"><span class="rd-cal__d">Fri</span></div><div class="rd-cal__day"><span class="rd-cal__d">Sat</span><div class="rd-cal__c is-listed"><span class="rd-cal__t">9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i></span><span class="rd-cal__tag">3 listed</span></div><div class="rd-cal__c"><span class="rd-cal__t">2pm</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="rd-cal__day"><span class="rd-cal__d">Sun</span><div class="rd-cal__c"><span class="rd-cal__t">10am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div></div><p class="rd-cal__key"><span><i></i>Booked</span><span><i class="o"></i>Empty</span><span><b></b>Listed 24 hours before, at your discount</span></p></div>
+          <div class="rd-cal rd-cal--dark" aria-hidden="true"><p class="rd-cal__head">Your calendar this week</p><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Wed 7am</span><span class="rd-cal__n">Reformer pilates</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span></div><div class="rd-cal__c"><span class="rd-cal__d">Thu 6pm</span><span class="rd-cal__n">Wheel throwing</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span></div></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div>
         </div>
 
         <!-- form[data-spots-signup] (app.js) posts to the booking service's POST /auth/signup (spots: true,
