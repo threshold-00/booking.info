@@ -70,6 +70,9 @@
   .fb-hero .eyebrow::before{background:var(--paper)}
   .fb-hero .eyebrow{margin:0 0 var(--s-3)}
   .fb-hero .lede{margin:0;max-width:46ch;color:var(--paper-2)}
+  .fb-hero__cal{justify-self:end;width:100%;max-width:460px;background:var(--ink);color:var(--paper)}
+  .fb-hero .fb-hero__cal .rd-cal{margin:0;padding:var(--s-6)}
+  .fb-signup .fb-card{max-width:720px;margin:0 auto;border:var(--bw) solid var(--ink)}
   .fb-hero .rd-cal{margin-top:var(--s-6)}
   .rd-cal{--fg:var(--ink);--dim:rgba(23,23,26,.32);--mute:var(--ink-2);--ln:rgba(23,23,26,.18);--bg:var(--paper);padding:var(--s-5);border:1px solid var(--ln);background:var(--bg);color:var(--fg);text-transform:none;letter-spacing:0}
   .rd-cal--dark{--fg:var(--paper);--dim:rgba(243,242,238,.36);--mute:var(--paper-2);--ln:rgba(243,242,238,.28);--bg:transparent}
@@ -193,7 +196,7 @@
       <div class="container fb-hero__grid">
         <div class="fb-hero__copy on-dark">
           <p class="label eyebrow">For businesses</p>
-          <h1 id="fbTitle">We aim to fill spots in your class or tour that would otherwise sit empty.</h1>
+          <h1 id="fbTitle">Fill the empty spots in your classes or tours.</h1>
           <p class="label fb-free">Completely free for businesses while we grow</p>
           <ol class="fb-ticks fb-ticks--steps">
             <li><span class="fb-ticks__n">1</span>We read your booking calendar.</li>
@@ -201,9 +204,15 @@
             <li><span class="fb-ticks__n">3</span>We list them at your discount.</li>
             <li><span class="fb-ticks__n">4</span>Someone books, and you earn from a spot that would have sat empty.</li>
           </ol>
-          <div class="rd-cal rd-cal--dark" aria-hidden="true"><p class="rd-cal__head">Your calendar this week</p><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Wed 7am</span><span class="rd-cal__n">Reformer pilates</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span></div><div class="rd-cal__c"><span class="rd-cal__d">Thu 6pm</span><span class="rd-cal__n">Wheel throwing</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div>
+          
         </div>
 
+        <div class="fb-hero__cal"><div class="rd-cal rd-cal--dark" aria-hidden="true"><p class="rd-cal__head">Your calendar this week</p><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Wed 7am</span><span class="rd-cal__n">Reformer pilates</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span></div><div class="rd-cal__c"><span class="rd-cal__d">Thu 6pm</span><span class="rd-cal__n">Wheel throwing</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div></div>
+      </div>
+    </section>
+
+    <section class="fb-section fb-signup" aria-label="Sign up">
+      <div class="container">
         <!-- form[data-spots-signup] (app.js) posts to the booking service's POST /auth/signup (spots: true,
              plan: 'lite') with the website, which the dashboard reads to fill in the business's details.
              Fields carry data-field, not name, so details never end up in a web address. -->
