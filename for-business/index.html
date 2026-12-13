@@ -73,6 +73,7 @@
   .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none;font-size:var(--t-body);line-height:var(--lh-small)}
   .fb-ticks li{display:flex;align-items:flex-start;gap:var(--s-2)}
   .fb-ticks svg{flex:none;width:16px;height:16px;margin-top:3px}
+  .fb-ticks__n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;font-family:var(--mono);font-size:var(--t-label);line-height:1}
 
   .fb-card{position:relative;padding:var(--s-6);background:var(--paper);color:var(--ink)}
   .fb-card h2{margin:0 0 var(--s-2);font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
@@ -172,12 +173,12 @@
           <h1 id="fbTitle">We aim to fill spots in your class or tour that would otherwise sit empty.</h1>
           <p class="label fb-free">Completely free for businesses while we grow</p>
           <p class="lede">We read the public booking calendar on your website, or one you share with us. Every week we email you the classes with spare places, and you approve which to release at a discount you set, 24, 48 or 72 hours before.</p>
-          <ul class="fb-ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Nothing to post. Set it up once with your website link</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Every week we email you the spare places we found</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Nothing goes live until you approve it</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No bank details until someone books</li>
-          </ul>
+          <ol class="fb-ticks fb-ticks--steps">
+            <li><span class="fb-ticks__n">1</span>We read your booking calendar.</li>
+            <li><span class="fb-ticks__n">2</span>48 or 24 hours before each class, we check for empty spots.</li>
+            <li><span class="fb-ticks__n">3</span>We list them at your discount.</li>
+            <li><span class="fb-ticks__n">4</span>Someone books, and you earn from a spot that would have sat empty.</li>
+          </ol>
         </div>
 
         <!-- form[data-spots-signup] (app.js) posts to the booking service's POST /auth/signup (spots: true,
