@@ -107,6 +107,14 @@
   .fb-card .auto-list legend,.fb-card .auto-list__sub{color:var(--ink-2)}
   .fb-card .auto-list select{border:var(--bw) solid var(--ink);height:48px}
   .fb-card .auto-list__help{color:var(--ink-2)}
+  .fb-card .auto-list select{appearance:none;-webkit-appearance:none;padding-right:calc(var(--s-3) + 28px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2317171a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--s-4) center;background-size:12px 8px;cursor:pointer}
+  .fb-card .fb-card__rule{margin-bottom:0}
+  .fb-card__side{margin-bottom:var(--s-6)}
+  @media (min-width:1024px){
+    .fb-signup .fb-card{max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-8);padding:var(--s-7)}
+    .fb-card__side{margin-bottom:0;align-self:start;position:sticky;top:calc(var(--header-h,73px) + var(--s-5))}
+    .fb-card .auto-list{margin-top:var(--s-5)}
+  }
   .rd .fb-card .btn--primary{width:100%;justify-content:center;height:48px;min-height:48px;margin-top:var(--s-5)}
   .fb-card .biz-signup__err{font-size:var(--t-small)}
   .fb-hint{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
@@ -217,8 +225,14 @@
              plan: 'lite') with the website, which the dashboard reads to fill in the business's details.
              Fields carry data-field, not name, so details never end up in a web address. -->
         <form class="fb-card" id="signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate>
-          <h2>Set up in a couple of minutes</h2>
-          <p class="fb-card__intro">Paste your website and we'll fill in your details from it. You only add your bank details, through Stripe, once a customer books.</p>
+          <div class="fb-card__side">
+            <h2>Set up in a couple of minutes</h2>
+            <p class="fb-card__intro">Paste your website and we'll fill in your details from it. You only add your bank details, through Stripe, once a customer books.</p>
+            <p class="fb-card__intro fb-card__rule">Last-minute spots left are released based on your rule and the discount you set. You confirm or reject each booking by email as it comes in. As we're just getting started, we can't promise any bookings, but we'll do our best!</p>
+          </div>
+          <div class="fb-card__main">
+          
+          
           <div class="fb-fields">
             <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
             <label><span class="label">Booking calendar link (optional)</span><input type="text" data-field="calendar" inputmode="url" maxlength="500" placeholder="If your times aren't on your site" /><small class="fb-hint">Your booking page, or a Google, Outlook or Apple calendar link. We read your classes from it.</small><small class="biz-signup__err" data-err="calendar"></small></label>
@@ -226,13 +240,13 @@
             <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
             <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
           </div>
-          <fieldset class="auto-list">
-            <legend class="label">Your rule, set once</legend>
+          <fieldset class="auto-list" aria-label="When spots go up, and at what price">
+            
             <div class="auto-list__row">
               <label><span class="auto-list__sub">When</span><select data-field="auto_hours"><option value="48" selected>48 hours before</option><option value="24">24 hours before</option><option value="off">Off, I'll post spots myself</option></select></label>
               <label><span class="auto-list__sub">Last-minute price</span><select data-field="auto_off"><option value="10">10% off</option><option value="15" selected>15% off</option><option value="20">20% off</option><option value="25">25% off</option></select></label>
             </div>
-            <p class="auto-list__help">Last-minute spots left are released based on your rule and the discount you set. You confirm or reject each booking by email as it comes in. As we're just getting started, we can't promise any bookings, but we'll do our best!</p>
+            
           </fieldset>
           <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
           <input type="hidden" name="spots" value="1" />
@@ -240,6 +254,7 @@
           <button type="submit" class="btn--primary">Sign up</button>
           <p class="fb-note">By signing up you agree to the <a href="/for-business/terms/">business terms</a>. Already signed up? <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a>. Questions? Call Ro on <a href="tel:+61466567953">0466 567 953</a>.</p>
           <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
         </form>
       </div>
     </section>
