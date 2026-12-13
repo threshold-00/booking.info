@@ -391,7 +391,7 @@
 <script>
 (function () {
   var VERSION = '2026-12-12';
-  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8787' : 'https://api-test.getrealdays.com';
+  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8787' : (/spots_test=1/.test(location.search) || location.hostname !== 'getrealdays.com' ? 'https://api-test.getrealdays.com' : 'https://api.getrealdays.com');
   var form = document.getElementById('signForm');
   var btn = document.getElementById('signBtn');
   var msg = document.getElementById('formMsg');
