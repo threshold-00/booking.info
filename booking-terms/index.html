@@ -37,7 +37,7 @@
       "@type": "WebPage",
       "name": "Booking terms",
       "url": "https://getrealdays.com/booking-terms/",
-      "dateModified": "2026-12-01"
+      "dateModified": "2026-12-13"
     }
   ]
 }
@@ -75,10 +75,10 @@
   <main class="policy">
     <div class="container">
       <h1>Booking terms</h1>
-      <p class="label updated">Updated 1 December 2026</p>
+      <p class="label updated">Updated 13 December 2026</p>
 
       <div class="prose">
-        <p class="lead">These terms apply when you book an experience on RealDays (getrealdays.com). RealDays is run by Rowena Baulch, trading as RealDays (ABN 90 522 324 404). Each experience is run by the local business that offers it, and RealDays takes the booking and payment for them.</p>
+        <p class="lead">These terms apply when you book a class or experience on RealDays (getrealdays.com). RealDays is run by Rowena Baulch, trading as RealDays (ABN 90 522 324 404). Each experience is run by the local business that offers it, and RealDays takes the booking and payment for them.</p>
 
         <h2>Who you're booking with</h2>
         <ul>
@@ -88,61 +88,68 @@
         </ul>
 
         <h2>How booking works</h2>
+        <!-- Request bookings (Ro, 12 Dec 2026; live 13 Dec 2026): every booking with a business that joined from
+             12 December 2026, full price or spot, is a request the business confirms; confirmed bookings are final;
+             requests close 4 hours before. Older listings and instant spots: "Bookings that work differently". -->
         <ul>
-          <li>You choose a date, time and number of people, add your details, and add your card through Stripe. Your card is <strong>held, not charged</strong>.</li>
-          <li>The business confirms your booking within the time shown when you book, usually 24 hours. When they confirm, your card is charged and we email you the details.</li>
-          <li>If they can't confirm in time, or the place is no longer free, the hold on your card is released and you aren't charged.</li>
-          <li>For some experiences you ask for a day, and the business confirms the time with you.</li>
-          <li>If an experience takes a deposit, the page shows how much it is and when the rest is due, and we email you a link to pay the rest.</li>
+          <li>Pick a class or spot, the number of people, and add your details and your card through Stripe. This sends a request to the business.</li>
+          <li><strong>Your card is held, not charged.</strong> We hold the price shown when you send the request. Your bank may show it as pending.</li>
+          <li><strong>The business confirms or declines.</strong> It has until 4 hours after you send your request, or 3 hours before the class starts, whichever comes first. We show you the exact time before you send your request and in your email.</li>
+          <li><strong>If the business confirms,</strong> your card is charged the price you saw, your booking is confirmed, and we email you the details, including how to reach the business.</li>
+          <li><strong>If the business declines, or doesn't answer in time,</strong> the booking doesn't go ahead, the hold on your card is released, you aren't charged, and we email you to say so. Your bank may take a few days to remove the pending amount.</li>
+          <li>Until the business confirms, you don't have a booking and your place isn't guaranteed. You can withdraw your request before then from your email, and the hold is released.</li>
+          <li>You can send a request until 4 hours before the class starts.</li>
+          <li>If your bank needs you to approve the payment, or the card is declined, we email you a link. If you don't complete it by the time in that email, the booking doesn't go ahead and you aren't charged.</li>
         </ul>
 
-        <h2>Last-minute spots</h2>
-        <!-- Spots before Stripe (Ro, 1 Dec 2026; booking service decision 35): a business that hasn't
-             finished setting up payouts can still offer a spot. The card is saved, not charged or held. -->
+        <h2>Discounted spots</h2>
         <ul>
-          <li>A last-minute spot is usually charged when you book, and you're booked straight away.</li>
-          <li>If the business is still setting up payments with us, the spot's page says so. Your card is <strong>saved, not charged</strong>, and the business confirms by the time shown when you book. When they confirm, your card is charged and we email you the details.</li>
-          <li>If they don't confirm by then, the booking doesn't go ahead, you aren't charged, and we remove your saved card.</li>
-          <li>If your bank needs you to approve the payment, or the card is declined, we email you a link to pay. If you don't pay by the time in that email, the booking doesn't go ahead and you aren't charged.</li>
-          <li>Last-minute spots are final: no refund if you cancel, and a full refund if the business cancels. Your rights under the Australian Consumer Law aren't affected.</li>
+          <li>A spot is a place in a class at a lower price than the business usually charges. "Usually $X" is the business's normal price for that class.</li>
+          <li>You book a spot the same way: it's a request, your card is held, and you're charged only if the business confirms.</li>
         </ul>
 
         <h2>Prices and payment</h2>
         <ul>
-          <li>The price shown is the price you pay, in Australian dollars, including GST where it applies. RealDays adds no booking fee or card surcharge.</li>
-          <li>Card payments are handled by Stripe. We never see or store your card number. A card saved for a last-minute spot is kept by Stripe, and removed once the booking is charged or doesn't go ahead.</li>
+          <li>The price shown when you send your request is the price you pay if the business confirms, in Australian dollars, including GST where it applies. RealDays adds no booking fee or card surcharge.</li>
+          <li>Card payments are handled by Stripe. We never see or store your card number. A card saved for a spot (see "Bookings that work differently") is kept by Stripe, and removed once the booking is charged or doesn't go ahead.</li>
           <li>The business's name appears on your card statement.</li>
         </ul>
 
-        <h2>If you need to cancel</h2>
+        <h2>Once your booking is confirmed, it's final</h2>
         <ul>
-          <li>Use the cancel link in your booking emails. It shows what you'll get back before you confirm.</li>
-          <li>The business's cancellation policy, as shown on their page when you booked, decides any refund. A fee only applies if it was in the policy you saw.</li>
-          <li>If your booking hasn't been confirmed yet, cancelling releases the hold and you aren't charged.</li>
-          <li>We send refunds within 5 business days, back to the card you paid with. Your bank then usually takes 5 to 10 business days to show them.</li>
-          <li>If you'd rather move to another date, reply to your booking email and we'll ask the business. It's up to them whether they can move you.</li>
+          <li><strong>If you change your mind or can't come, you don't get a refund.</strong> We show you this before you send your request.</li>
+          <li>If you'd like to move to another date, reply to your booking email and we'll ask the business. It's up to them whether they can move you.</li>
+          <li>If you arrive late or don't come, there's no refund. The business may not be able to let you join late.</li>
         </ul>
 
         <h2>If the business cancels</h2>
-        <p>If the business cancels, for any reason including weather or not enough people, you're offered another date or a full refund. If one class of a multi-week course is cancelled, you're offered a make-up class or a refund for that class.</p>
+        <p>If the business cancels a confirmed booking, for any reason including weather or not enough people, you're offered another date or a full refund. If one class of a multi-week course is cancelled, you're offered a make-up class or a refund for that class. We send refunds within 5 business days, back to the card you paid with. Your bank then usually takes 5 to 10 business days to show them.</p>
 
         <h2>Before and on the day</h2>
         <ul>
           <li>Read the experience's page and booking emails for what to bring, age or fitness requirements, and where to go.</li>
           <li>Answer the business's booking questions honestly, such as your experience level, so they can run it safely.</li>
           <li>Follow the business's safety instructions. They may ask you to sign a waiver or do a safety briefing first.</li>
-          <li>If you arrive late or don't come, the cancellation policy applies as if you'd cancelled at the start time.</li>
+          <li>If you arrive late or don't come, there's no refund (see "Once your booking is confirmed, it's final"). On a listing with its own cancellation policy, the policy applies as if you'd cancelled at the start time.</li>
         </ul>
 
         <h2>Your rights under the Australian Consumer Law</h2>
         <p class="acl">Our services come with guarantees that cannot be excluded under the Australian Consumer Law. For major failures with the service, you are entitled to cancel your service contract and to a refund for the unused portion, or to compensation for its reduced value. You are also entitled to be compensated for any other reasonably foreseeable loss or damage. If the failure does not amount to a major failure, you are entitled to have problems with the service rectified in a reasonable time and, if this is not done, to cancel your contract and obtain a refund for the unused portion of the contract.</p>
-        <p>Nothing in these terms, or in a business's cancellation policy, limits those rights.</p>
+        <p>Nothing in these terms, or in a business's cancellation policy, limits those rights. Final bookings don't change them. For example, if a class isn't run, or isn't what the business described, you may be entitled to a refund or another remedy.</p>
 
         <h2>If something goes wrong</h2>
         <ul>
           <li>For anything about the experience itself, talk to the business first. They're best placed to put it right.</li>
           <li>For anything about your booking or payment, or if you can't sort it out with the business, reply to your booking email or email <a href="mailto:rowena@getrealdays.com">rowena@getrealdays.com</a> and we'll help.</li>
           <li>Please talk to us before disputing a payment with your bank. It's usually quicker for you.</li>
+        </ul>
+
+        <h2>Bookings that work differently</h2>
+        <p>A few listings and spots were set up before 12 December 2026 and work differently. Their page tells you how before you pay.</p>
+        <ul>
+          <li><strong>Spots charged when you book.</strong> Some spots are charged as soon as you book, and you're booked straight away. They're final: no refund if you cancel, and a full refund if the business cancels.</li>
+          <li><strong>Spots that save your card.</strong> If the business is still setting up payments with us, the spot's page says so. Your card is saved, not charged, and the business confirms by the time shown when you book. If they don't, the booking doesn't go ahead, you aren't charged, and we remove your saved card.</li>
+          <li><strong>Listings with the business's own cancellation policy.</strong> The business confirms within the time shown when you book, usually 24 hours. If you cancel, use the cancel link in your booking emails: it shows what you'll get back before you confirm. The policy shown on the page when you booked decides any refund, and a fee only applies if it was in the policy you saw. If your booking hasn't been confirmed yet, cancelling releases the hold and you aren't charged.</li>
         </ul>
 
         <h2>Your information</h2>

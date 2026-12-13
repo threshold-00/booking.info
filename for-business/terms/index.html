@@ -14,7 +14,7 @@
 <link rel="icon" href="../../assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
 <!-- Business terms, signed online (Ro, 7 Nov 2026). Styled after the info deck
      (threshold-00/realdays-info): wordmark cover, square eyebrows, big Overused Grotesk headings.
-     The text is legal/business-terms-2026-12-11.md in the private repo (~/Documents/RealDays/Product/private). Changing a
+     The text is legal/business-terms-2026-12-12.md in the private repo (live 13 Dec 2026; the 11 December 2026 page is kept at 2026-12-11/ for the businesses that signed it) (~/Documents/RealDays/Product/private). Changing a
      word means a new version: a new date here and in TERMS_VERSIONS (workers/api/src/routes/terms.ts).
      ?for=Business%20Name fills the cover and the form, as on the deck. -->
 <style>
@@ -57,6 +57,7 @@
   .terms-scroll::-webkit-scrollbar-thumb:hover{background:var(--ink)}
   @supports not selector(::-webkit-scrollbar){.terms-scroll{scrollbar-width:auto;scrollbar-color:var(--ink-2) var(--paper)}}
   .terms-scroll:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .terms .earlier{margin:var(--s-4) 0 0;max-width:var(--measure);font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
   .terms .terms-scroll-hint{margin:var(--s-3) 0 0;font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase;color:var(--ink-2)}
   @media (max-width:640px){.terms-scroll{padding:0 var(--s-4) var(--s-5)}}
 
@@ -142,7 +143,7 @@
       </div>
       <img class="cover-photo" src="../../assets/img/terms/friends-1200.webp" srcset="../../assets/img/terms/friends-1200.webp 1200w, ../../assets/img/terms/friends-2400.webp 2400w" sizes="(min-width:1440px) 1344px, 100vw" width="2400" height="1600" alt="Four friends laughing together outdoors in the late afternoon sun" fetchpriority="high" />
       <div class="foot label">
-        <span>Version 11 December 2026</span>
+        <span>Version 12 December 2026 · <a href="2026-12-11/">Earlier version</a></span>
         <span>Photo: <a href="https://unsplash.com/photos/three-men-and-one-woman-laughing-during-daytime-e3OUQGT9bWU" target="_blank" rel="noopener">Helena Lopes on Unsplash</a></span>
         <span>getrealdays.com · rowena@getrealdays.com</span>
       </div>
@@ -152,17 +153,17 @@
       <p class="eyebrow">The short version</p>
       <h2 class="big" id="shortHead">From a customer booking to money in your bank.</h2>
       <ol class="journey">
-        <li><span class="who">Customer</span><h3>1. They book</h3><p>They choose a date, time and number of people on your RealDays page and add their card. It's held, not charged.</p></li>
-        <li><span class="who">You</span><h3>2. You get an email</h3><p>It has the booking details, the customer's contact details, and an Accept or decline button. The customer gets an email saying their request is in.</p></li>
-        <li><span class="who">You</span><h3>3. You answer within 24 hours</h3>
+        <li><span class="who">Customer</span><h3>1. They send a request</h3><p>They choose a class or a spot on your RealDays page and add their card. It's held, not charged.</p></li>
+        <li><span class="who">You</span><h3>2. You get an email</h3><p>It has the request, the customer's contact details, and a Confirm or Decline button. The customer gets an email saying their request is in.</p></li>
+        <li><span class="who">You</span><h3>3. You answer in time</h3><p>By 4 hours after the request, or 3 hours before the class if that's sooner.</p>
           <div class="fork">
-            <p><b>Accept</b>The card is charged and you both get a confirmation.</p>
+            <p><b>Confirm</b>The card is charged and you both get a confirmation.</p>
             <p><b>Decline or no answer</b>The hold is released and the customer isn't charged.</p>
           </div></li>
-        <li><span class="who">You</span><h3>4. You run the experience</h3>
+        <li><span class="who">You</span><h3>4. You run the class</h3>
           <div class="fork">
-            <p><b>If the customer cancels</b>Your own cancellation policy decides any refund, and we process it.</p>
-            <p><b>If you cancel</b>The customer gets a full refund, and you cover that booking's card fee.</p>
+            <p><b>If the customer cancels</b>Confirmed bookings are final, so there's no refund unless you choose to give one.</p>
+            <p><b>If you cancel</b>The customer is offered another date or a full refund, and you cover the card fee on a refund.</p>
           </div></li>
         <li><span class="who">RealDays</span><h3>5. We send your money</h3><p>At about 6am the day after, to your Stripe account, less the fee. We email you the amount.</p>
           <div class="fork">
@@ -185,9 +186,9 @@
       <ul class="expect-list">
         <li><b>Who Stripe is.</b> Stripe is one of the world's biggest payment companies, used by businesses such as Uber and Shopify. It handles every card payment, so your details and your customers' are kept secure. RealDays never sees card or bank account numbers.</li>
         <li><b>Setting up.</b> You open a Stripe account through RealDays in about ten minutes, with your ABN, your bank details and ID. That's where your money goes.</li>
-        <li><b>Holding the money.</b> When you accept a booking, the customer's card is charged and we hold the money until the day after the experience. Then we send it to you, and Stripe pays it into your bank.</li>
-        <li><b>Refunds.</b> We process every refund through Stripe within 5 business days. Because the money is held until after the experience, a refund before then never comes out of your bank.</li>
-        <li><b>Disputes.</b> If a customer's bank queries a charge, we answer it with Stripe and ask you for anything that shows the booking went ahead. Because every booking is one you accepted, they're rare. RealDays pays Stripe's dispute fee.</li>
+        <li><b>Holding the money.</b> When you confirm a booking, the customer's card is charged and we hold the money until the day after the class. Then we send it to you, and Stripe pays it into your bank.</li>
+        <li><b>Refunds.</b> We process every refund through Stripe within 5 business days. Because the money is held until after the class, a refund before then never comes out of your bank.</li>
+        <li><b>Disputes.</b> If a customer's bank queries a charge, we answer it with Stripe and ask you for anything that shows the booking went ahead. Because every booking is one you confirmed, they're rare. RealDays pays Stripe's dispute fee.</li>
         <li><b>On their statement.</b> Your business name appears on the customer's card statement.</li>
       </ul>
 
@@ -200,7 +201,7 @@
         <li><b>Social and ads.</b> We feature new businesses on our Instagram and in our ads, with your best photos, credited.</li>
         <li><b>Emails.</b> We only email customers about new experiences if they've asked to hear about them.</li>
         <li><b>Your numbers.</b> Every click we send to your page is counted, and you get the number each month.</li>
-        <li><b>Your photos and words.</b> We use them on your page and to promote your listing, and you can ask us to remove any of them (clause 2.3).</li>
+        <li><b>Your photos and words.</b> We use them, including what we read from your website, on your page and to promote your classes and spots, and you can ask us to stop using any of them (clause 2.5).</li>
       </ul>
         </div>
       </div>
@@ -212,39 +213,44 @@
       <h2 class="big" id="termsHead">RealDays business terms</h2>
       <div class="terms">
         <p class="parties">These terms are an agreement between you, the business listed on RealDays, and Rowena Louise Baulch, trading as RealDays (ABN 90 522 324 404), email <a href="mailto:rowena@getrealdays.com">rowena@getrealdays.com</a> ("RealDays", "we", "us").</p>
-        <p>They apply from the day you sign them below.</p>
-        <div class="terms-scroll" id="termsScroll" tabindex="0" role="region" aria-label="The terms, sections 1 to 13 (scroll to read them all)">
+        <p>They apply from the day you accept them, by ticking the box when you sign up, by signing below, or by replying to our email to say you agree.</p>
+        <div class="terms-scroll" id="termsScroll" tabindex="0" role="region" aria-label="The terms, sections 1 to 14 (scroll to read them all)">
       <section class="term" id="s1" aria-labelledby="t1">
         <h2 id="t1"><span class="num">1</span>What RealDays does</h2>
-        <p><span class="num">1.1</span><span>RealDays lists your experiences on getrealdays.com, takes booking requests and payments from customers, and sends you your share. If you use last-minute spots (clause 14), RealDays also shares your spare places at a last-minute price, and customers book and pay for them on RealDays.</span></p>
-        <p><span class="num">1.2</span><span>You run the experience. The contract for the experience is between you and the customer. RealDays isn't a party to it and doesn't run, supervise or guarantee it.</span></p>
-        <p><span class="num">1.3</span><span>There's no lock-in and no exclusivity. You can list your experiences elsewhere too.</span></p>
+        <p><span class="num">1.1</span><span>RealDays reads your class times, shows your classes on a public RealDays page, takes booking requests and payments from customers, and sends you your share. Places in your classes that are still empty close to the class go on RealDays at a discount, under a rule you set once (clause 14).</span></p>
+        <p><span class="num">1.2</span><span>You run the class. The contract for the class is between you and the customer. RealDays isn't a party to it and doesn't run, supervise or guarantee it.</span></p>
+        <p><span class="num">1.3</span><span>There's no lock-in and no exclusivity. You can list your classes elsewhere too.</span></p>
       </section>
       <section class="term" id="s2" aria-labelledby="t2">
-        <h2 id="t2"><span class="num">2</span>Your listing</h2>
-        <p><span class="num">2.1</span><span>You give us the details for your page: what the experience is, prices, times, group sizes, what's included, location, age or fitness requirements, and your cancellation policy. You confirm the page is accurate before it goes live, and tell us when anything changes.</span></p>
-        <p><span class="num">2.2</span><span>We may edit your wording for length, layout and clarity, but we won't change prices, times or your cancellation policy without asking you.</span></p>
-        <p><span class="num">2.3</span><span>You own your photos, logo and words, or have permission to use them. You let RealDays use them on your page and to promote your listing on RealDays (for example on our homepage, social media and ads) while you're listed, and you can ask us to remove any of them.</span></p>
-        <p><span class="num">2.4</span><span>You set your own prices. They are the prices customers pay. RealDays adds no booking fee or surcharge for the customer.</span></p>
+        <h2 id="t2"><span class="num">2</span>Your classes and your RealDays page</h2>
+        <p><span class="num">2.1</span><span><strong>We read your classes, you check them.</strong> When you sign up you give us your website, a booking page or a calendar link. We read it to find your classes: names, dates, times, length, places, prices, address, description and photos. We show you what we found on one screen. You check it, fix anything that's wrong, and tick once to confirm it's accurate. Nothing goes on your page until you do.</span></p>
+        <p><span class="num">2.2</span><span><strong>Your public RealDays page.</strong> We give you a public page on getrealdays.com, shown to you as a preview when you sign up. It lists your classes, which customers can book through RealDays at your normal price, with any discounted spots shown first. It stays up while you're listed. We add information to the page that helps search engines and AI assistants find and describe it. We don't control how they show or summarise it.</span></p>
+        <p><span class="num">2.3</span><span><strong>Keeping it right.</strong> We read your website, booking page or calendar again from time to time, and before each spot goes live (clause 14.1A). You keep them accurate, and you tell us, or change it in your dashboard, if anything on your page is wrong.</span></p>
+        <p><span class="num">2.4</span><span>We may edit your wording for length, layout and clarity, but we won't change prices, times or the discount you chose without asking you.</span></p>
+        <p><span class="num">2.5</span><span>You own your photos, logo and words, or have permission to use them. You let RealDays use them, including what we read from your website, on your page, in booking emails and to promote your classes and spots (for example on our homepage, in our weekly email, on social media and in our ads) while you're listed. You can edit what we read, remove any photo, and ask us to stop using any of them.</span></p>
+        <p><span class="num">2.6</span><span><strong>Your prices.</strong> You set your own prices. They are the prices customers pay. RealDays adds no booking fee or surcharge for the customer.</span></p>
+        <p><span class="num">2.7</span><span><strong>Pausing and taking your page down.</strong> You can pause any class or spot in your dashboard at any time, and it stops taking requests. Pausing doesn't cancel a booking you've already confirmed. If this agreement ends, we take your page down within 7 days. Search engines and AI assistants may take longer to drop their copies.</span></p>
       </section>
       <section class="term" id="s3" aria-labelledby="t3">
         <h2 id="t3"><span class="num">3</span>Bookings</h2>
-        <p><span class="num">3.1</span><span>A customer books on your page and pays by card through Stripe. The card is held, not charged, and the place is held for them.</span></p>
-        <p><span class="num">3.2</span><span>We email you each request with Accept and Decline buttons. If you accept, the card is charged and the booking is confirmed to you both. If you decline, or don't answer within 24 hours, the hold is released and the customer isn't charged. This clause doesn't apply to last-minute spots, see clause 14.4.</span></p>
-        <p><span class="num">3.3</span><span>You only accept a booking you can honour, and keep your availability on RealDays up to date so customers can't book times you can't run.</span></p>
-        <p><span class="num">3.4</span><span>We share the customer's name, email, mobile and booking answers with you so you can run the booking.</span></p>
+        <p><span class="num">3.1</span><span><strong>Every booking is a request.</strong> This applies to bookings at your normal price and to spots. A customer sends a request and adds a card through Stripe. The card is held, not charged.</span></p>
+        <p><span class="num">3.2</span><span><strong>You confirm or decline.</strong> We email you each request with the customer's details and a Confirm and a Decline link. You have until the earlier of 4 hours after the request or 3 hours before the class starts. The email shows the exact time.</span></p>
+        <p><span class="num">3.3</span><span><strong>What happens next.</strong> If you confirm, the customer's card is charged and the booking is confirmed to you both. If you decline, or don't answer in time, the hold is released, the customer isn't charged and we tell them. A declined or unanswered request costs you nothing.</span></p>
+        <p><span class="num">3.4</span><span><strong>Cut-off.</strong> Customers can send a request until 4 hours before the class starts.</span></p>
+        <p><span class="num">3.5</span><span>Only confirm a booking you can honour. Once you confirm, it's a booking you run, and clause 6.2 applies if you cancel it.</span></p>
+        <p><span class="num">3.6</span><span>We share the customer's name, email, mobile and booking answers with you when the request arrives, so you can decide and then run the booking. If you decline, you use their details only to deal with that request.</span></p>
       </section>
       <section class="term" id="s4" aria-labelledby="t4">
         <h2 id="t4"><span class="num">4</span>Payments</h2>
         <p><span class="num">4.1</span><span><strong>RealDays collects payment as your agent.</strong> When a customer pays RealDays for your booking, that counts as the customer paying you. If we fail to send you your share, that's a matter between you and RealDays, not the customer.</span></p>
         <p><span class="num">4.2</span><span>Payments are processed by Stripe. To receive them you set up a Stripe Express account from the link we send and accept Stripe's Connected Account Agreement (<a href="https://stripe.com/au/legal/connect-account" target="_blank" rel="noopener">stripe.com/au/legal/connect-account</a>), which forms part of these terms. Your business name appears on the customer's card statement.</span></p>
-        <p><span class="num">4.3</span><span><strong>When you're paid.</strong> We send your share to your Stripe account at about 6am Melbourne time on the day after the experience. Stripe then pays it into your bank on its normal schedule, usually within a few business days. For a course of several weekly classes, we send it the day after the first class.</span></p>
-        <p><span class="num">4.4</span><span>We take card bookings up to 80 days before the experience. We hold the customer's money until we send your share, so a refund before the experience never comes out of your bank account.</span></p>
+        <p><span class="num">4.3</span><span><strong>When you're paid.</strong> We send your share to your Stripe account at about 6am Melbourne time on the day after the class. Stripe then pays it into your bank on its normal schedule, usually within a few business days. For a course of several weekly classes, we send it the day after the first class.</span></p>
+        <p><span class="num">4.4</span><span>We take card bookings up to 80 days before the class. We hold the customer's money until we send your share, so a refund before the class never comes out of your bank account.</span></p>
         <p><span class="num">4.5</span><span>If your Stripe account can't receive money (for example Stripe needs more details from you), we hold your share, tell you, and send it once Stripe allows.</span></p>
       </section>
       <section class="term" id="s5" aria-labelledby="t5">
         <h2 id="t5"><span class="num">5</span>Fees</h2>
-        <p><span class="num">5.1</span><span><strong>For now, while we grow:</strong> RealDays charges no fee. You pay only Stripe's card fee on each booking made through RealDays (currently about 1.7% + A$0.30 on an Australian card, and more on overseas cards). It's taken off what we send you.</span></p>
+        <p><span class="num">5.1</span><span><strong>For now, while we grow:</strong> RealDays charges no fee. You pay only Stripe's card fee on each booking made through RealDays (currently about 1.7% + A$0.30 on an Australian card, and more on overseas cards). It's taken off what we send you. If nothing is booked, you pay nothing.</span></p>
         <p><span class="num">5.2</span><span>There's no fee on bookings you take yourself, on your own website, in your own booking tool or anywhere else.</span></p>
         <p><span class="num">5.3</span><span>There's no subscription, setup fee or listing fee.</span></p>
         <p><span class="num">5.4</span><span>If we charge a fee in future, it's worked out on the full booking price, before any discount code or gift card.</span></p>
@@ -254,10 +260,10 @@
       </section>
       <section class="term" id="s6" aria-labelledby="t6">
         <h2 id="t6"><span class="num">6</span>Cancellations and refunds</h2>
-        <p><span class="num">6.1</span><span><strong>When a customer cancels</strong>, your cancellation policy, as shown on your page when they booked, decides any refund. An admin or cancellation fee only applies if it was in the policy the customer saw. We process the refund through Stripe within 5 business days. For last-minute spots, clause 14.8 applies instead.</span></p>
-        <p><span class="num">6.2</span><span><strong>When you cancel</strong> a booking, for any reason including weather or not enough people, the customer is offered another date or a full refund. If they're refunded, Stripe's card fee on that booking comes off your next payout.</span></p>
+        <p><span class="num">6.1</span><span><strong>Confirmed bookings are final for customers</strong>. This applies to bookings at your normal price and to spots. A customer who cancels or doesn't come, after you've confirmed, gets no refund. The customer sees this before sending a request. Your own cancellation policy doesn't apply to bookings made through RealDays. If you choose to refund or move a customer anyway, tell us and we'll process it: a refund comes off your share, and clause 6.2 applies to the card fee.</span></p>
+        <p><span class="num">6.2</span><span><strong>When you cancel</strong> a confirmed booking, for any reason including weather or not enough people, the customer is offered another date or a full refund. If they're refunded, Stripe's card fee on that booking comes off your next payout.</span></p>
         <p><span class="num">6.3</span><span>If you cancel one class of a multi-week course, you offer a make-up class or refund that class.</span></p>
-        <p><span class="num">6.4</span><span>Nothing in these terms limits a customer's rights under the Australian Consumer Law, and nothing in your cancellation policy can either.</span></p>
+        <p><span class="num">6.4</span><span>Nothing in these terms limits a customer's rights under the Australian Consumer Law. If a customer is entitled to a remedy under it, for example because a class isn't run or isn't as described, clause 6.1 doesn't stop it.</span></p>
       </section>
       <section class="term" id="s7" aria-labelledby="t7">
         <h2 id="t7"><span class="num">7</span>Disputes and chargebacks</h2>
@@ -267,21 +273,22 @@
       </section>
       <section class="term" id="s8" aria-labelledby="t8">
         <h2 id="t8"><span class="num">8</span>Your responsibilities</h2>
-        <p><span class="num">8.1</span><span>You run each experience as described on your page, safely, and in line with any law, licence or permit that applies to it.</span></p>
-        <p><span class="num">8.2</span><span>You hold public liability insurance of at least A$10 million that covers the experiences you list, and show us a certificate if we ask.</span></p>
-        <p><span class="num">8.3</span><span>You're responsible for your customers' safety during the experience, and for any waiver, safety briefing or age or health check it needs.</span></p>
+        <p><span class="num">8.1</span><span>You run each class as described on your page, safely, and in line with any law, licence or permit that applies to it.</span></p>
+        <p><span class="num">8.2</span><span>You hold public liability insurance of at least A$10 million that covers the classes you list, and show us a certificate if we ask.</span></p>
+        <p><span class="num">8.3</span><span>You're responsible for your customers' safety during the class, and for any waiver, safety briefing or age or health check it needs.</span></p>
         <p><span class="num">8.4</span><span>You use customers' details only to run their booking. You don't add them to marketing lists unless they agree to it themselves, and you keep their details secure.</span></p>
         <p><span class="num">8.5</span><span>You deal with customers fairly, and you comply with the Australian Consumer Law.</span></p>
+        <p><span class="num">8.6</span><span>If you give us a private calendar link, you have the right to share it with us, and you don't put customers' personal details in event titles or notes. We treat the link as set out in our privacy policy.</span></p>
       </section>
       <section class="term" id="s9" aria-labelledby="t9">
         <h2 id="t9"><span class="num">9</span>RealDays' responsibilities</h2>
-        <p><span class="num">9.1</span><span>We keep your listing and booking system running, send booking emails, process payments and refunds, and send your share as set out in clause 4.</span></p>
+        <p><span class="num">9.1</span><span>We keep your page and booking system running, send booking emails, process payments and refunds, and send your share as set out in clause 4.</span></p>
         <p><span class="num">9.2</span><span>We use customers' and your details as set out in our privacy policy (<a href="/privacy/">getrealdays.com/privacy</a>).</span></p>
         <p><span class="num">9.3</span><span>We'll tell you promptly if a booking, payment or dispute needs your attention.</span></p>
       </section>
       <section class="term" id="s10" aria-labelledby="t10">
         <h2 id="t10"><span class="num">10</span>Liability</h2>
-        <p><span class="num">10.1</span><span>You're responsible for the experiences you run. You agree to cover RealDays for any claim, loss or cost that arises from an experience you run, from your listing being inaccurate, or from your breach of these terms, except to the extent RealDays caused it.</span></p>
+        <p><span class="num">10.1</span><span>You're responsible for the classes you run. You agree to cover RealDays for any claim, loss or cost that arises from a class you run, from your page being inaccurate after you confirmed it, or from your breach of these terms, except to the extent RealDays caused it.</span></p>
         <p><span class="num">10.2</span><span>RealDays isn't liable for indirect loss, such as lost profits or lost bookings, including when the website or Stripe is unavailable.</span></p>
         <p><span class="num">10.3</span><span>RealDays' total liability to you under these terms is limited to the fees you paid RealDays in the 12 months before the claim, plus any of your share we haven't yet sent you.</span></p>
         <p><span class="num">10.4</span><span>Nothing in these terms excludes rights that can't be excluded under the Australian Consumer Law.</span></p>
@@ -289,8 +296,8 @@
       <section class="term" id="s11" aria-labelledby="t11">
         <h2 id="t11"><span class="num">11</span>Ending the agreement</h2>
         <p><span class="num">11.1</span><span>Either of us can end this agreement at any time, straight away, by email.</span></p>
-        <p><span class="num">11.2</span><span>RealDays can pause or remove your listing straight away if you seriously breach these terms, if there's a safety concern, or if Stripe closes your account.</span></p>
-        <p><span class="num">11.3</span><span>Bookings already confirmed when the agreement ends still go ahead, unless we agree otherwise, and you're paid for them under these terms.</span></p>
+        <p><span class="num">11.2</span><span>RealDays can pause or remove your page straight away if you seriously breach these terms, if there's a safety concern, or if Stripe closes your account.</span></p>
+        <p><span class="num">11.3</span><span>Bookings already confirmed when the agreement ends still go ahead, unless we agree otherwise, and you're paid for them under these terms. Requests not yet confirmed are released. We take your page down as set out in clause 2.7.</span></p>
       </section>
       <section class="term" id="s12" aria-labelledby="t12">
         <h2 id="t12"><span class="num">12</span>Changes to these terms</h2>
@@ -303,23 +310,24 @@
         <p><span class="num">13.3</span><span>These terms, Stripe's Connected Account Agreement and any written fee agreement between us are the whole agreement.</span></p>
       </section>
       <section class="term" id="s14" aria-labelledby="t14">
-        <h2 id="t14"><span class="num">14</span>Last-minute spots</h2>
-        <p><span class="num">14.1</span><span><strong>What it is.</strong> From your RealDays dashboard you can release spare places in a class or experience you run, starting in the next 7 days, at a last-minute price (a "spot"). Each spot gets its own page on RealDays, where customers book and pay. RealDays may share your spots, for example on social media, in our ads, by email to people who asked for them, and on getrealdays.com. We decide whether, where and when to share a spot, and we don't promise that any place will sell.</span></p>
-        <p><span class="num">14.1A</span><span><strong>Automatic listing.</strong> If you turn on automatic listing, RealDays reads your public booking calendar, or one you share with us, to find places that haven't sold. Each week we email you the spare places we found. We list only the spots you approve, at the timing and discount you chose, and we list nothing you haven't approved. Before a spot goes live we check your calendar again, and we may not list a spot that has filled or changed. You can remove an approved spot before or after it goes live. Removing a spot doesn't cancel a booking already made on it, and clause 14.8 applies to that booking. We don't promise that any spot will be booked. A spot listed this way is your spot under these terms, as if you had posted it yourself. You are responsible for keeping your calendar accurate. If a booking can't be honoured, the customer is refunded in full as set out in clause 14.8. You can change or turn off automatic listing at any time in your dashboard.</span></p>
-        <p><span class="num">14.2</span><span><strong>Places you can take.</strong> Only release places you can take. Customers are booked as soon as they pay (clause 14.4), so if those places are also on sale somewhere else, block them there. If a place is sold twice, or the class can't take everyone who booked, tell us straight away (a reply to the booking email is enough) and we cancel the RealDays booking with a full refund to the customer (clause 14.8).</span></p>
-        <p><span class="num">14.3</span><span><strong>Keeping a spot right.</strong> You make sure each spot is accurate: the class, date, start time, length, number of places, address, normal price, last-minute price and description. If anything changes, or the places are gone, you change the spot or pull it back in your dashboard straight away. Once a customer has started paying, the date, time, length and prices can't change; to move the class, ask us to cancel the booking with a full refund, and release it again.</span></p>
-        <p><span class="num">14.4</span><span><strong>Confirmed when the customer pays.</strong> A spot booking is confirmed and charged as soon as the customer pays. There's no request to accept: we email you each booking with the customer's details. Customers can book until 2 hours before the class.</span></p>
-        <p><span class="num">14.5</span><span><strong>Genuine prices.</strong> The normal price you give is the price you genuinely charge for that class, so that the "usually" price on the spot page isn't misleading under the Australian Consumer Law. If you're registered for GST, the prices you give include GST. The last-minute price is the price customers pay; RealDays adds no booking fee or surcharge. One tick in your dashboard confirms clauses 14.2 and 14.5 when you release a spot, add places to it or change its normal price. For a spot you add as you sign up, your tick accepting these terms confirms them.</span></p>
-        <p><span class="num">14.6</span><span><strong>Price drops, if you choose them.</strong> When you release a spot you can add up to two lower prices that start closer to the class, for example one from 24 hours before and one from 6 hours before. Each is lower than the price before it, and the last starts at least 3 hours before the class. You don't have to use price drops. The customer pays the price showing when they start paying, and that price stays the same for their booking. Our fee in clause 14.7 is worked out on what they pay.</span></p>
+        <h2 id="t14"><span class="num">14</span>Spots</h2>
+        <p><span class="num">14.1</span><span><strong>What it is.</strong> A spot is a place in one of your classes that's still empty close to the class, listed on RealDays at a discount. Each spot shows on your RealDays page, before your normal-price classes, and may get its own page. RealDays may share your spots, for example on social media, in our ads, by email to people who asked for them, and on getrealdays.com. We decide whether, where and when to share a spot, and we don't promise that any place will sell.</span></p>
+        <p><span class="num">14.1A</span><span><strong>Automatic listing.</strong> You set a rule once, when you sign up: when to release (48 or 24 hours before the class) and the discount. The discount is 15% off your normal price unless you choose another. At that time, places still empty in your classes go on RealDays automatically at that discount. We don't ask you before each one. Just before a spot goes live we read your website, booking page or calendar again, and we don't list a spot that looks full, cancelled or changed. We email you when a spot goes live, with a one-tap link to pause it. You can pause any class or spot, change your rule, or turn automatic listing off in your dashboard at any time. Pausing a spot doesn't cancel a booking you've already confirmed. A spot listed this way is your spot under these terms, as if you had posted it yourself.</span></p>
+        <p><span class="num">14.2</span><span><strong>Places you can take.</strong> Because every spot booking is a request (clause 14.4), you decline any request for a place you can't take, for example one sold elsewhere. If a place is sold twice after you confirm, or the class can't take everyone you confirmed, tell us straight away (a reply to the booking email is enough) and we cancel the RealDays booking with a full refund to the customer (clause 14.8).</span></p>
+        <p><span class="num">14.3</span><span><strong>Keeping a spot right.</strong> You make sure each spot is accurate: the class, date, start time, length, number of places, address, normal price, discount and description. If anything changes, or the places are gone, you change the spot or pause it straight away. Once a customer has sent a request, the date, time, length and price for that request can't change; to move the class, decline the request, or if it's confirmed, ask us to cancel it with a full refund.</span></p>
+        <p><span class="num">14.4</span><span><strong>Spot bookings are requests.</strong> A spot booking works like every other booking (clause 3): the card is held, you confirm or decline by the deadline, and the card is charged only when you confirm.</span></p>
+        <p><span class="num">14.5</span><span><strong>Genuine prices.</strong> The normal price is the price you genuinely charge for that class, so that the "usually" price on your page isn't misleading under the Australian Consumer Law. The discount is taken off that price. If you're registered for GST, the prices include GST. The discounted price is the price customers pay; RealDays adds no booking fee or surcharge. Your tick when you sign up confirms clauses 14.2 and 14.5 for every spot your rule lists. A tick in your dashboard confirms them again when you change a normal price or your discount.</span></p>
+        <p><span class="num">14.6</span><span><strong>Price drops, if you choose them.</strong> You can add up to two lower prices that start closer to the class, for example one from 24 hours before and one from 6 hours before. Each is lower than the price before it, and the last starts before the request cut-off in clause 3.4. You don't have to use price drops. The customer pays the price showing when they send their request, and that price stays the same for their booking. Our fee in clause 14.7 is worked out on what they pay.</span></p>
         <p><span class="num">14.7</span><span><strong>Our fee.</strong> Spot bookings pay the same fees as your other bookings made through RealDays (clause 5), worked out on the price the customer pays. For now, that's only Stripe's card fee. Any fee is taken off what we send you, and your dashboard shows it and what you receive, in dollars, for each booking. We send your share as in clause 4.3, the day after the class.</span></p>
-        <p><span class="num">14.8</span><span><strong>Spots are final.</strong> A customer who cancels a spot booking gets no refund, and the customer sees this before paying. If you cancel a spot booking, for any reason, the customer gets a full refund, and clause 6.2 applies to the card fee. Nothing in this clause limits a customer's rights under the Australian Consumer Law (clause 6.4). A place you cancel stays off sale on that spot; you can add it back by adding places.</span></p>
+        <p><span class="num">14.8</span><span><strong>Spots are final.</strong> As in clause 6.1, a customer who cancels a confirmed spot booking gets no refund, and the customer sees this before sending a request. If you cancel a confirmed spot booking, for any reason, the customer gets a full refund, and clause 6.2 applies to the card fee. Nothing in this clause limits a customer's rights under the Australian Consumer Law (clause 6.4). A place you cancel stays off sale on that spot; you can add it back by adding places.</span></p>
         <p><span class="num">14.9</span><span><strong>Gift cards.</strong> Customers can't use RealDays gift cards on spots for now.</span></p>
-        <p><span class="num">14.10</span><span><strong>Your photos, logo and words.</strong> We may read the summary and photos from your website, including a page on it that you link to, show them on your spot pages and in booking emails, and use them when we share your spots, as in clause 2.3. You can edit what we read, remove any photo, and ask us to stop using any of them.</span></p>
-        <p><span class="num">14.11</span><span><strong>Emails.</strong> We email you each booking, a reminder on Mondays to release spots, reminders while you're setting up, and a weekly summary of what sold and what we sent you. You can unsubscribe from the reminders. The summary still comes while you have spots.</span></p>
-        <p><span class="num">14.12</span><span><strong>Ending.</strong> Either of us can stop last-minute spots at any time, as in clause 11.1. Spot bookings already made still go ahead, and you're paid for them under these terms.</span></p>
+        <p><span class="num">14.10</span><span><strong>Your photos, logo and words.</strong> Clause 2.5 covers what we read from your website and how we use it.</span></p>
+        <p><span class="num">14.11</span><span><strong>Emails.</strong> We email you each request (clause 3.2), each spot that goes live (clause 14.1A), each confirmed booking, reminders while you're setting up, and a weekly summary of what sold and what we sent you. You can unsubscribe from the reminders and the summary. Request, spot and booking emails still come while you're listed, because you need them to run your bookings.</span></p>
+        <p><span class="num">14.12</span><span><strong>Ending.</strong> Either of us can stop spots, or automatic listing, at any time, as in clause 11.1. Spot bookings already confirmed still go ahead, and you're paid for them under these terms.</span></p>
       </section>
         </div>
         <p class="terms-scroll-hint">Scroll inside the box to read all 14 sections.</p>
+        <p class="earlier">Signed an earlier version? It still applies to your business. Read the <a href="2026-12-11/">11 December 2026 version</a>.</p>
       </div>
     </section>
 
@@ -346,7 +354,7 @@
         <label class="hp" aria-hidden="true">Company website <input type="text" name="company_url" tabindex="-1" autocomplete="off" /></label>
         <label class="agree">
           <input type="checkbox" name="agree" required />
-          <span>I've read the RealDays business terms (version 11 December 2026), I agree to them on behalf of this business, and I'm authorised to sign for it.</span>
+          <span>I've read the RealDays business terms (version 12 December 2026), I agree to them on behalf of this business, and I'm authorised to sign for it.</span>
         </label>
         <span class="err" data-err="agree"></span>
         <button type="submit" id="signBtn">Sign the terms</button>
@@ -361,7 +369,7 @@
           <dt>Business</dt><dd id="d_business"></dd>
           <dt>Signed by</dt><dd id="d_name"></dd>
           <dt>Signed</dt><dd id="d_at"></dd>
-          <dt>Version</dt><dd>11 December 2026</dd>
+          <dt>Version</dt><dd>12 December 2026</dd>
         </dl>
         <button type="button" class="no-print" id="printBtn">Save a copy</button>
       </div>
@@ -382,7 +390,7 @@
 </div>
 <script>
 (function () {
-  var VERSION = '2026-12-11';
+  var VERSION = '2026-12-12';
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8787' : 'https://api-test.getrealdays.com';
   var form = document.getElementById('signForm');
   var btn = document.getElementById('signBtn');
