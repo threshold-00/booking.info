@@ -116,6 +116,13 @@
   .rd-cal__sum{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);margin-top:var(--s-3);padding:var(--s-5);border:1px solid var(--fg)}
   .rd-cal__sum span{font-size:var(--t-title);line-height:var(--lh-title);color:var(--fg)}
   .rd-cal__sum b{font-size:var(--t-headline);line-height:1;font-weight:600;letter-spacing:var(--ls-heading)}
+  .rd-cal__title{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);margin:0 0 var(--s-4)}
+  .rd-cal__title b{font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);font-weight:600}
+  .rd-cal__title span{font-size:var(--t-body);color:var(--mute)}
+  .rd-cal--hero .rd-cal__dots{grid-template-columns:repeat(4,18px)!important;gap:8px!important}
+  .rd-cal--hero .rd-cal__dots i,.rd-cal--hero .rd-cal__key i{width:18px!important;height:18px!important;border-radius:0}
+  .rd-cal--hero .rd-cal__key i{width:12px!important;height:12px!important}
+  @media (max-width:600px){.rd-cal--hero .rd-cal__dots{grid-template-columns:repeat(4,12px)!important;gap:5px!important}.rd-cal--hero .rd-cal__dots i{width:12px!important;height:12px!important}.rd-cal__title b{font-size:var(--t-title)}}
   @media (max-width:1023px){.fb-hero__grid{grid-template-columns:minmax(0,1fr)!important}}
   @media (max-width:600px){.rd-cal--hero .rd-cal__c{padding:var(--s-3);min-height:0}.rd-cal--hero .rd-cal__n{font-size:var(--t-small)}.rd-cal--hero .rd-cal__dots{grid-template-columns:repeat(4,9px);gap:4px}.rd-cal--hero .rd-cal__dots i{width:9px;height:9px}.rd-cal__earn{font-size:var(--t-title)}.rd-cal__meta{font-size:12px}.rd-cal__sum b{font-size:var(--t-subhead)}}
   .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none;font-size:var(--t-body);line-height:var(--lh-small)}
@@ -178,6 +185,12 @@
   .fb-how .fb-steps li{flex:0 0 100%;scroll-snap-align:start}
   .fb-how .fb-steps p{max-width:52ch}
   .fb-how__nav{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-5)}
+  /* How it works, centred (Ro, 14 Dec 2026): one centred block, no rule above the number, number on the title line, arrows centred */
+  .fb-how{max-width:1040px;margin-inline:auto}
+  .fb-how .fb-step__n{display:none}
+  .fb-how__num{margin-left:var(--s-3);color:var(--ink)}
+  .fb-how__nav{justify-content:center;margin-top:var(--s-7)}
+  @media (min-width:1024px){.fb-how .fb-steps li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-8);align-items:center}.fb-how .fb-steps .fb-art{justify-self:end}}
   .fb-how__btn{width:40px;height:40px;border:var(--bw) solid var(--ink);background:transparent;color:var(--ink);font-size:var(--t-body);cursor:pointer}
   .fb-how__btn:hover{background:var(--color-hover)}
   .fb-how__count{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label)}
@@ -258,7 +271,7 @@
           
         </div>
 
-        <div class="fb-hero__cal"><div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Fri 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__meta">8 places, $120</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span><span class="rd-cal__earn">+$204</span></div><div class="rd-cal__c"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__meta">8 places, $120</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sun 9am</span><span class="rd-cal__n">Sea kayak tour</span><span class="rd-cal__meta">8 places, $120</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span><span class="rd-cal__earn">+$102</span></div></div><div class="rd-cal__sum"><span>This week, from spots that would have sat empty</span><b>+$306</b></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div></div>
+        <div class="fb-hero__cal"><div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><p class="rd-cal__title"><b>Sea kayak tour</b><span>8 places, $120</span></p><div class="rd-cal__grid"><div class="rd-cal__c is-filled"><span class="rd-cal__d">Fri 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span><span class="rd-cal__earn">+$204</span></div><div class="rd-cal__c"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span></div><div class="rd-cal__c is-filled"><span class="rd-cal__d">Sun 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span><span class="rd-cal__earn">+$102</span></div></div><div class="rd-cal__sum"><span>This week, from spots that would have sat empty</span><b>+$306</b></div><p class="rd-cal__key"><span><i></i>Booked with you</span><span><i class="rd"></i>Booked through RealDays</span></p></div></div>
       </div>
     </section>
 
@@ -305,7 +318,7 @@
     <section class="fb-section" id="how" aria-labelledby="howTitle">
       <div class="container">
         <div class="fb-how">
-        <h2 class="label eyebrow fb-how__title" id="howTitle">How it works</h2>
+        <h2 class="label eyebrow fb-how__title" id="howTitle">How it works <span class="fb-how__num" aria-hidden="true">01</span></h2>
         <div class="fb-how__car">
         <ol class="fb-steps" id="howSteps" tabindex="0" aria-label="Steps">
           <li>
@@ -320,7 +333,7 @@
             <span class="fb-art__row"><span>Price</span><span><b>$72</b> usually <s>$85</s></span></span></div>
           </li>
           <li>
-            <div class="fb-step__text"><span class="fb-step__n">03</span><h3>They book, you confirm</h3><p>We email you each booking request, so you never double-book: confirm it if the spot is still free, and the customer is charged. Last-minute bookings are final, with no cancellations: that's part of the deal for the lower price.</p></div>
+            <div class="fb-step__text"><span class="fb-step__n">03</span><h3>They book, you confirm</h3><p>We email you each request, so you never double-book. Confirm it if the spot is still free. Bookings are final: that's the trade for the lower price.</p></div>
             <div class="fb-art" aria-hidden="true"><span class="label">Booking request</span><span class="fb-art__row"><b>2 places</b><span>$144</span></span>
             <span class="fb-art__note">Fresh pasta class, Sat 12 Dec, 6pm. Sam and a friend would like to come.</span><span class="fb-art__btn">Confirm</span></div>
           </li>
@@ -341,7 +354,8 @@
           rail.scrollTo({ left: i * rail.clientWidth, behavior: 'smooth' });
         });
       });
-      rail.addEventListener('scroll', function () { count.textContent = (at() + 1) + ' / ' + n; }, { passive: true });
+      var num = document.querySelector('.fb-how__num');
+      rail.addEventListener('scroll', function () { var i = at() + 1; count.textContent = i + ' / ' + n; if (num) num.textContent = '0' + i; }, { passive: true });
     })();
     </script>
 
