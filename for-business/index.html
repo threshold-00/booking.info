@@ -140,6 +140,7 @@
   .fb-card .auto-list__help{color:var(--ink-2)}
   .fb-card .auto-list select{appearance:none;-webkit-appearance:none;padding-right:calc(var(--s-3) + 28px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2317171a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--s-4) center;background-size:12px 8px;cursor:pointer}
   .fb-card .fb-card__rule{margin-bottom:0}
+  .fb-card__side .fb-ticks{margin:0}
   .fb-card__side{margin-bottom:var(--s-6)}
   @media (min-width:1024px){
     .fb-signup .fb-card{max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-8);padding:var(--s-7)}
@@ -260,12 +261,6 @@
         <div class="fb-hero__copy on-dark">
           <p class="label eyebrow">For businesses</p>
           <h1 id="fbTitle">Fill the empty spots in your classes or tours.</h1>
-          <ol class="fb-ticks fb-ticks--steps">
-            <li><span class="fb-ticks__n">1</span>We read your booking calendar.</li>
-            <li><span class="fb-ticks__n">2</span>48 or 24 hours before each class, we check for empty spots.</li>
-            <li><span class="fb-ticks__n">3</span>We list them at your discount.</li>
-            <li><span class="fb-ticks__n">4</span>Someone books, and you earn from a spot that would have sat empty.</li>
-          </ol>
           
         </div>
 
@@ -281,8 +276,12 @@
         <form class="fb-card" id="signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate>
           <div class="fb-card__side">
             <h2>Set up in a couple of minutes</h2>
-            <p class="fb-card__intro">Paste your website and we'll fill in your details from it. You only add your bank details, through Stripe, once a customer books.</p>
-            <p class="fb-card__intro fb-card__rule">Last-minute spots left are released based on your rule and the discount you set. You confirm or reject each booking by email as it comes in. As we're just getting started, we can't promise any bookings, but we'll do our best!</p>
+            <ol class="fb-ticks fb-ticks--steps">
+              <li><span class="fb-ticks__n">1</span>We read your booking calendar.</li>
+              <li><span class="fb-ticks__n">2</span>48 or 24 hours before each class, we check for empty spots.</li>
+              <li><span class="fb-ticks__n">3</span>We list them at your discount.</li>
+              <li><span class="fb-ticks__n">4</span>Someone books, and you earn from a spot that would have sat empty.</li>
+            </ol>
           </div>
           <div class="fb-card__main">
           
