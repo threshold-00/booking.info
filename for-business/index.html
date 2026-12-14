@@ -148,6 +148,10 @@
     .fb-card .auto-list{margin-top:var(--s-5)}
   }
   .rd .fb-card .btn--primary{width:100%;justify-content:center;height:48px;min-height:48px;margin-top:var(--s-5)}
+  /* Only the form sits in a box (Ro, 14 Dec 2026) */
+  .fb-signup .fb-card{border:0!important;padding:0!important;background:transparent}
+  .fb-signup .fb-card__main{border:var(--bw) solid var(--ink);padding:var(--s-6);background:var(--paper)}
+  @media (max-width:440px){.fb-signup .fb-card__main{padding:var(--s-5)}}
   .fb-card .biz-signup__err{font-size:var(--t-small)}
   .fb-hint{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
   .fb-note{margin:var(--s-3) 0 0;font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
