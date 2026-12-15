@@ -1,10 +1,10 @@
 /* RealDays design tokens. Mirrors the :root tokens in styles.css. Update both together.
-   Last synced on 1 Dec 2026 (Overused Grotesk replaces Neue Haas everywhere, Ro). */
+   Last synced on 15 Dec 2026 (one font and rounded corners, like the dashboard, Ro). */
 :root{
-  /* 4.1 fonts. Chivo Mono is the only mono; all mono text is uppercase. The site loads
+  /* 4.1 fonts. One font (Ro, 15 Dec 2026): --mono is Overused Grotesk, sentence case, like the dashboard. The site loads
      Overused Grotesk 400 and 600 only (no 500 face: a 500 falls back to 400). */
   --display:'Overused Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;
-  --mono:'Chivo Mono',ui-monospace,monospace;
+  --mono:var(--display);
   --font-body:var(--display);
   --w-regular:400;--w-strong:600;--w-mono:400;
 
@@ -15,7 +15,7 @@
   --t-title:1.125rem;
   --t-body:1rem;
   --t-small:.875rem;
-  --t-label:.75rem;
+  --t-label:.875rem;
   --t-min:12px;      /* smallest text on new or changed components: captions, credits, breadcrumbs, footer links, booking labels */
 
   /* Leading opens up as text gets smaller. --lh-tight is the old name for the display leading. */
@@ -23,14 +23,14 @@
 
   /* 4.3 letter-spacing. Tracking is a touch
      positive, except headings: -.02em since Ro, 6 Dec 2026 ("kerning is way too loose" in Helvetica Neue; on 20 Nov, in
-     Overused Grotesk, they had looked tight). Mono labels .08em. */
+     Overused Grotesk, they had looked tight). Labels take the text tracking. */
   --ls-heading:-.02em;--ls-text:.01em;--ls-small:.02em;
   --ls-display:var(--ls-heading);
   --ls-headline:var(--ls-heading);
   --ls-subhead:var(--ls-heading);
   --ls-title:var(--ls-text);
-  --ls-mono:.08em;
-  --ls-label:.08em;
+  --ls-mono:var(--ls-text);
+  --ls-label:var(--ls-text);
   --ls-blurb:.02em; /* retired for body text: multi-line copy is Overused Grotesk, sentence case (Ro, 22 Oct 2026) */
 
   /* 4.4 colour */
@@ -65,16 +65,16 @@
   --card-w:calc((min(100vw - 2 * var(--gutter), var(--container)) - (var(--cards-per-row) - 1) * var(--grid-gap)) / var(--cards-per-row));
   --map-w:50vw;                    /* docked map panel, from 1024px */
 
-  /* 4.7 radius, borders, bullets. Square is the rule: --r-control is 0. The only
-     exceptions are the Demo tag (999px), the hero search panel (6px) and avatars (50%). */
+  /* 4.7 radius, borders, bullets. No hard edges (Ro, 15 Dec 2026), the dashboard's values: controls 10px,
+     panels 12px, cards and photos 16px, pills 999px, avatars and bullets round. */
   --r-0:0;--r-pill:999px;--r-round:50%;
-  --r-control:0;
-  --r-panel:6px;
-  --r-card:14px; /* drift: live still rounds the gallery and the booking summary at 14px. Not a rule, see Known drift in Radius. */
+  --r-control:10px;
+  --r-panel:12px;
+  --r-card:16px;
   --bw:1px;--bw-strong:2px;
-  --bullet:8px;  /* the square bullet on .eyebrow */
+  --bullet:7px;  /* the round bullet on .eyebrow */
 
-  /* 4.7a controls: buttons, chips and selects are 40px square. A ::before inset of -4px
+  /* 4.7a controls: buttons, chips and selects are 40px high. A ::before inset of -4px
      makes up a 44px tap target. */
   --control-h:40px;--control-h-sm:24px;--control-px:var(--s-4);
 

@@ -6,10 +6,7 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>Business terms, 12 December 2026 | RealDays</title>
 <meta name="description" content="The agreement between RealDays and the businesses it lists: bookings, payments, fees, cancellations and how to sign." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../../../styles.css?v=971a35c7" />
+<link rel="stylesheet" href="../../../styles.css?v=41052694" />
 <link rel="canonical" href="https://getrealdays.com/for-business/terms/2026-12-12/" />
 <link rel="icon" href="../../../assets/favicon.svg?v=c732d6da" type="image/svg+xml" />
 <!-- The earlier version, 12 December 2026, kept for the businesses that signed it (they aren't asked to sign again; Ro, 14 Dec 2026).
@@ -28,7 +25,7 @@
   .terms-cover .cover-line{font-family:var(--display);font-weight:600;font-size:var(--t-headline);line-height:var(--lh-heading);margin:var(--s-5) 0 0;max-width:18em;text-wrap:balance}
   .terms-cover .for{margin:var(--s-5) 0 0}
   .terms-cover .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-8)}
-  .eyebrow{display:flex;align-items:center;gap:var(--s-3);margin:0 0 var(--s-5);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase}
+  .eyebrow{display:flex;align-items:center;gap:var(--s-3);margin:0 0 var(--s-5);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none}
   .eyebrow::before{content:"";flex:none;width:8px;height:8px;background:var(--ink)}
   .block{padding:var(--s-9) 0;border-bottom:1px solid var(--line)}
   .block h2.big{font-family:var(--display);font-weight:600;font-size:var(--t-headline);line-height:var(--lh-heading);margin:0 0 var(--s-6);max-width:16em;text-wrap:balance}
@@ -50,9 +47,9 @@
   .expect-list li{padding:var(--s-3) 0;border-bottom:1px solid var(--line);font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
   .expect-list b{color:var(--ink);font-weight:600}
   @media (max-width:1023px){.mail-cols{grid-template-columns:1fr}}
-  .terms-scroll{max-height:max(360px,calc(100svh - 200px));overflow-y:auto;overscroll-behavior:contain;margin:var(--s-4) 0 0;padding:0 var(--s-5) var(--s-6);border:1px solid var(--line-ui,rgba(23,23,26,.5));background:var(--panel)}
+  .terms-scroll{max-height:max(360px,calc(100svh - 200px));overflow-y:auto;overscroll-behavior:contain;margin:var(--s-4) 0 0;padding:0 var(--s-5) var(--s-6);border:1px solid var(--line-ui,rgba(23,23,26,.5));border-radius:var(--r-card);background:var(--panel)}
   .terms-cover{min-height:0}
-  .cover-photo{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%;margin:var(--s-7) 0 0;background:var(--panel)}
+  .cover-photo{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%;margin:var(--s-7) 0 0;background:var(--panel);border-radius:var(--r-card)}
   .terms-cover .foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   @media (max-width:767px){.cover-photo{aspect-ratio:4/3;margin-top:var(--s-6)}}
   .terms-scroll::-webkit-scrollbar{width:14px}
@@ -61,7 +58,7 @@
   .terms-scroll::-webkit-scrollbar-thumb:hover{background:var(--ink)}
   @supports not selector(::-webkit-scrollbar){.terms-scroll{scrollbar-width:auto;scrollbar-color:var(--ink-2) var(--paper)}}
   .terms-scroll:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-  .terms .terms-scroll-hint{margin:var(--s-3) 0 0;font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase;color:var(--ink-2)}
+  .terms .terms-scroll-hint{margin:var(--s-3) 0 0;font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none;color:var(--ink-2)}
   @media (max-width:640px){.terms-scroll{padding:0 var(--s-4) var(--s-5)}}
 
   .terms h2{font-family:var(--display);font-weight:600;font-size:var(--t-subhead);line-height:var(--lh-heading);margin:0 0 var(--s-3);display:flex;gap:var(--s-3)}
@@ -76,15 +73,15 @@
   .terms a,.note a,.done a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
   .journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
   .journey li{position:relative;padding:var(--s-5) var(--s-4) 0 0;border-top:1px solid var(--ink)}
-  .journey li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:var(--ink)}
-  .journey .who{display:block;margin:0 0 var(--s-2);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase;color:var(--ink-2)}
+  .journey li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+  .journey .who{display:block;margin:0 0 var(--s-2);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none;color:var(--ink-2)}
   .journey h3{font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:var(--lh-title);margin:0 0 var(--s-2)}
   .journey p{margin:0;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
   .lockin{margin:var(--s-7) 0 0;padding:var(--s-4) 0 0;border-top:1px solid var(--ink);max-width:var(--measure);font-family:var(--display);font-size:var(--t-title);line-height:var(--lh-small)}
   .lockin b{font-weight:600}
   .journey .fork{display:grid;gap:var(--s-2);margin:var(--s-3) 0 0}
-  .journey .fork p{margin:0;padding:var(--s-2) var(--s-3);background:var(--panel)}
-  .journey .fork b{display:block;font-family:var(--mono);font-weight:400;font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase;color:var(--ink)}
+  .journey .fork p{margin:0;padding:var(--s-2) var(--s-3);background:var(--panel);border-radius:var(--r-panel)}
+  .journey .fork b{display:block;font-family:var(--mono);font-weight:400;font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none;color:var(--ink)}
   @media (max-width:1023px){.journey{grid-template-columns:repeat(3,1fr);row-gap:var(--s-7)}}
   @media (max-width:640px){
     .journey{grid-template-columns:1fr;row-gap:0;border-left:1px solid var(--ink);margin-left:4px}
@@ -95,8 +92,8 @@
   @media print{.journey{grid-template-columns:repeat(3,1fr);row-gap:var(--s-6)}}
   .sign-form[hidden],.done[hidden]{display:none}
   .sign-form{display:grid;gap:var(--s-4);max-width:32em}
-  .sign-form label{display:grid;gap:var(--s-1);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase}
-  .sign-form input[type=text],.sign-form input[type=email]{height:44px;padding:0 var(--s-3);border:1px solid var(--line-ui,rgba(23,23,26,.5));border-radius:0;background:var(--panel);color:var(--ink);font:400 var(--t-body)/var(--lh-small) var(--display);text-transform:none;letter-spacing:var(--ls-text)}
+  .sign-form label{display:grid;gap:var(--s-1);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none}
+  .sign-form input[type=text],.sign-form input[type=email]{height:44px;padding:0 var(--s-3);border:1px solid var(--line-ui,rgba(23,23,26,.5));border-radius:var(--r-control);background:var(--panel);color:var(--ink);font:400 var(--t-body)/var(--lh-small) var(--display);text-transform:none;letter-spacing:var(--ls-text)}
   .sign-form input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
   .sign-form .agree{display:grid;grid-template-columns:20px 1fr;gap:var(--s-3);align-items:start;font-family:var(--display);font-size:var(--t-body);letter-spacing:var(--ls-text);text-transform:none;line-height:var(--lh-small)}
   .sign-form .agree input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
@@ -104,7 +101,7 @@
   .sign-form .err:empty{display:none}
   .sign-form .err::before{content:"! ";font-family:var(--mono)}
   .sign-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .sign-form button{justify-self:start;height:44px;padding:0 var(--s-5);border:0;border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase;cursor:pointer}
+  .sign-form button{justify-self:start;height:44px;padding:0 var(--s-5);border:0;border-radius:var(--r-control);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none;cursor:pointer}
   .sign-form button:hover{background:var(--color-hover-dark)}
   .sign-form button[disabled]{opacity:.6;cursor:progress}
   .form-msg{margin:0;font-size:var(--t-small)}
@@ -112,9 +109,9 @@
   .done{max-width:32em}
   .done h3{font-family:var(--display);font-weight:600;font-size:var(--t-headline);line-height:var(--lh-heading);margin:0 0 var(--s-4);display:flex;align-items:center;gap:var(--s-3)}
   .done dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s-2) var(--s-5);margin:var(--s-5) 0}
-  .done dt{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase;padding-top:.2em}
+  .done dt{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none;padding-top:.2em}
   .done dd{margin:0}
-  .done button{height:44px;padding:0 var(--s-5);border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:uppercase;cursor:pointer}
+  .done button{height:44px;padding:0 var(--s-5);border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label,.08em);text-transform:none;cursor:pointer}
   .done button:hover{background:var(--color-hover)}
   @media print{
     .site-header,.no-print,footer{display:none!important}
