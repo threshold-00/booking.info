@@ -114,7 +114,14 @@
   .join-band>picture img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:blur(6px);transform:scale(1.06)}
   .join-band::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(243,242,238,.86)}
   .join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-9);align-items:center}
-  .join-grid:has(>.hero-spots[hidden]){grid-template-columns:minmax(0,1fr);justify-items:center}
+  .join-band:has(.hero-spots[hidden]){display:none}   /* only the live sessions are left here; no sessions, no band */
+  .join-grid{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .hero-side{justify-self:end;display:grid;gap:var(--s-4);width:100%;max-width:380px}
+  .hero-side .chat{justify-self:stretch;max-width:none}
+  .hero-side .hero-card{padding:var(--s-5)}
+  .hero-side .hero-card h2{font-size:var(--t-title)}
+  .hero-side .join-row{flex-wrap:wrap}
+  .hero-side .join-row input{flex:1 1 auto;width:auto;min-width:160px}
   .join-band .hero-card{justify-self:end;width:100%;max-width:520px;background:var(--paper);border:var(--bw) solid var(--line);box-shadow:0 10px 30px rgba(23,23,26,.08)}   /* the site's warm paper, never white or the paler panel (Ro, 15 Dec 2026: "it was always warm") */
   .hero-card{padding:var(--s-6);background:var(--paper);color:var(--ink);border-radius:var(--r-card)}
   /* The soonest sessions in the hero as a straight cascade (Ro, 15 Dec 2026: "positioned going diagonally down from the left
@@ -236,13 +243,13 @@
   .op-faq .faq-list{margin-top:0}
   .op-faq__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--grid-gap)}
 
-  @media (max-width:1023px){.op-faq__grid,.op-what__grid,.hero-grid{grid-template-columns:minmax(0,1fr)}.chat{justify-self:center}.op-what__grid{gap:var(--s-7)}.hero-copy h1{max-width:16ch}}
+  @media (max-width:1023px){.op-faq__grid,.op-what__grid,.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-side{justify-self:center}.op-what__grid{gap:var(--s-7)}.hero-copy h1{max-width:16ch}}
   @media (max-width:820px){
     .drop{justify-self:stretch;max-width:none;padding:var(--s-5)}
     .op-nav .navlink:first-child{display:none}
     .split-hero{align-items:end;padding-block:var(--s-8) var(--s-5)}
     .hero-grid{gap:var(--s-6)}
-    .chat{justify-self:center;max-width:330px}
+    .hero-side{justify-self:center;max-width:360px}
     .hero-card,.hero-copy{padding:var(--s-5)}
     .hero-spots{--dx:22px;--dy:60px;--w:min(250px, calc(100vw - 2 * var(--gutter) - 2 * var(--dx)));justify-self:start}
     .join-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
@@ -277,13 +284,14 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="heroTitle">Sometimes the best days are the ones you didn't plan.</h1>
-          <p class="hero-copy__by">Learn a skill, make friends, get offline, use your hands, support local. And do it at a lower cost. The prices drop but the value doesn't.</p>
+          <p class="hero-copy__by">Learn a skill, make friends, get offline, use your hands, support local. And do it at a lower cost, up to 20% off. <b>The prices drop but the value doesn't.</b></p>
         </div>
 
         <!-- A text chat between two friends: one finds a last-minute spot at Polly Bar's cocktail class, both get excited
              (Ro, 15 Dec 2026: "use an ios text convo between two friends ... also use polly as an example"). Still, no motion.
              Polly Bar's class, price and photo are real: Thursdays 6pm, $70, usually $85. app.js links the preview to a live
              Polly Bar session when one is up. -->
+        <div class="hero-side">
         <figure class="chat" aria-label="Example text chat: two friends book a last-minute cocktail class at Polly Bar for less">
           <div class="chat__screen">
             <div class="chat__head"><span class="chat__avatar" aria-hidden="true">J</span><span class="chat__name">Jess</span></div>
@@ -302,21 +310,7 @@
             </div>
           </div>
         </figure>
-      </div>
-    </section>
-
-    <section class="join-band" aria-labelledby="joinTitle">
-      <picture>
-        <source type="image/avif" srcset="assets/img/demo/elizabeth-peddey/class-800.avif 800w, assets/img/demo/elizabeth-peddey/class-1600.avif 1600w" sizes="100vw" />
-        <img src="assets/img/demo/elizabeth-peddey/class-1600.webp" srcset="assets/img/demo/elizabeth-peddey/class-800.webp 800w, assets/img/demo/elizabeth-peddey/class-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-      </picture>
-      <div class="container join-grid">
-        <!-- The soonest sessions as a straight cascade, left of the sign-up (Ro, 15 Dec 2026: "have what's currently on the hero
-             as those cards ... on the left-hand side of that section under the hero"): the soonest in front with its details and
-             Book, up to three more behind it, down and to the right; tap one to bring it forward. app.js fills it from
-             GET /spots/live.json, soonest first; with no live spots it stays hidden and the sign-up sits in the middle. -->
-        <div class="hero-spots" id="heroSpots" hidden role="group" aria-label="Sessions you can book soonest"></div>
-        <!-- Customers: the last-minute list, on the right under the hero (Ro, 15 Dec 2026; in the hero from 6 Dec 2026). form[data-subscribe] posts
+          <!-- Customers: the last-minute list, under the hero chat (Ro, 15 Dec 2026: "have the sign up box under this ios thing"). form[data-subscribe] posts
                { email } to the booking service's POST /subscribe (app.js). Keep the consent line word for word. -->
           <form class="hero-card" id="join" data-subscribe action="https://api.getrealdays.com/subscribe" method="post" aria-labelledby="joinTitle">
             <h2 id="joinTitle">Sign up for last-minute discount spots in Melbourne</h2>
@@ -329,6 +323,21 @@
             <p class="hero-card__note">One email a week with live spots. Unsubscribe any time. <a href="/privacy/#last-minute-list">Privacy</a></p>
             <p class="form-status" role="status" aria-live="polite"></p>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="join-band" aria-label="Sessions you can book soonest">
+      <picture>
+        <source type="image/avif" srcset="assets/img/demo/elizabeth-peddey/class-800.avif 800w, assets/img/demo/elizabeth-peddey/class-1600.avif 1600w" sizes="100vw" />
+        <img src="assets/img/demo/elizabeth-peddey/class-1600.webp" srcset="assets/img/demo/elizabeth-peddey/class-800.webp 800w, assets/img/demo/elizabeth-peddey/class-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      </picture>
+      <div class="container join-grid">
+        <!-- The soonest sessions as a straight cascade, left of the sign-up (Ro, 15 Dec 2026: "have what's currently on the hero
+             as those cards ... on the left-hand side of that section under the hero"): the soonest in front with its details and
+             Book, up to three more behind it, down and to the right; tap one to bring it forward. app.js fills it from
+             GET /spots/live.json, soonest first; with no live spots it stays hidden and the sign-up sits in the middle. -->
+        <div class="hero-spots" id="heroSpots" hidden role="group" aria-label="Sessions you can book soonest"></div>
       </div>
     </section>
 
