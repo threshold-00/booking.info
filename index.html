@@ -104,7 +104,7 @@
   .hero-copy p{margin:var(--s-4) 0 0;max-width:44ch;font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label);text-transform:none;line-height:var(--lh-label);color:var(--paper-2)}
 
   /* The hero fills the screen under the header (Ro, 15 Dec 2026: "hero should be larger"; full-screen hero, 20 Nov 2026). */
-  .hero-copy .hero-copy__by{font-family:var(--display);font-size:clamp(1rem,.9rem + .4vw,1.25rem);line-height:var(--lh-body)}
+  .hero-copy .hero-copy__by{max-width:44ch;font-family:var(--display);font-size:clamp(1rem,.9rem + .4vw,1.25rem);line-height:var(--lh-body)}
   /* The sign-up card in its own light band under the hero, outlined like a dashboard panel (Ro, 15 Dec 2026:
      "needs to be in a separate container ... doesn't make sense that it's on the black background"). */
   /* Breathing room and a very subdued photo behind it, so it reads apart from the deals row (Ro, 15 Dec 2026: "more breathing
@@ -127,46 +127,41 @@
   .hero-spots>.hs-card.is-back:hover{transform:translate(calc(var(--i) * var(--dx) + 4px), calc(var(--i) * var(--dy) + 4px))}
   .hero-spots>.hs-card.is-back:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){.hero-spots>.hs-card{transition:none}}
-  /* The hero calendar (Ro, 15 Dec 2026): a Saturday with a free morning; a last-minute spot comes in and the morning fills
-     with the class, for less. data-step: 0 free, 1 the spot comes in, 2 booked. One hour is --h tall. */
-  .cal{--h:66px;justify-self:end;width:100%;max-width:480px;margin:0;padding:var(--s-6);background:var(--paper);color:var(--ink);border-radius:var(--r-card)}
-  .cal__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-3);margin-bottom:var(--s-4)}
-  .cal__tag{margin:0;font-size:var(--t-small);color:var(--ink-2)}
-  .cal__day{margin:0;font-size:var(--t-title);font-weight:600;line-height:var(--lh-title)}
-  .cal__body{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr)}
+  /* The hero calendar (Ro, 15 Dec 2026): a Saturday with a free morning, and four example last-minute classes around it, each
+     for less. No motion. One hour is --h tall. The cards sit at the calendar's corners, overlapping its edges. */
+  .cal-scene{--h:60px;position:relative;justify-self:end;width:620px;min-height:560px;margin:0}
+  /* Cards overlap only the calendar's padding, never its hours or text. */
+  .cal{position:absolute;left:158px;top:50%;width:304px;transform:translateY(-50%);padding:var(--s-5);background:var(--paper);color:var(--ink);border-radius:var(--r-card)}
+  .cal__day{margin:0 0 var(--s-4);font-size:var(--t-title);font-weight:600;line-height:var(--lh-title)}
+  .cal__body{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr)}
   .cal__hours{margin:0;padding:0;list-style:none}
   .cal__hours li{height:var(--h);font-size:var(--t-small);line-height:1;color:var(--ink-2);transform:translateY(-.5em)}
   .cal__hours li:first-child{transform:none}
   .cal__lane{position:relative;height:calc(5 * var(--h));background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--h))}
-  .cal__ev{overflow:hidden;position:absolute;left:0;right:0;top:calc(var(--s) * var(--h) + 2px);height:calc((var(--e) - var(--s)) * var(--h) - 4px);display:grid;align-content:start;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-control);font-size:var(--t-small);line-height:var(--lh-small);transition:opacity .8s ease,transform .8s ease}
+  .cal__ev{position:absolute;left:0;right:0;top:calc(var(--s) * var(--h) + 2px);height:calc((var(--e) - var(--s)) * var(--h) - 4px);overflow:hidden;display:grid;align-content:start;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-control);font-size:var(--t-small);line-height:var(--lh-small)}
   .cal__ev--busy{background:var(--color-hover);color:var(--ink-2)}
-  .cal__ev--free{border:2px dashed var(--line-ui);color:var(--ink-2);align-content:center;justify-items:center;font-weight:600}
-  .cal__ev--booked{background:var(--ink);color:var(--paper)}
-  .cal__ev--booked b{font-size:var(--t-body);font-weight:600}
-  .cal__ev--booked span{color:var(--paper-2)}
-  .cal__ev--booked .cal__price{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin-top:auto;color:var(--paper)}
-  .cal__ev--booked .cal__price b{font-size:var(--t-title);font-weight:700}
-  .cal__saved{margin-left:auto;padding:4px 10px;border-radius:var(--r-pill);background:var(--paper);color:var(--ink);font-style:normal;font-weight:700}
-  .cal__ev--booked s{font-weight:400;opacity:.75}
-  /* The spot comes in as a small class card with its photo (Ro, 15 Dec 2026: "have the preview of the class card with pic"). */
-  .cal__alert{position:absolute;right:calc(-1 * var(--s-7));top:var(--s-4);width:250px;display:grid;background:var(--paper);color:var(--ink);border:var(--bw) solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:0 18px 40px rgba(23,23,26,.35);transition:opacity .8s ease,transform .8s ease}
-  .cal__alert-media{position:relative;aspect-ratio:16/10}
-  .cal__alert-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-  .cal__alert-save{position:absolute;left:var(--s-3);top:var(--s-3);padding:8px 14px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font-size:var(--t-title);font-weight:700;line-height:1.1;letter-spacing:var(--ls-heading)}   /* the saving is the loudest thing on the card (Ro, 15 Dec 2026: "make the discount really emphasized") */
-  .cal__alert-price b{font-size:var(--t-title);font-weight:700}
-  .cal__alert-body{display:grid;gap:var(--s-1);padding:var(--s-3) var(--s-4) var(--s-4);font-size:var(--t-small);line-height:var(--lh-small)}
-  .cal__alert-tag{color:var(--ink-2)}
-  .cal__alert b{font-size:var(--t-body);font-weight:600;line-height:var(--lh-title)}
-  .cal__alert-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);margin-top:var(--s-2)}
-  .cal__alert-foot s{color:var(--ink-2)}
-  .cal__alert-book{padding:8px 16px;border-radius:var(--r-control);background:var(--ink);color:var(--paper);font-weight:600}
-  .cal[data-step="0"] .cal__ev--booked,.cal[data-step="1"] .cal__ev--booked{opacity:0;transform:scale(.97)}
-  .cal[data-step="2"] .cal__ev--free{opacity:0}
-  .cal:not([data-step="1"]) .cal__alert{opacity:0;transform:translateY(16px) scale(.97);pointer-events:none}
+  .cal__ev--free{border:2px dashed var(--ink);background:rgba(23,23,26,.04);align-content:center;justify-items:center;text-align:center}
+  .cal__ev--free b{font-size:var(--t-title);font-weight:700}
+  .cal__ev--free span{color:var(--ink-2)}
   .cal__cap{display:grid;gap:var(--s-1);margin-top:var(--s-4);padding-top:var(--s-3);border-top:var(--bw) solid var(--line)}
-  .cal__cap [data-cal-line]{font-size:var(--t-body);font-weight:600;line-height:var(--lh-small)}
+  .cal__line{font-size:var(--t-body);font-weight:600;line-height:var(--lh-small)}
   .cal__note{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
-  @media (prefers-reduced-motion:reduce){.cal__ev,.cal__alert{transition:none}}
+  .cal-opts{margin:0;padding:0;list-style:none}
+  .cal-opt{position:absolute;width:172px;display:grid;background:var(--paper);color:var(--ink);border:var(--bw) solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.4)}
+  .cal-opt--a{left:0;top:4%}
+  .cal-opt--b{right:0;top:12%}
+  .cal-opt--c{left:0;bottom:6%}
+  .cal-opt--d{right:0;bottom:0}
+  .cal-opt__media{position:relative;aspect-ratio:16/10}
+  .cal-opt__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  /* The saving is the loudest thing on each card (Ro, 15 Dec 2026: "make the discount really emphasized"). */
+  .cal-opt__save{position:absolute;left:var(--s-2);top:var(--s-2);padding:6px 12px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font-size:var(--t-body);font-weight:700;line-height:1.1;letter-spacing:var(--ls-heading)}
+  .cal-opt__body{display:grid;gap:2px;padding:var(--s-3);font-size:var(--t-small);line-height:var(--lh-small)}
+  .cal-opt__body>b{font-size:var(--t-body);font-weight:600;line-height:var(--lh-title)}
+  .cal-opt__when{color:var(--ink-2)}
+  .cal-opt__price{margin-top:var(--s-1)}
+  .cal-opt__price b{font-size:var(--t-title);font-weight:700}
+  .cal-opt__price s{color:var(--ink-2)}
   .hs-card{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:var(--r-card);overflow:hidden}
   .hs-card__media{position:relative;aspect-ratio:4/3;background:var(--paper)}
   .hs-card__media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -254,7 +249,9 @@
   .op-faq .faq-list{margin-top:0}
   .op-faq__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--grid-gap)}
 
-  @media (max-width:1023px){.op-faq__grid,.op-what__grid,.hero-grid{grid-template-columns:minmax(0,1fr)}.cal{justify-self:start}.op-what__grid{gap:var(--s-7)}.hero-copy h1{max-width:16ch}}
+  /* The hero calendar scene needs about 620px beside the heading; below this width it sits under the heading instead. */
+  @media (max-width:1359px){.hero-grid{grid-template-columns:minmax(0,1fr)}.cal-scene{justify-self:start}}
+  @media (max-width:1023px){.op-faq__grid,.op-what__grid,.hero-grid{grid-template-columns:minmax(0,1fr)}.cal-scene{justify-self:center}.op-what__grid{gap:var(--s-7)}.hero-copy h1{max-width:16ch}}
   @media (max-width:820px){
     .drop{justify-self:stretch;max-width:none;padding:var(--s-5)}
     .op-nav .navlink:first-child{display:none}
@@ -264,8 +261,10 @@
     .hero-spots{--dx:22px;--dy:60px;--w:min(250px, calc(100vw - 2 * var(--gutter) - 2 * var(--dx)));justify-self:start}
     .join-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
     .join-band .hero-card{justify-self:stretch;max-width:none}
-    .cal{justify-self:stretch;max-width:none;--h:60px;padding:var(--s-5)}
-    .cal__alert{right:calc(-1 * var(--s-2));width:min(230px, 72%)}
+    .cal-scene{justify-self:stretch;width:auto;max-width:none;min-height:0;display:grid;gap:var(--s-4)}
+    .cal{position:static;width:auto;transform:none}
+    .cal-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
+    .cal-opt{position:static;width:auto;box-shadow:none}
     .hs-card__media{aspect-ratio:16/10}
     .hero-card .join-row{flex-direction:column}
     .rd .hero-card .btn--primary{width:100%;justify-content:center}
@@ -296,34 +295,43 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="heroTitle">Sometimes the best days are the ones you didn't plan.</h1>
-          <p class="hero-copy__by">Melbourne based, up to 20% off classes</p>
+          <p class="hero-copy__by">Learn a skill, make friends, get offline, use your hands, support local. And do it at a lower cost. The prices drop but the value doesn't.</p>
         </div>
 
-        <!-- A free Saturday morning that a last-minute class fills, for less (Ro, 15 Dec 2026: "something that both sells and
-             demonstrates the idea of last minute fun ... free space on a calendar ... a calendar view would be cool. And also
-             demonstrating that they get a discount"). Plays free, then the spot, then booked, while on screen; without
-             JavaScript or with reduced motion it shows the booked state. Example only: no business, example prices. -->
-        <figure class="cal" data-cal data-step="2" aria-labelledby="calCap">
-          <div class="cal__head">
+        <!-- A free Saturday morning with a few last-minute classes around it, each for less (Ro, 15 Dec 2026: "no motion and have
+             different cards surrounding the free day with different activities so it looks like the customer's free spot has
+             multiple options to choose from"). Still, no animation. Example only: no business named, example prices, every
+             saving within the 20% the byline promises. Photos are from listings already on the site. -->
+        <figure class="cal-scene" aria-labelledby="calCap">
+          <div class="cal">
             <p class="cal__day">Saturday</p>
-          </div>
-          <div class="cal__body" aria-hidden="true">
-            <ol class="cal__hours"><li>9am</li><li>10am</li><li>11am</li><li>12pm</li><li>1pm</li></ol>
-            <div class="cal__lane">
-              <div class="cal__ev cal__ev--free" style="--s:.5;--e:3.25"><span>Free</span></div>
-              <div class="cal__ev cal__ev--booked" style="--s:1;--e:3"><b>Wheel throwing for beginners</b><span>10am, booked last minute</span><span class="cal__price"><b>$120</b> per person, usually <s>$150</s><em class="cal__saved">Saved $30</em></span></div>
-              <div class="cal__ev cal__ev--busy" style="--s:3.5;--e:4.5"><span>Lunch</span></div>
-            </div>
-            <div class="cal__alert">
-              <div class="cal__alert-media"><img src="assets/img/demo/studiomade/wheel-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span class="cal__alert-save">Save $30</span></div>
-              <div class="cal__alert-body">
-                <span class="cal__alert-tag">Last-minute spot, tomorrow 10am</span>
-                <b>Wheel throwing for beginners</b>
-                <span class="cal__alert-foot"><span class="cal__alert-price"><b>$120</b> per person<br />usually <s>$150</s></span><span class="cal__alert-book">Book</span></span>
+            <div class="cal__body" aria-hidden="true">
+              <ol class="cal__hours"><li>9am</li><li>10am</li><li>11am</li><li>12pm</li><li>1pm</li></ol>
+              <div class="cal__lane">
+                <div class="cal__ev cal__ev--free" style="--s:.5;--e:3.5"><b>Free</b><span>9:30am to 12:30pm</span></div>
+                <div class="cal__ev cal__ev--busy" style="--s:3.75;--e:4.75"><span>Lunch</span></div>
               </div>
             </div>
+            <figcaption class="cal__cap" id="calCap"><span class="cal__line">A free morning, and a few ways to fill it for less.</span><span class="cal__note">Example prices: each business sets its own.</span></figcaption>
           </div>
-          <figcaption class="cal__cap" id="calCap"><span data-cal-line>A free morning, filled with a pottery class for less.</span><span class="cal__note">Example prices: each business sets its own.</span></figcaption>
+          <ul class="cal-opts" aria-label="Example last-minute classes that fit the free morning">
+            <li class="cal-opt cal-opt--a">
+              <div class="cal-opt__media"><img src="assets/img/demo/studiomade/wheel-800.webp" width="800" height="600" alt="" loading="eager" decoding="async" /><span class="cal-opt__save">Save $30</span></div>
+              <div class="cal-opt__body"><b>Wheel throwing</b><span class="cal-opt__when">10am, 2 hours</span><span class="cal-opt__price"><b>$120</b> usually <s>$150</s></span></div>
+            </li>
+            <li class="cal-opt cal-opt--b">
+              <div class="cal-opt__media"><img src="assets/img/demo/indigo-woodworks/class-800.webp" width="800" height="533" alt="" loading="eager" decoding="async" /><span class="cal-opt__save">Save $70</span></div>
+              <div class="cal-opt__body"><b>Make a stool</b><span class="cal-opt__when">9:30am, 3 hours</span><span class="cal-opt__price"><b>$280</b> usually <s>$350</s></span></div>
+            </li>
+            <li class="cal-opt cal-opt--c">
+              <div class="cal-opt__media"><img src="assets/img/demo/elizabeth-peddey/class-800.webp" width="800" height="533" alt="" loading="eager" decoding="async" /><span class="cal-opt__save">Save $24</span></div>
+              <div class="cal-opt__body"><b>Cooking class</b><span class="cal-opt__when">10:30am, 2 hours</span><span class="cal-opt__price"><b>$96</b> usually <s>$120</s></span></div>
+            </li>
+            <li class="cal-opt cal-opt--d">
+              <div class="cal-opt__media"><img src="assets/img/demo/suigeneris-atelier/class-800.webp" width="800" height="533" alt="" loading="eager" decoding="async" /><span class="cal-opt__save">Save $17</span></div>
+              <div class="cal-opt__body"><b>Leather card holder</b><span class="cal-opt__when">11am, 90 minutes</span><span class="cal-opt__price"><b>$68</b> usually <s>$85</s></span></div>
+            </li>
+          </ul>
         </figure>
       </div>
     </section>
@@ -581,18 +589,6 @@
   else seen = true;
   setInterval(function () { if (seen && !document.hidden) show((i + 1) % 3); }, 3500);
 })();
-// The hero calendar (Ro, 15 Dec 2026): free morning, the last-minute spot comes in, then it's booked, while on screen.
-// Without JavaScript, or with reduced motion, it stays booked.
-(function () {
-  var cal = document.querySelector('[data-cal]');
-  if (!cal || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var line = cal.querySelector('[data-cal-line]');
-  var lines = ['Saturday morning, nothing on.', 'A pottery class has a spot, for less.', 'A free morning, filled with a pottery class for less.'];
-  var hold = [3200, 4800, 6000], i = 2, seen = false;
-  function show(n) { i = n; cal.setAttribute('data-step', String(n)); line.textContent = lines[n]; }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(cal);
-  else seen = true;
-  (function tick() { setTimeout(function () { if (seen && !document.hidden) show((i + 1) % 3); tick(); }, hold[i]); })();
 })();
 </script>
 </body>
