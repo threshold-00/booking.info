@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Melbourne classes for less, booked last minute | RealDays</title>
 <meta name="description" content="Spare spots in Melbourne classes, tours and workshops, for less than the usual price. Join the list for one email a week, or fill your own classes' spare spots." />
-<link rel="stylesheet" href="styles.css?v=5a9295a7" />
+<link rel="stylesheet" href="styles.css?v=895c9a28" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="preload" as="image" href="assets/img/demo/elizabeth-peddey/class-1600.webp" imagesrcset="assets/img/demo/elizabeth-peddey/class-800.webp 800w, assets/img/demo/elizabeth-peddey/class-1600.webp 1600w" imagesizes="100vw" />
 <link rel="canonical" href="https://getrealdays.com/" />
@@ -568,6 +568,24 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.5 }).observe(card);
   else seen = true;
   setInterval(function () { if (seen && !document.hidden) show((i + 1) % 3); }, 3500);
+})();
+</script>
+<!-- Floating sign-up, bottom right (Ro, 15 Dec 2026): shows once the hero sign-up is off screen, and takes you back to it. -->
+<a href="#join" class="btn btn--primary float-cta" data-float-cta>Get last-minute deals</a>
+<script>
+(function () {
+  var b = document.querySelector('[data-float-cta]'), join = document.getElementById('join'), email = document.getElementById('joinEmail');
+  if (!b || !join || !('IntersectionObserver' in window)) { if (b) b.remove(); return; }
+  new IntersectionObserver(function (es) {
+    var out = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+    b.classList.toggle('on', out);
+  }).observe(join);
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    join.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { email && email.focus({ preventScroll: true }); }, still ? 0 : 600);
+  });
 })();
 </script>
 <script>
