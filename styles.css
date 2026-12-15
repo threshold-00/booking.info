@@ -873,7 +873,9 @@ footer nav a::before{content:"";position:absolute;inset:0 -10px}
 .rd .spot-card .card__media{position:relative}
 .rd .spot-card img{object-position:50% 30%}   /* a little below the top keeps faces and hands in frame on 4:3 cards (Ro, 15 Dec 2026: "make sure thumbnails are cropped well"; was the top edge, 6 Dec) */
 .rd .spot-card .card__price s{font-weight:400;color:var(--ink-3)}
-.rd .spot-pill{position:absolute;top:var(--s-2);left:var(--s-2);z-index:1;background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.rd .spot-pills{position:absolute;top:var(--s-2);left:var(--s-2);right:var(--s-2);z-index:1;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+.rd .spot-pill{display:inline-flex;align-items:center;gap:5px;background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.rd .spot-pill__icon{flex:none}
 .rd .spot-left{margin:0 0 var(--s-2);color:var(--ink-2)}
 
 /* "Get last-minute spots first": one email field and a button, on paper. */

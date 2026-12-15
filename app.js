@@ -1807,7 +1807,16 @@ var SPOT_PLACES_LEFT = true;
     a.href = href;
     a.setAttribute('aria-label', s.class_name + (s.business_name ? ', ' + s.business_name : '') + ', last-minute spot');
     var media = el('div', 'card__media');
-    if (SPOT_PILL && discounted(s)) media.appendChild(el('span', 'tag spot-pill', 'Last minute deal'));
+    // The pill carries the session's date and time too (Ro, 15 Dec 2026).
+    // The pill shows the session's date and time, not "Last minute deal" (Ro, 15 Dec 2026).
+    var when0 = [s.day, s.time].filter(Boolean).join(', ');
+    // A small discount icon sits before the date when the price is cut (Ro, 15 Dec 2026: "just put a little discount icon in them").
+    if (SPOT_PILL && when0) {
+      var pills = el('div', 'spot-pills'), pill = el('span', 'tag spot-pill');
+      if (discounted(s)) pill.insertAdjacentHTML('afterbegin', '<svg class="spot-pill__icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m15 9-6 6M9 9h.01M15 15h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>');
+      pill.appendChild(document.createTextNode(when0));
+      pills.appendChild(pill); media.appendChild(pills);
+    }
     var photo = s.photo_url && own(s.photo_url);
     if (photo) {
       var img = el('img');
@@ -1817,9 +1826,10 @@ var SPOT_PLACES_LEFT = true;
     }
     a.appendChild(media);
     var body = el('div', 'card__body');
-    body.appendChild(el('h3', 'card__title', s.class_name));
-    var when = [s.day, s.time].filter(Boolean).join(', ');
-    body.appendChild(el('p', 'card__loc', [when, s.business_name, s.suburb].filter(Boolean).join(' · ')));
+    // The title drops "at <business>"; the business shows once, under it. The date is in the pill (Ro, 15 Dec 2026).
+    var title = s.business_name ? s.class_name.replace(new RegExp('\\s+(at|with)\\s+' + s.business_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '') : s.class_name;
+    body.appendChild(el('h3', 'card__title', title));
+    body.appendChild(el('p', 'card__loc', [s.business_name, s.suburb].filter(Boolean).join(' · ')));
     if (SPOT_PLACES_LEFT && s.places_left > 0) body.appendChild(el('p', 'label spot-left', s.places_left === 1 ? '1 place left' : s.places_left + ' places left'));
     var row = el('div', 'card__meta card__row'), price = el('p', 'card__price');
     if (s.price) {
