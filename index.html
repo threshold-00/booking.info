@@ -571,7 +571,9 @@
 (function () {
   var chat = document.querySelector('.chat'), log = chat && chat.querySelector('[data-chat]');
   if (!log || !chat.classList.contains('is-playing')) return;
-  var items = [].slice.call(log.children), timers = [];
+  // It always opens on the time and "Free tonight?" (Ro, 15 Dec 2026); the rest arrive one by one.
+  var items = [].slice.call(log.children), timers = [], OPEN = 2;
+  items.slice(0, OPEN).forEach(function (m) { m.classList.add('is-in'); m.style.animation = 'none'; });
   function show(m) {
     var h0 = log.offsetHeight;
     m.classList.add('is-in');
@@ -584,12 +586,13 @@
     log.style.opacity = '';
     var t = 300;
     items.forEach(function (m, i) {
+      if (i < OPEN) return;
       var prev = items[i - 1];
-      t += !prev ? 0 : i === 1 ? 500 : m.classList.contains('msg--them') && !prev.classList.contains('msg--them') ? 1500 : m.classList.contains('msg--card') ? 800 : 1100;
+      t += i === OPEN ? 1800 : m.classList.contains('msg--them') && !prev.classList.contains('msg--them') ? 2800 : m.classList.contains('msg--card') ? 1800 : 2200;   // slower (Ro, 15 Dec 2026: "not happen so fast")
       timers.push(setTimeout(function () { show(m); }, t));
     });
-    timers.push(setTimeout(function () { log.style.opacity = '0'; }, t + 4000));
-    timers.push(setTimeout(function () { items.forEach(function (m) { m.classList.remove('is-in'); }); play(); }, t + 4700));
+    timers.push(setTimeout(function () { log.style.opacity = '0'; }, t + 6000));
+    timers.push(setTimeout(function () { items.slice(OPEN).forEach(function (m) { m.classList.remove('is-in'); }); play(); }, t + 6700));
   }
   var started = false;
   new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; play(); } }, { threshold: 0.3 }).observe(chat);
