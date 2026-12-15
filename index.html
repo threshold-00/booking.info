@@ -148,6 +148,12 @@
   .cal-opt__price{color:var(--ink-2)}
   .cal-opt__price b{font-weight:700;color:var(--ink)}
   /* The saving is the loudest thing on each row (Ro, 15 Dec 2026: "make the discount really emphasized"). */
+  .cal-opt--live{position:relative;transition:transform var(--dur)}
+  .cal-opt--live:hover{transform:translateY(-2px)}
+  .cal-opt__link{color:inherit;text-decoration:none}
+  .cal-opt__link::after{content:'';position:absolute;inset:0;border-radius:var(--r-card)}
+  .cal-opt__link:focus-visible{outline:none}
+  .cal-opt--live:has(.cal-opt__link:focus-visible){outline:2px solid var(--paper);outline-offset:3px}
   .cal-opt__save{padding:6px 12px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font-size:var(--t-body);font-weight:700;line-height:1.1;white-space:nowrap}
   .cal-scene__note{grid-column:1/-1;margin-top:var(--s-3);font-size:var(--t-small);line-height:1;color:rgba(243,242,238,.55);text-align:right}
   .hs-card{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:var(--r-card);overflow:hidden}
@@ -289,40 +295,39 @@
           <p class="hero-copy__by">Learn a skill, make friends, get offline, use your hands, support local. And do it at a lower cost. The prices drop but the value doesn't.</p>
         </div>
 
-        <!-- A free morning and the last-minute classes that fit it, each for less (Ro, 15 Dec 2026: no motion; "make it cleaner";
-             made-up classes, not real businesses' full-price listings; no day heading, no caption). Classes and prices are
-             invented examples at 20% off; the photos are generic, not any business's. -->
-        <figure class="cal-scene" aria-label="Example: a free morning and last-minute classes that fit it, each for less">
+        <!-- A free evening and the last-minute classes that fit it, each for less (Ro, 15 Dec 2026). No motion. The first cards
+             are filled by app.js from live sessions (real, bookable, linked to their pages); the rest stay as made-up
+             placeholders, each marked "Example", until more live sessions come up (Ro: "the other 2 are placeholder for now"). -->
+        <figure class="cal-scene" aria-label="A free evening and last-minute classes that fit it, each for less">
           <div class="cal" aria-hidden="true">
-            <ol class="cal__hours"><li>9am</li><li>10am</li><li>11am</li><li>12pm</li><li>1pm</li></ol>
+            <ol class="cal__hours"><li>3pm</li><li>4pm</li><li>5pm</li><li>6pm</li><li>7pm</li></ol>
             <div class="cal__lane">
-              <div class="cal__ev cal__ev--free" style="--s:.5;--e:3.5"><b>Free</b></div>
-              <div class="cal__ev cal__ev--busy" style="--s:3.75;--e:4.75"><span>Lunch</span></div>
+              <div class="cal__ev cal__ev--busy" style="--s:0;--e:1.5"><span>Work</span></div>
+              <div class="cal__ev cal__ev--free" style="--s:1.75;--e:5"><b>Free</b></div>
             </div>
           </div>
-          <ul class="cal-opts">
+          <ul class="cal-opts" data-cal-opts>
               <li class="cal-opt">
                 <img src="assets/img/last-minute/owners-pottery-class-sq-240.webp" width="240" height="240" alt="" decoding="async" />
-                <span class="cal-opt__text"><b>Pottery wheel</b><span>9:30am, 2 hours</span><span class="cal-opt__price"><b>$96</b> usually <s>$120</s></span></span>
+                <span class="cal-opt__text"><b>Pottery wheel</b><span>6pm, 2 hours · Example</span><span class="cal-opt__price"><b>$96</b> usually <s>$120</s></span></span>
                 <span class="cal-opt__save">Save $24</span>
               </li>
               <li class="cal-opt">
                 <img src="assets/img/last-minute/first-flower-workshop-sq-240.webp" width="240" height="240" alt="" decoding="async" />
-                <span class="cal-opt__text"><b>Flower arranging</b><span>10am, 2 hours</span><span class="cal-opt__price"><b>$72</b> usually <s>$90</s></span></span>
+                <span class="cal-opt__text"><b>Flower arranging</b><span>5pm, 2 hours · Example</span><span class="cal-opt__price"><b>$72</b> usually <s>$90</s></span></span>
                 <span class="cal-opt__save">Save $18</span>
               </li>
               <li class="cal-opt">
                 <img src="assets/img/last-minute/hero-cooking-pair-sq-240.webp" width="240" height="240" alt="" decoding="async" />
-                <span class="cal-opt__text"><b>Pasta making</b><span>10:30am, 2 hours</span><span class="cal-opt__price"><b>$88</b> usually <s>$110</s></span></span>
+                <span class="cal-opt__text"><b>Pasta making</b><span>6:30pm, 2 hours · Example</span><span class="cal-opt__price"><b>$88</b> usually <s>$110</s></span></span>
                 <span class="cal-opt__save">Save $22</span>
               </li>
               <li class="cal-opt">
                 <img src="assets/img/last-minute/price-painting-class-sq-240.webp" width="240" height="240" alt="" decoding="async" />
-                <span class="cal-opt__text"><b>Watercolour painting</b><span>11am, 90 minutes</span><span class="cal-opt__price"><b>$60</b> usually <s>$75</s></span></span>
+                <span class="cal-opt__text"><b>Watercolour painting</b><span>5:30pm, 90 minutes · Example</span><span class="cal-opt__price"><b>$60</b> usually <s>$75</s></span></span>
                 <span class="cal-opt__save">Save $15</span>
               </li>
           </ul>
-          <figcaption class="cal-scene__note">Examples</figcaption>
         </figure>
       </div>
     </section>
@@ -565,7 +570,7 @@
   </div>
   </footer>
 </div>
-<script src="app.js?v=90c24cbe"></script>
+<script src="app.js?v=3306e16b"></script>
 <script>
 // The price-drop card (Ro, 15 Dec 2026): steps from the usual price to 48 and then 24 hours before, while it's on screen.
 // Without JavaScript, or with reduced motion, it stays on the 24-hour price.
