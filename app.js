@@ -1842,12 +1842,13 @@ var SPOT_PLACES_LEFT = true;
     return a;
   }
 
-  // The hero stack (Ro, 15 Dec 2026): the soonest session in front, with its details and a Book button that opens the
-  // spot's own page, and the next soonest tucked behind it. No arrows or count. Hidden with no live spots.
+  // The hero cascade (Ro, 15 Dec 2026): the soonest session in front, with its details and a Book button that opens the
+  // spot's own page, and the next soonest behind it, each lower and further right. Tapping a card behind (or Enter on it)
+  // brings it to the front. No arrows or count. Hidden with no live spots.
   function heroSpots(list) {
     var box = document.getElementById('heroSpots');
     if (!box) return;
-    var slides = list.slice(0, 2).map(function (s) {
+    var slides = list.slice(0, window.matchMedia('(max-width:820px)').matches ? 3 : 4).map(function (s) {
       var href = own(s.url);
       if (!href || !s.class_name) return null;
       var c = el('article', 'hs-card');
@@ -1874,16 +1875,31 @@ var SPOT_PLACES_LEFT = true;
       return c;
     }).filter(Boolean);
     if (!slides.length) return;
-    // The soonest first in the markup (read first), then the one behind it (decoration; a click opens its page).
-    box.appendChild(slides[0]);
-    if (slides[1]) {
-      var back = slides[1], link = back.querySelector('a');
-      back.classList.add('hs-card--back');
-      back.setAttribute('aria-hidden', 'true');
-      if (link) link.tabIndex = -1;
-      back.addEventListener('click', function () { if (link) window.location.href = link.href; });
-      box.appendChild(back);
+    var order = slides.slice();
+    function layout() {
+      order.forEach(function (c, i) {
+        var front = i === 0, link = c.querySelector('a');
+        c.style.setProperty('--i', i);
+        c.style.zIndex = String(order.length - i);
+        c.classList.toggle('is-back', !front);
+        if (front) { c.removeAttribute('role'); c.removeAttribute('tabindex'); c.removeAttribute('aria-label'); }
+        else { c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', 'Show ' + c.querySelector('.hs-card__title').textContent); }
+        if (link) link.tabIndex = front ? 0 : -1;
+      });
     }
+    function bring(c) {
+      var i = order.indexOf(c);
+      if (i <= 0) return;
+      order.splice(i, 1); order.unshift(c); layout();
+      var link = c.querySelector('a'); if (link) link.focus({ preventScroll: true });
+    }
+    slides.forEach(function (c) {
+      box.appendChild(c);
+      c.addEventListener('click', function (e) { if (c.classList.contains('is-back') && !e.target.closest('a')) { e.preventDefault(); bring(c); } });
+      c.addEventListener('keydown', function (e) { if (c.classList.contains('is-back') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); bring(c); } });
+    });
+    box.style.setProperty('--n', slides.length);
+    layout();
     box.hidden = false;
   }
 
