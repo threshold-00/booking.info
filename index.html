@@ -116,9 +116,17 @@
   .join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-9);align-items:center}
   .join-band:has(.hero-spots[hidden]){display:none}   /* only the live sessions are left here; no sessions, no band */
   .join-grid{grid-template-columns:minmax(0,1fr);justify-items:center}
-  .hero-side{justify-self:end;display:grid;gap:var(--s-3);width:100%;max-width:380px}
-  .hero-side .chat{justify-self:stretch;max-width:none}
-  .hero-side .hero-card{padding:var(--s-4) var(--s-5)}
+  .hero-side{justify-self:end;display:grid;gap:var(--s-3);width:100%;max-width:500px}   /* sign-up wider than the chat (Ro, 15 Dec 2026: "widen this") */
+  .hero-side .chat{justify-self:end;max-width:380px}
+  /* Less visual competition with the chat (Ro, 15 Dec 2026): the sign-up sits straight on the dark hero, no box, set apart by
+     space and a hairline, so the chat stays the one thing to look at. */
+  .hero-side .hero-card{margin-top:var(--s-5);padding:var(--s-6) 0 0;background:none;color:var(--paper);border-radius:0;border-top:var(--bw) solid rgba(243,242,238,.14)}
+  .hero-side .hero-card h2{color:var(--paper)}
+  .rd .hero-side .hero-card input{background:rgba(243,242,238,.06);border-color:rgba(243,242,238,.22);color:var(--paper)}
+  .rd .hero-side .hero-card input::placeholder{color:rgba(243,242,238,.5)}
+  .rd .hero-side .hero-card .btn--primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .hero-side .hero-card__note{color:rgba(243,242,238,.6)}
+  .hero-side .hero-card__note a,.hero-side .form-status{color:var(--paper)}
   .hero-side .hero-card h2{font-size:var(--t-title)}
   .hero-side .join-row input{flex:1 1 0;width:auto;min-width:0}
   .join-band .hero-card{justify-self:end;width:100%;max-width:520px;background:var(--paper);border:var(--bw) solid var(--line);box-shadow:0 10px 30px rgba(23,23,26,.08)}   /* the site's warm paper, never white or the paler panel (Ro, 15 Dec 2026: "it was always warm") */
