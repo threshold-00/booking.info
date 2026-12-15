@@ -132,8 +132,8 @@
   .join-float #join{position:fixed;right:24px;bottom:24px;z-index:51;width:min(440px,calc(100vw - 48px));margin:0;box-shadow:0 16px 40px rgba(0,0,0,.35);transform-origin:100% 100%;transition:opacity .3s ease,transform .3s ease,visibility 0s linear 0s}
   .join-float #join.is-folded{opacity:0;transform:translateY(16px) scale(.92);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
   @media (prefers-reduced-motion:reduce){.join-float #join,.join-float #join.is-folded{transition:none}}
-  .join-float .hero-side{padding-bottom:220px}
   .join-close{position:absolute;top:var(--s-2);right:var(--s-2);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:rgba(243,242,238,.7);font-size:26px;line-height:1;cursor:pointer}
+  .join-float .chat{height:230px}   /* a little shorter on desktop so it clears the floating sign-up */
   .join-close[hidden]{display:none}
   .join-close:hover,.join-close:focus-visible{background:rgba(243,242,238,.1);color:var(--paper)}
   .join-float #join{padding-right:calc(var(--s-6) + 24px)}
@@ -587,7 +587,7 @@
 <a href="#join" class="btn btn--primary float-cta" data-float-cta aria-controls="join"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m15 9-6 6M9 9h.01M15 15h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Get last-minute deals</a>
 <script>
 (function () {
-  var b = document.querySelector('[data-float-cta]'), join = document.getElementById('join'), email = document.getElementById('joinEmail');
+  var b = document.querySelector('[data-float-cta]'), join = document.getElementById('join'), email = document.getElementById('joinEmail'), chat = document.querySelector('.chat');
   if (!b || !join) return;
   var home = document.createComment('join'), mq = window.matchMedia('(min-width:1024px)'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
   join.parentNode.insertBefore(home, join);
@@ -598,7 +598,10 @@
     ticking = false;
     if (mq.matches) {
       if (openAt !== null && Math.abs(window.scrollY - openAt) > 240 && !busy()) openAt = null;
-      var fold = (closed || window.scrollY > 120) && openAt === null && !busy();
+      // The chat stays centred on the heading (Ro, 15 Dec 2026); on short screens where the box would cover it, the box starts folded.
+      var c = chat && chat.getBoundingClientRect(), top = window.innerHeight - 24 - join.offsetHeight;
+      var covers = c && c.bottom + 16 > top && c.top < window.innerHeight;
+      var fold = (closed || window.scrollY > 120 || covers) && openAt === null && !busy();
       join.classList.toggle('is-folded', fold);
       b.classList.toggle('on', fold);
     } else {
@@ -614,6 +617,7 @@
     update();
   }
   window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
   (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
   b.addEventListener('click', function (e) {
     e.preventDefault();
