@@ -61,13 +61,9 @@
   .fb-hero__copy{justify-self:start;max-width:640px;padding:var(--s-6);background:var(--ink);color:var(--paper)}
   @media (min-width:1200px){.fb-hero__copy{margin-left:calc(-1 * var(--s-6))}}
   .fb-hero h1{margin:0 0 var(--s-5);max-width:18ch;font-size:var(--t-display);font-weight:600;line-height:var(--lh-display);letter-spacing:var(--ls-heading);text-wrap:balance;color:var(--paper)}
-  .fb-ticker{overflow:hidden;background:var(--ink);color:var(--paper);border-top:var(--bw) solid var(--ink)}
-  .fb-ticker__track{display:flex;width:max-content;animation:fb-ticker 90s linear infinite}
-  .fb-ticker__half{display:flex}
-  .fb-ticker span{padding:10px var(--s-6);font-family:var(--mono);font-size:var(--t-label);line-height:var(--lh-label);letter-spacing:var(--ls-label);text-transform:none;white-space:nowrap}
-  .fb-ticker span::after{content:"";display:inline-block;width:6px;height:6px;margin-left:var(--s-6);border-radius:50%;background:var(--paper);vertical-align:middle}
-  @keyframes fb-ticker{to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.fb-ticker__track{animation:none}}
+  /* One still, centred line (Ro, 15 Dec 2026: "dont have moving just ceneterd still no bullet point"). */
+  .fb-ticker{background:var(--ink);color:var(--paper);border-top:var(--bw) solid var(--ink)}
+  .fb-ticker p{margin:0;padding:10px var(--gutter);text-align:center;font-size:var(--t-label);line-height:var(--lh-label)}
   .fb-hero .fb-ticks{color:var(--paper)}
   .fb-hero .eyebrow{color:var(--paper-2)}
   .fb-hero .eyebrow::before{background:var(--paper)}
@@ -75,7 +71,7 @@
   .fb-hero .lede{margin:0;max-width:46ch;color:var(--paper-2)}
   .fb-hero__cal{justify-self:end;width:100%;max-width:460px;background:var(--ink);color:var(--paper)}
   .fb-hero .fb-hero__cal .rd-cal{margin:0;padding:var(--s-6)}
-  .fb-signup .fb-card{max-width:720px;margin:0 auto;border:var(--bw) solid var(--ink);border-radius:var(--r-card)}
+  .fb-signup .fb-card{max-width:720px;margin:0 auto;border:var(--bw) solid var(--line);border-radius:var(--r-card)}
   .fb-hero .rd-cal{margin-top:var(--s-6)}
   .rd-cal{--fg:var(--ink);--dim:rgba(23,23,26,.32);--mute:var(--ink-2);--ln:rgba(23,23,26,.18);--bg:var(--paper);padding:var(--s-5);border:1px solid var(--ln);background:var(--bg);color:var(--fg);text-transform:none;letter-spacing:0}
   .rd-cal--dark{--fg:var(--paper);--dim:rgba(243,242,238,.36);--mute:var(--paper-2);--ln:rgba(243,242,238,.28);--bg:transparent}
@@ -125,7 +121,7 @@
   .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-6) 0 0;padding:0;list-style:none;font-size:var(--t-body);line-height:var(--lh-small)}
   .fb-ticks li{display:flex;align-items:flex-start;gap:var(--s-2)}
   .fb-ticks svg{flex:none;width:16px;height:16px;margin-top:3px}
-  .fb-ticks__n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font-family:var(--mono);font-size:var(--t-label);line-height:1}
+  .fb-ticks__n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:0;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:var(--t-label);line-height:1}
 
   .fb-card{position:relative;padding:var(--s-6);background:var(--paper);color:var(--ink);border-radius:var(--r-card)}
   .fb-card h2{margin:0 0 var(--s-2);font-size:var(--t-subhead);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
@@ -133,10 +129,12 @@
   .fb-fields{display:grid;gap:var(--s-4)}
   .fb-fields label{display:grid;gap:var(--s-1)}
   .fb-fields .label{color:var(--ink-2)}
-  .rd .fb-card input{display:block;width:100%;min-width:0;height:48px;min-height:48px;padding:0 var(--s-3);border:var(--bw) solid var(--line-ui);border-radius:var(--r-control);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:var(--t-body)}
+  .rd .fb-card input{display:block;width:100%;min-width:0;height:48px;min-height:48px;padding:0 var(--s-3);border:var(--bw) solid var(--line);border-radius:var(--r-control);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:var(--t-body)}
   .fb-card .auto-list legend,.fb-card .auto-list__sub{color:var(--ink-2)}
-  .fb-card .auto-list select{border:var(--bw) solid var(--line-ui);border-radius:var(--r-control);height:48px}
+  .fb-card .auto-list select{border:var(--bw) solid var(--line);border-radius:var(--r-control);height:48px}
   .fb-card .auto-list__help{color:var(--ink-2)}
+  /* Faint outlines on the sign-up card and its fields (Ro, 15 Dec 2026: "outlines need to be feint asf"); the field you're in goes ink. */
+  .rd .fb-card input:focus,.fb-card .auto-list select:focus{border-color:var(--ink)}
   .fb-card .auto-list select{appearance:none;-webkit-appearance:none;padding-right:calc(var(--s-3) + 28px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2317171a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--s-4) center;background-size:12px 8px;cursor:pointer}
   .fb-card .fb-card__rule{margin-bottom:0}
   .fb-card__side .fb-ticks{margin:0}
@@ -149,7 +147,7 @@
   .rd .fb-card .btn--primary{width:100%;justify-content:center;height:48px;min-height:48px;margin-top:var(--s-5)}
   /* Only the form sits in a box (Ro, 14 Dec 2026) */
   .fb-signup .fb-card{border:0!important;padding:0!important;background:transparent}
-  .fb-signup .fb-card__main{border:var(--bw) solid var(--ink);border-radius:var(--r-card);padding:var(--s-6);background:var(--paper)}
+  .fb-signup .fb-card__main{border:var(--bw) solid var(--line);border-radius:var(--r-card);padding:var(--s-6);background:var(--paper)}
   @media (max-width:440px){.fb-signup .fb-card__main{padding:var(--s-5)}}
   .fb-card .biz-signup__err{font-size:var(--t-small)}
   .fb-hint{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
@@ -193,8 +191,9 @@
   .fb-how__num{margin-left:var(--s-3);color:var(--ink)}
   .fb-how__nav{justify-content:center;margin-top:var(--s-7)}
   @media (min-width:1024px){.fb-how .fb-steps li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-8);align-items:center}.fb-how .fb-steps .fb-art{justify-self:end}}
-  .fb-how__btn{width:40px;height:40px;border:var(--bw) solid var(--ink);border-radius:var(--r-control);background:transparent;color:var(--ink);font-size:var(--t-body);cursor:pointer}
-  .fb-how__btn:hover{background:var(--color-hover)}
+  /* Plain chevrons, no box (Ro, 15 Dec 2026: "change pagiation to just fucking chevrons"). */
+  .fb-how__btn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-control);background:none;color:var(--ink);cursor:pointer}
+  .fb-how__btn:hover{color:var(--ink-2)}
   .fb-how__count{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-label)}
   .fb-steps li{counter-increment:step;display:flex;flex-direction:column}
   /* A piece of the sign-up flow above each step (Ro, 6 Dec 2026), drawn in HTML: example details, not a real business */
@@ -225,6 +224,11 @@
   @media (max-width:760px){.fb-cta__go{justify-content:flex-start}}
   .fb-cta__go p{margin:0;max-width:36ch}
   .fb-cta .btn{min-width:140px;height:44px;justify-content:center}
+  /* Centred, the button under the words (Ro, 15 Dec 2026: "center sign up box"). */
+  .container.footer-spots.fb-cta{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .fb-cta .eyebrow{justify-content:center}
+  .fb-cta .footer-spots__head p:not(.eyebrow){max-width:52ch;margin-inline:auto}
+  .container.footer-spots.fb-cta .fb-cta__go{justify-content:center;align-self:auto!important}
 
   @media (max-width:1023px){
     .fb-hero__grid,.fb-faq__grid{grid-template-columns:minmax(0,1fr)}
@@ -259,7 +263,7 @@
         <a href="#signup" class="navlink">Sign up</a>
       </nav>
     </div>
-    <div class="fb-ticker" role="note" aria-label="Completely free for businesses while we grow"><div class="fb-ticker__track" aria-hidden="true"><div class="fb-ticker__half"><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span></div><div class="fb-ticker__half"><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span><span>Completely free for businesses while we grow</span></div></div></div>
+    <div class="fb-ticker" role="note"><p>Completely free for businesses while we grow</p></div>
   </header>
 
   <main id="main">
@@ -342,7 +346,7 @@
             <span class="fb-art__note">Fresh pasta class, Sat 12 Dec, 6pm. Sam and a friend would like to come.</span><span class="fb-art__btn">Confirm</span></div>
           </li>
         </ol>
-        <div class="fb-how__nav"><button type="button" class="fb-how__btn" data-step="-1" aria-label="Previous step">&larr;</button><span class="fb-how__count" aria-live="polite">1 / 3</span><button type="button" class="fb-how__btn" data-step="1" aria-label="Next step">&rarr;</button></div>
+        <div class="fb-how__nav"><button type="button" class="fb-how__btn" data-step="-1" aria-label="Previous step"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="fb-how__count" aria-live="polite">1 / 3</span><button type="button" class="fb-how__btn" data-step="1" aria-label="Next step"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         </div>
         </div>
       </div>
