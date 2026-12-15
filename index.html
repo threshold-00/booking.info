@@ -145,13 +145,21 @@
   .cal__ev--booked b{font-size:var(--t-body);font-weight:600}
   .cal__ev--booked span{color:var(--paper-2)}
   .cal__ev--booked .cal__price{margin-top:auto;color:var(--paper);font-weight:600}
-  .cal__ev--booked s,.cal__alert s{font-weight:400;opacity:.75}
-  .cal__alert{position:absolute;left:var(--s-4);right:var(--s-4);bottom:var(--s-3);display:grid;gap:2px;padding:var(--s-3) var(--s-4);background:var(--ink);color:var(--paper);border-radius:var(--r-panel);box-shadow:0 12px 28px rgba(23,23,26,.3);font-size:var(--t-small);line-height:var(--lh-small);transition:opacity .4s ease,transform .4s ease}
-  .cal__alert-tag{color:var(--paper-2)}
-  .cal__alert b{font-size:var(--t-body);font-weight:600}
+  .cal__ev--booked s{font-weight:400;opacity:.75}
+  /* The spot comes in as a small class card with its photo (Ro, 15 Dec 2026: "have the preview of the class card with pic"). */
+  .cal__alert{position:absolute;right:calc(-1 * var(--s-7));top:var(--s-4);width:250px;display:grid;background:var(--paper);color:var(--ink);border:var(--bw) solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:0 18px 40px rgba(23,23,26,.35);transition:opacity .4s ease,transform .4s ease}
+  .cal__alert-media{position:relative;aspect-ratio:16/10}
+  .cal__alert-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .cal__alert-save{position:absolute;left:var(--s-2);top:var(--s-2);padding:4px 10px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font-size:var(--t-small);font-weight:600;line-height:1.2}
+  .cal__alert-body{display:grid;gap:var(--s-1);padding:var(--s-3) var(--s-4) var(--s-4);font-size:var(--t-small);line-height:var(--lh-small)}
+  .cal__alert-tag{color:var(--ink-2)}
+  .cal__alert b{font-size:var(--t-body);font-weight:600;line-height:var(--lh-title)}
+  .cal__alert-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);margin-top:var(--s-2)}
+  .cal__alert-foot s{color:var(--ink-2)}
+  .cal__alert-book{padding:8px 16px;border-radius:var(--r-control);background:var(--ink);color:var(--paper);font-weight:600}
   .cal[data-step="0"] .cal__ev--booked,.cal[data-step="1"] .cal__ev--booked{opacity:0;transform:scale(.97)}
   .cal[data-step="2"] .cal__ev--free{opacity:0}
-  .cal:not([data-step="1"]) .cal__alert{opacity:0;transform:translateY(12px);pointer-events:none}
+  .cal:not([data-step="1"]) .cal__alert{opacity:0;transform:translateY(16px) scale(.97);pointer-events:none}
   .cal__cap{display:grid;gap:var(--s-1);margin-top:var(--s-4);padding-top:var(--s-3);border-top:var(--bw) solid var(--line)}
   .cal__cap [data-cal-line]{font-size:var(--t-body);font-weight:600;line-height:var(--lh-small)}
   .cal__note{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
@@ -254,6 +262,7 @@
     .join-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
     .join-band .hero-card{justify-self:stretch;max-width:none}
     .cal{justify-self:stretch;max-width:none;--h:60px;padding:var(--s-5)}
+    .cal__alert{right:calc(-1 * var(--s-2));width:min(230px, 72%)}
     .hs-card__media{aspect-ratio:16/10}
     .hero-card .join-row{flex-direction:column}
     .rd .hero-card .btn--primary{width:100%;justify-content:center}
@@ -303,9 +312,12 @@
               <div class="cal__ev cal__ev--busy" style="--s:3.5;--e:4.5"><span>Lunch</span></div>
             </div>
             <div class="cal__alert">
-              <span class="cal__alert-tag">Last-minute spot, tomorrow 10am</span>
-              <b>Wheel throwing for beginners</b>
-              <span>$110 per person, usually <s>$170</s></span>
+              <div class="cal__alert-media"><img src="assets/img/demo/studiomade/wheel-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /><span class="cal__alert-save">Save $60</span></div>
+              <div class="cal__alert-body">
+                <span class="cal__alert-tag">Last-minute spot, tomorrow 10am</span>
+                <b>Wheel throwing for beginners</b>
+                <span class="cal__alert-foot"><span>$110 per person<br />usually <s>$170</s></span><span class="cal__alert-book">Book</span></span>
+              </div>
             </div>
           </div>
           <figcaption class="cal__cap" id="calCap"><span data-cal-line>A free morning, filled with a pottery class for less.</span><span class="cal__note">Example prices: each business sets its own.</span></figcaption>
