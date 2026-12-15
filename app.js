@@ -1842,16 +1842,15 @@ var SPOT_PLACES_LEFT = true;
     return a;
   }
 
-  // The hero carousel (Ro, 15 Dec 2026): the soonest sessions, one card per view, each with its details and a Book
-  // button that opens the spot's own page. Hidden with no live spots.
+  // The hero stack (Ro, 15 Dec 2026): the soonest session in front, with its details and a Book button that opens the
+  // spot's own page, and the next soonest tucked behind it. No arrows or count. Hidden with no live spots.
   function heroSpots(list) {
-    var box = document.getElementById('heroSpots'), track = document.getElementById('heroSpotsTrack');
-    if (!box || !track) return;
-    var slides = list.slice(0, 8).map(function (s) {
+    var box = document.getElementById('heroSpots');
+    if (!box) return;
+    var slides = list.slice(0, 2).map(function (s) {
       var href = own(s.url);
       if (!href || !s.class_name) return null;
       var c = el('article', 'hs-card');
-      c.setAttribute('aria-roledescription', 'slide');
       var media = el('div', 'hs-card__media'), photo = s.photo_url && own(s.photo_url);
       if (photo) { var img = el('img'); img.src = photo; img.alt = s.class_name; img.decoding = 'async'; media.appendChild(img); }
       var p = amount(s.price), u = amount(s.usual_price);
@@ -1875,24 +1874,17 @@ var SPOT_PLACES_LEFT = true;
       return c;
     }).filter(Boolean);
     if (!slides.length) return;
-    slides.forEach(function (c) { track.appendChild(c); });
-    var prev = document.getElementById('heroSpotsPrev'), next = document.getElementById('heroSpotsNext'), count = document.getElementById('heroSpotsCount');
-    function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
-    function at() { return Math.round(track.scrollLeft / Math.max(1, step())); }
-    function draw() {
-      var i = Math.min(slides.length - 1, Math.max(0, at()));
-      if (count) count.textContent = (i + 1) + ' of ' + slides.length;
-      if (prev) prev.disabled = i === 0;
-      if (next) next.disabled = i === slides.length - 1;
+    // The soonest first in the markup (read first), then the one behind it (decoration; a click opens its page).
+    box.appendChild(slides[0]);
+    if (slides[1]) {
+      var back = slides[1], link = back.querySelector('a');
+      back.classList.add('hs-card--back');
+      back.setAttribute('aria-hidden', 'true');
+      if (link) link.tabIndex = -1;
+      back.addEventListener('click', function () { if (link) window.location.href = link.href; });
+      box.appendChild(back);
     }
-    function go(d) { track.scrollTo({ left: (at() + d) * step() }); }
-    if (prev) prev.addEventListener('click', function () { go(-1); });
-    if (next) next.addEventListener('click', function () { go(1); });
-    track.addEventListener('scroll', function () { window.requestAnimationFrame(draw); }, { passive: true });
-    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-    if (slides.length < 2) box.querySelector('.hero-spots__nav').hidden = true;
     box.hidden = false;
-    draw();
   }
 
   var late = false;
