@@ -141,7 +141,8 @@
   .fb-card__side{margin-bottom:var(--s-6)}
   @media (min-width:1024px){
     .fb-signup .fb-card{max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-8);padding:var(--s-7)}
-    .fb-card__side{margin-bottom:0;align-self:start;position:sticky;top:calc(var(--header-h,73px) + var(--s-5))}
+    /* Centred against the form (Ro, 15 Dec 2026: "center with form"). */
+    .fb-card__side{margin-bottom:0;align-self:center}
     .fb-card .auto-list{margin-top:var(--s-5)}
   }
   .rd .fb-card .btn--primary{width:100%;justify-content:center;height:48px;min-height:48px;margin-top:var(--s-5)}
