@@ -116,12 +116,11 @@
   .join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-9);align-items:center}
   .join-band:has(.hero-spots[hidden]){display:none}   /* only the live sessions are left here; no sessions, no band */
   .join-grid{grid-template-columns:minmax(0,1fr);justify-items:center}
-  .hero-side{justify-self:end;display:grid;gap:var(--s-4);width:100%;max-width:380px}
+  .hero-side{justify-self:end;display:grid;gap:var(--s-3);width:100%;max-width:380px}
   .hero-side .chat{justify-self:stretch;max-width:none}
-  .hero-side .hero-card{padding:var(--s-5)}
+  .hero-side .hero-card{padding:var(--s-4) var(--s-5)}
   .hero-side .hero-card h2{font-size:var(--t-title)}
-  .hero-side .join-row{flex-wrap:wrap}
-  .hero-side .join-row input{flex:1 1 auto;width:auto;min-width:160px}
+  .hero-side .join-row input{flex:1 1 0;width:auto;min-width:0}
   .join-band .hero-card{justify-self:end;width:100%;max-width:520px;background:var(--paper);border:var(--bw) solid var(--line);box-shadow:0 10px 30px rgba(23,23,26,.08)}   /* the site's warm paper, never white or the paler panel (Ro, 15 Dec 2026: "it was always warm") */
   .hero-card{padding:var(--s-6);background:var(--paper);color:var(--ink);border-radius:var(--r-card)}
   /* The soonest sessions in the hero as a straight cascade (Ro, 15 Dec 2026: "positioned going diagonally down from the left
@@ -134,28 +133,34 @@
   .hero-spots>.hs-card.is-back:hover{transform:translate(calc(var(--i) * var(--dx) + 4px), calc(var(--i) * var(--dy) + 4px))}
   .hero-spots>.hs-card.is-back:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){.hero-spots>.hs-card{transition:none}}
-  /* The hero chat (Ro, 15 Dec 2026): a phone-style text thread between two friends. Warm paper screen, not white. */
-  .chat{justify-self:end;width:100%;max-width:360px;margin:0;padding:10px;background:#26262b;border-radius:48px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-  .chat__screen{overflow:hidden;background:var(--paper);color:var(--ink);border-radius:38px}
-  .chat__head{display:grid;justify-items:center;gap:4px;padding:var(--s-4) var(--s-4) var(--s-2);border-bottom:var(--bw) solid var(--line);background:rgba(23,23,26,.03)}
-  .chat__avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(#b9b5ad,#8f8b84);color:#fff;font-weight:600;font-size:var(--t-body)}
-  .chat__name{font-size:var(--t-small);font-weight:600}
-  .chat__log{display:flex;flex-direction:column;gap:3px;padding:var(--s-3) var(--s-3) var(--s-4)}
-  .chat__time{margin:0 0 var(--s-2);text-align:center;font-size:12px;color:var(--ink-3)}
-  .msg{max-width:78%;margin:0;padding:7px 12px;border-radius:18px;font-size:14px;line-height:1.3}
+  /* The hero chat (Ro, 15 Dec 2026): just the conversation on the dark hero, no phone and no background. */
+  /* Only the last few messages show (Ro, 15 Dec 2026: "I don't want the full transcript on the page"): a short window, newest at
+     the bottom, older ones fading out at the top. */
+  .chat{position:relative;justify-self:end;width:100%;max-width:380px;height:270px;margin:0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 32%);mask-image:linear-gradient(to bottom,transparent 0,#000 32%)}
+  .chat__log{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;transition:opacity .6s ease}
+  .chat__time{margin:0 0 var(--s-2);text-align:center;font-size:12px;color:rgba(243,242,238,.5)}
+  .msg{max-width:80%;margin:0;padding:8px 13px;border-radius:19px;font-size:15px;line-height:1.3}
   .msg--me{align-self:flex-end;background:#1d8afe;color:#fff;border-bottom-right-radius:6px}
-  .msg--them{align-self:flex-start;background:#e7e4de;color:var(--ink);border-bottom-left-radius:6px}
-  .msg--me+.msg--them,.msg--them+.msg--me{margin-top:var(--s-1)}
-  .msg--card{display:grid;width:78%;padding:0;overflow:hidden;background:#e7e4de;color:var(--ink);text-decoration:none;border-bottom-right-radius:19px}
-  .msg--card img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 30%}
-  .msg__card-body{display:grid;gap:1px;padding:10px 12px 12px;font-size:13px;line-height:1.3;color:var(--ink-2)}
-  .msg__card-body>b{font-size:15px;color:var(--ink)}
+  .msg--them{align-self:flex-start;background:#34332f;color:var(--paper);border-bottom-left-radius:6px}
+  .msg--me+.msg--them,.msg--them+.msg--me{margin-top:var(--s-2)}
+  .msg--card{display:grid;width:80%;padding:0;overflow:hidden;background:#34332f;color:var(--paper);text-decoration:none;border-bottom-right-radius:19px}
+  .msg--card img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:50% 30%}
+  .msg__card-body{display:grid;gap:1px;padding:10px 12px 12px;font-size:13px;line-height:1.3;color:rgba(243,242,238,.7)}
+  .msg__card-body>b{font-size:15px;color:var(--paper)}
   .msg__card-price{display:flex;align-items:center;gap:6px;margin-top:4px}
-  .msg__card-price b{font-size:17px;color:var(--ink)}
+  .msg__card-price b{font-size:17px;color:var(--paper)}
+  .msg__card-price s{color:rgba(243,242,238,.6)}
   /* The saving is loud (Ro, 15 Dec 2026: "make the discount really emphasized"). */
-  .msg__card-price em{margin-left:auto;padding:3px 9px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font-style:normal;font-weight:700;font-size:13px}
-  .msg__card-site{margin-top:4px;font-size:12px;color:var(--ink-3)}
-  a.msg--card[href]:hover{filter:brightness(.97)}
+  .msg__card-price em{margin-left:auto;padding:3px 9px;border-radius:var(--r-pill);background:var(--paper);color:var(--ink);font-style:normal;font-weight:700;font-size:13px}
+  .msg__card-site{margin-top:4px;font-size:12px;color:rgba(243,242,238,.5)}
+  a.msg--card[href]:hover{filter:brightness(1.08)}
+  /* One message after another, on a loop: an inline script adds .is-playing, then .is-in to each message in turn, and the
+     thread scrolls up smoothly. Without JavaScript, or with reduced motion, the last few messages show, still. */
+  .chat.is-playing .chat__log>:not(.is-in){display:none}
+  .chat.is-playing .is-in{animation:msg-in .45s ease both}
+  .chat.is-playing .msg--me.is-in{transform-origin:100% 100%}
+  .chat.is-playing .msg--them.is-in{transform-origin:0 100%}
+  @keyframes msg-in{from{opacity:0;transform:scale(.96)}}
   .hs-card{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:var(--r-card);overflow:hidden}
   .hs-card__media{position:relative;aspect-ratio:4/3;background:var(--paper)}
   .hs-card__media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -250,6 +255,7 @@
     .split-hero{align-items:end;padding-block:var(--s-8) var(--s-5)}
     .hero-grid{gap:var(--s-6)}
     .hero-side{justify-self:center;max-width:360px}
+    .chat{height:250px}
     .hero-card,.hero-copy{padding:var(--s-5)}
     .hero-spots{--dx:22px;--dy:60px;--w:min(250px, calc(100vw - 2 * var(--gutter) - 2 * var(--dx)));justify-self:start}
     .join-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
@@ -288,14 +294,12 @@
         </div>
 
         <!-- A text chat between two friends: one finds a last-minute spot at Polly Bar's cocktail class, both get excited
-             (Ro, 15 Dec 2026: "use an ios text convo between two friends ... also use polly as an example"). Still, no motion.
+             (Ro, 15 Dec 2026: "use an ios text convo between two friends ... also use polly as an example"). The messages arrive one after another (Ro, 15 Dec 2026: "just have this as a convo, don't worry about the iPhone ... one message after the other, no need for a bg").
              Polly Bar's class, price and photo are real: Thursdays 6pm, $70, usually $85. app.js links the preview to a live
              Polly Bar session when one is up. -->
         <div class="hero-side">
         <figure class="chat" aria-label="Example text chat: two friends book a last-minute cocktail class at Polly Bar for less">
-          <div class="chat__screen">
-            <div class="chat__head"><span class="chat__avatar" aria-hidden="true">J</span><span class="chat__name">Jess</span></div>
-            <div class="chat__log">
+            <div class="chat__log" data-chat>
               <p class="chat__time">Thursday 4:12pm</p>
               <p class="msg msg--me">Free tonight?</p>
               <p class="msg msg--them">Nothing planned. Why?</p>
@@ -308,13 +312,12 @@
               <p class="msg msg--me">Booked us both 🙌</p>
               <p class="msg msg--them">Best Thursday ever</p>
             </div>
-          </div>
         </figure>
+        <script>if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.previousElementSibling.classList.add('is-playing');</script>
           <!-- Customers: the last-minute list, under the hero chat (Ro, 15 Dec 2026: "have the sign up box under this ios thing"). form[data-subscribe] posts
                { email } to the booking service's POST /subscribe (app.js). Keep the consent line word for word. -->
           <form class="hero-card" id="join" data-subscribe action="https://api.getrealdays.com/subscribe" method="post" aria-labelledby="joinTitle">
             <h2 id="joinTitle">Sign up for last-minute discount spots in Melbourne</h2>
-            <p class="hero-card__intro">We only email you when we have spots. Nothing spammy!</p>
             <label class="sr-label" for="joinEmail">Your email</label>
             <div class="join-row">
               <input id="joinEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
@@ -567,6 +570,35 @@
   else seen = true;
   setInterval(function () { if (seen && !document.hidden) show((i + 1) % 3); }, 3500);
 })();
+})();
+</script>
+<script>
+// Hero chat, one message after another, on a loop (Ro, 15 Dec 2026). Only a short window shows; the thread scrolls up.
+(function () {
+  var chat = document.querySelector('.chat'), log = chat && chat.querySelector('[data-chat]');
+  if (!log || !chat.classList.contains('is-playing')) return;
+  var items = [].slice.call(log.children), timers = [];
+  function show(m) {
+    var h0 = log.offsetHeight;
+    m.classList.add('is-in');
+    var d = log.offsetHeight - h0;
+    log.style.transition = 'none'; log.style.transform = 'translateY(' + d + 'px)';
+    log.offsetHeight;
+    log.style.transition = 'transform .45s ease, opacity .6s ease'; log.style.transform = '';
+  }
+  function play() {
+    log.style.opacity = '';
+    var t = 300;
+    items.forEach(function (m, i) {
+      var prev = items[i - 1];
+      t += !prev ? 0 : i === 1 ? 500 : m.classList.contains('msg--them') && !prev.classList.contains('msg--them') ? 1500 : m.classList.contains('msg--card') ? 800 : 1100;
+      timers.push(setTimeout(function () { show(m); }, t));
+    });
+    timers.push(setTimeout(function () { log.style.opacity = '0'; }, t + 4000));
+    timers.push(setTimeout(function () { items.forEach(function (m) { m.classList.remove('is-in'); }); play(); }, t + 4700));
+  }
+  var started = false;
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; play(); } }, { threshold: 0.3 }).observe(chat);
 })();
 </script>
 </body>
