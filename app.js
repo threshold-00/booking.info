@@ -1826,20 +1826,21 @@ var SPOT_PLACES_LEFT = true;
     }
     a.appendChild(media);
     var body = el('div', 'card__body');
-    // The title drops "at <business>"; the business shows once, under it. The date is in the pill (Ro, 15 Dec 2026).
+    // No business name on the card: the title drops "at <business>", and the line under it is date, time and suburb (Ro, 15 Dec 2026).
     var title = s.business_name ? s.class_name.replace(new RegExp('\\s+(at|with)\\s+' + s.business_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '') : s.class_name;
     body.appendChild(el('h3', 'card__title', title));
-    body.appendChild(el('p', 'card__loc', [s.business_name, s.suburb].filter(Boolean).join(' · ')));
+    body.appendChild(el('p', 'card__loc', [[s.day, s.time].filter(Boolean).join(', '), s.suburb].filter(Boolean).join(' · ')));
     if (SPOT_PLACES_LEFT && s.places_left > 0) body.appendChild(el('p', 'label spot-left', s.places_left === 1 ? '1 place left' : s.places_left + ' places left'));
     var row = el('div', 'card__meta card__row'), price = el('p', 'card__price');
+    // Price on the left, a Book button on the right, like Airbnb Experiences cards (Ro, 15 Dec 2026). The whole card is
+    // the link, so the button is a styled span, not a second link.
     if (s.price) {
-      price.appendChild(document.createTextNode(s.price + ' per person'));
-      if (s.usual_price && s.usual_price !== s.price) {
-        price.appendChild(document.createTextNode(', usually '));
-        price.appendChild(el('s', null, s.usual_price));
-      }
+      price.appendChild(el('b', null, s.price));
+      if (s.usual_price && s.usual_price !== s.price) { price.appendChild(document.createTextNode(' ')); price.appendChild(el('s', null, s.usual_price)); }
+      price.appendChild(el('span', 'spot-card__per', ' per person'));
     }
     row.appendChild(price);
+    row.appendChild(el('span', 'btn--primary spot-card__book', 'Book'));
     body.appendChild(row);
     // Staggered prices (Ro, 16 Nov 2026): the feed's price is the one in force now, and
     // next_drop is a short line such as "Drops to $110 at 8am Sat" (null when no drop is to come).

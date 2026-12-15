@@ -873,6 +873,17 @@ footer nav a::before{content:"";position:absolute;inset:0 -10px}
 .rd .spot-card .card__media{position:relative}
 .rd .spot-card img{object-position:50% 30%}   /* a little below the top keeps faces and hands in frame on 4:3 cards (Ro, 15 Dec 2026: "make sure thumbnails are cropped well"; was the top edge, 6 Dec) */
 .rd .spot-card .card__price s{font-weight:400;color:var(--ink-3)}
+/* Deal cards: price left, Book right (Ro, 15 Dec 2026, after Airbnb Experiences). */
+/* Deal cards readable: date, place and places left in near-black at body size, not faint grey (Ro, 15 Dec 2026: "hard to read this text"). */
+.rd .spot-card .card__loc,.rd .spot-card .spot-left{font-size:var(--t-body);line-height:1.4;letter-spacing:0;color:var(--ink);margin:0 0 var(--s-1)}
+.rd .spot-card .spot-left{color:var(--ink-2)}
+.rd .spot-card .card__title{margin-bottom:var(--s-2)}
+.rd .spot-card .card__price{color:var(--ink)}
+.rd .spot-card .card__row{align-items:center;gap:var(--s-3)}
+.rd .spot-card .card__price{margin:0;text-align:left;font-weight:400;color:var(--ink-2)}
+.rd .spot-card .card__price b{font-size:var(--t-body);font-weight:700;color:var(--ink)}
+.rd .spot-card .spot-card__book{flex:none;height:40px;min-height:40px;padding-inline:var(--s-4);pointer-events:none}
+.rd .spot-card:hover .spot-card__book{filter:brightness(1.25)}
 .rd .spot-pills{position:absolute;top:var(--s-2);left:var(--s-2);right:var(--s-2);z-index:1;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
 .rd .spot-pill{display:inline-flex;align-items:center;gap:5px;background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .rd .spot-pill__icon{flex:none}
@@ -1360,3 +1371,5 @@ a[href*="gift-cards/"],.bp-giftbuy,#giftBox{display:none !important}
 .booking-panel,.review{border-radius:var(--r-card)}
 .reviews__nav{border-radius:var(--r-control)}
 .container.footer-spots::before{border-radius:var(--r-card)}
+/* Deal cards on phones: one per row so the date pill, price and Book button sit on one line (Ro, 15 Dec 2026). */
+@media (max-width:599px){.rd #railSpots{grid-template-columns:minmax(0,1fr)}.rd #railSpots .card__media{aspect-ratio:16/9!important}.rd #railSpots .card__title{min-height:0}}
