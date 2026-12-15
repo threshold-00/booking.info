@@ -243,6 +243,10 @@
     .fb-steps{gap:var(--s-6)}
     .fb-card{padding:var(--s-5)}
   }
+.fb-stripe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; font-size: 0.875rem; }
+.fb-stripe__logo { display: inline-flex; padding: 4px 0; }
+.fb-stripe__logo img { display: block; height: 20px; width: auto; }
+.fb-stripe span:last-child { flex-basis: 100%; }
 </style>
 </head>
 <body class="rd">
@@ -334,7 +338,7 @@
             <span class="fb-art__row"><span>Price</span><span><b>$72</b> usually <s>$85</s></span></span></div>
           </li>
           <li>
-            <div class="fb-step__text"><span class="fb-step__n">03</span><h3>They book, you confirm</h3><p>We email you each request, so you never double-book. Confirm it if the spot is still free. Bookings are final: that's the trade for the lower price.</p></div>
+            <div class="fb-step__text"><span class="fb-step__n">03</span><h3>They book, you confirm</h3><p>We email you each request, so you never double-book. Confirm it if the spot is still free. Bookings are final: that's the trade for the lower price.</p><p class="fb-stripe"><span>Payments by</span><a class="fb-stripe__logo" href="https://stripe.com/au" target="_blank" rel="noopener"><img src="../assets/img/business/stripe-wordmark.svg" alt="Stripe" width="48" height="20"></a><span>Set up payouts with Stripe when your first booking comes in, and the money goes to your bank.</span></p></div>
             <div class="fb-art" aria-hidden="true"><span class="label">Booking request</span><span class="fb-art__row"><b>2 places</b><span>$144</span></span>
             <span class="fb-art__note">Fresh pasta class, Sat 12 Dec, 6pm. Sam and a friend would like to come.</span><span class="fb-art__btn">Confirm</span></div>
           </li>
@@ -393,8 +397,8 @@
             <p>Yes. Post spots from your dashboard whenever you like, as well as or instead of your rule.</p>
           </details>
           <details class="faq-item">
-            <summary>Do I need to give bank details?</summary>
-            <p>Not to start. You set up payouts with Stripe only when someone books, so you can get paid.</p>
+            <summary>How do I get paid?</summary>
+            <p>Through <a href="https://stripe.com/au" target="_blank" rel="noopener">Stripe</a>, the payments company. You don't need to give bank details to start: set up payouts with Stripe when your first booking comes in, and the money goes to your bank.</p>
           </details>
           <details class="faq-item">
             <summary>Will a last-minute price hurt my usual price?</summary>
