@@ -1845,36 +1845,15 @@ var SPOT_PLACES_LEFT = true;
   // The hero cascade (Ro, 15 Dec 2026): the soonest session in front, with its details and a Book button that opens the
   // spot's own page, and the next soonest behind it, each lower and further right. Tapping a card behind (or Enter on it)
   // brings it to the front. No arrows or count. Hidden with no live spots.
-  // The hero's free-evening cards (Ro, 15 Dec 2026): live sessions take the first places, each linking to its
-  // session page; any left over stay as the page's "Example" placeholders.
-  function calSpots(list) {
-    var slots = document.querySelectorAll('[data-cal-opts] .cal-opt');
-    list.slice(0, slots.length).forEach(function (s, i) {
-      var href = own(s.url);
-      if (!href || !s.class_name) return;
-      var li = slots[i], photo = s.photo_url && own(s.photo_url);
-      li.textContent = '';
-      li.classList.add('cal-opt--live');
-      var img = el('img'); img.alt = ''; img.decoding = 'async'; img.width = 240; img.height = 240;
-      if (photo) img.src = photo;
-      li.appendChild(img);
-      var t = el('span', 'cal-opt__text');
-      var name = s.business_name ? s.class_name.replace(new RegExp('\\s+(at|with)\\s+' + s.business_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '') : s.class_name;
-      var title = el('b'), a = el('a', 'cal-opt__link', name); a.href = href;
-      title.appendChild(a); t.appendChild(title);
-      t.appendChild(el('span', null, [[s.day, s.time].filter(Boolean).join(', '), s.business_name].filter(Boolean).join(' · ')));
-      var pr = el('span', 'cal-opt__price');
-      if (s.price) pr.appendChild(el('b', null, s.price));
-      if (discounted(s)) { pr.appendChild(document.createTextNode(' usually ')); pr.appendChild(el('s', null, s.usual_price)); }
-      t.appendChild(pr);
-      li.appendChild(t);
-      var p = amount(s.price), u = amount(s.usual_price);
-      if (p != null && u != null && u > p) li.appendChild(el('span', 'cal-opt__save', 'Save $' + (Math.round((u - p) * 100) / 100)));
-    });
+  // The hero chat's Polly Bar preview (Ro, 15 Dec 2026) links to a live Polly Bar session when one is up.
+  function chatLink(list) {
+    var a = document.querySelector('[data-chat-link]');
+    var s = list.filter(function (x) { return x.business_name === 'Polly Bar' && own(x.url); })[0];
+    if (a && s) { a.href = own(s.url); a.setAttribute('aria-label', 'Book the Cocktail Making Class at Polly Bar'); }
   }
 
   function heroSpots(list) {
-    calSpots(list);
+    chatLink(list);
     var box = document.getElementById('heroSpots');
     if (!box) return;
     var slides = list.slice(0, window.matchMedia('(max-width:820px)').matches ? 3 : 4).map(function (s) {
