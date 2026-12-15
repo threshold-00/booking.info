@@ -115,7 +115,7 @@
   .join-band::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(243,242,238,.86)}
   .join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-9);align-items:center}
   .join-grid:has(>.hero-spots[hidden]){grid-template-columns:minmax(0,1fr);justify-items:center}
-  .join-band .hero-card{justify-self:end;width:100%;max-width:520px;background:var(--panel);border:var(--bw) solid var(--line);box-shadow:0 10px 30px rgba(23,23,26,.08)}   /* the warm panel colour, never pure white (Ro, 15 Dec 2026: "it was always warm") */
+  .join-band .hero-card{justify-self:end;width:100%;max-width:520px;background:var(--paper);border:var(--bw) solid var(--line);box-shadow:0 10px 30px rgba(23,23,26,.08)}   /* the site's warm paper, never white or the paler panel (Ro, 15 Dec 2026: "it was always warm") */
   .hero-card{padding:var(--s-6);background:var(--paper);color:var(--ink);border-radius:var(--r-card)}
   /* The soonest sessions in the hero as a straight cascade (Ro, 15 Dec 2026: "positioned going diagonally down from the left
      to the right and have them straight ... I still want to be able to see each card. And the user should be able to view the
@@ -157,7 +157,7 @@
   .cal__note{font-size:var(--t-small);line-height:var(--lh-small);color:var(--ink-2)}
   @media (prefers-reduced-motion:reduce){.cal__ev,.cal__alert{transition:none}}
   .hs-card{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:var(--r-card);overflow:hidden}
-  .hs-card__media{position:relative;aspect-ratio:4/3;background:var(--panel)}
+  .hs-card__media{position:relative;aspect-ratio:4/3;background:var(--paper)}
   .hs-card__media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
   .hs-card__save{position:absolute;left:var(--s-3);top:var(--s-3);padding:6px 12px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font-size:var(--t-label);font-weight:600;line-height:1.2}
   .hs-card__body{display:grid;gap:var(--s-2);padding:var(--s-4)}
@@ -284,7 +284,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="heroTitle">Sometimes the best days are the ones you didn't plan.</h1>
-          <p class="hero-copy__by">Melbourne based</p>
+          <p class="hero-copy__by">Melbourne based, up to 20% off classes</p>
         </div>
 
         <!-- A free Saturday morning that a last-minute class fills, for less (Ro, 15 Dec 2026: "something that both sells and
@@ -293,7 +293,6 @@
              JavaScript or with reduced motion it shows the booked state. Example only: no business, example prices. -->
         <figure class="cal" data-cal data-step="2" aria-labelledby="calCap">
           <div class="cal__head">
-            <p class="cal__tag">For example</p>
             <p class="cal__day">Saturday</p>
           </div>
           <div class="cal__body" aria-hidden="true">
