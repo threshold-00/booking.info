@@ -1842,6 +1842,59 @@ var SPOT_PLACES_LEFT = true;
     return a;
   }
 
+  // The hero carousel (Ro, 15 Dec 2026): the soonest sessions, one card per view, each with its details and a Book
+  // button that opens the spot's own page. Hidden with no live spots.
+  function heroSpots(list) {
+    var box = document.getElementById('heroSpots'), track = document.getElementById('heroSpotsTrack');
+    if (!box || !track) return;
+    var slides = list.slice(0, 8).map(function (s) {
+      var href = own(s.url);
+      if (!href || !s.class_name) return null;
+      var c = el('article', 'hs-card');
+      c.setAttribute('aria-roledescription', 'slide');
+      var media = el('div', 'hs-card__media'), photo = s.photo_url && own(s.photo_url);
+      if (photo) { var img = el('img'); img.src = photo; img.alt = s.class_name; img.decoding = 'async'; media.appendChild(img); }
+      var p = amount(s.price), u = amount(s.usual_price);
+      if (p != null && u != null && u > p) media.appendChild(el('span', 'hs-card__save', 'Save $' + (Math.round((u - p) * 100) / 100)));
+      c.appendChild(media);
+      var b = el('div', 'hs-card__body');
+      b.appendChild(el('h3', 'hs-card__title', s.class_name));
+      b.appendChild(el('p', 'hs-card__meta', [[s.day, s.time].filter(Boolean).join(', '), [s.business_name, s.suburb].filter(Boolean).join(', ')].filter(Boolean).join(' · ')));
+      if (s.places_left > 0) b.appendChild(el('p', 'hs-card__left', s.places_left === 1 ? '1 place left' : s.places_left + ' places left'));
+      var foot = el('div', 'hs-card__foot'), price = el('p', 'hs-card__price');
+      if (s.price) {
+        price.appendChild(el('b', null, s.price));
+        price.appendChild(document.createTextNode(' per person'));
+        if (discounted(s)) { price.appendChild(el('br')); price.appendChild(document.createTextNode('usually ')); price.appendChild(el('s', null, s.usual_price)); }
+      }
+      var book = el('a', 'btn--primary', 'Book');
+      book.href = href; book.setAttribute('aria-label', 'Book ' + s.class_name);
+      foot.appendChild(price); foot.appendChild(book);
+      b.appendChild(foot);
+      c.appendChild(b);
+      return c;
+    }).filter(Boolean);
+    if (!slides.length) return;
+    slides.forEach(function (c) { track.appendChild(c); });
+    var prev = document.getElementById('heroSpotsPrev'), next = document.getElementById('heroSpotsNext'), count = document.getElementById('heroSpotsCount');
+    function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+    function at() { return Math.round(track.scrollLeft / Math.max(1, step())); }
+    function draw() {
+      var i = Math.min(slides.length - 1, Math.max(0, at()));
+      if (count) count.textContent = (i + 1) + ' of ' + slides.length;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === slides.length - 1;
+    }
+    function go(d) { track.scrollTo({ left: (at() + d) * step() }); }
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(draw); }, { passive: true });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    if (slides.length < 2) box.querySelector('.hero-spots__nav').hidden = true;
+    box.hidden = false;
+    draw();
+  }
+
   var late = false;
   var ctrl = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function () { late = true; if (ctrl) ctrl.abort(); }, 5000);
@@ -1861,6 +1914,7 @@ var SPOT_PLACES_LEFT = true;
       if (all && list && total > cards.length) { all.href = list; all.hidden = false; }
       section.hidden = false;
       var soon = document.getElementById('railSoonSection'); if (soon) soon.hidden = true;
+      heroSpots(data.spots.filter(function (s) { return !biz || s.business_name === biz; }));
     })
     .catch(function () { clearTimeout(timer); });
 })();
