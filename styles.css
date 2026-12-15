@@ -103,7 +103,8 @@ section[id]{scroll-margin-top:calc(var(--header-h, 116px) + 12px)}
 /* Floating call button: shows once past the hero, hides over the contact section (app.js) */
 .float-cta{position:fixed;right:24px;bottom:24px;z-index:50;box-shadow:var(--shadow-float);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
 .float-cta.on{opacity:1;transform:none;pointer-events:auto}
-.rd .btn.float-cta{position:fixed;right:24px;bottom:24px;left:auto;top:auto;width:auto;min-height:48px;padding-inline:var(--s-5);border-radius:999px;border:var(--bw) solid rgba(243,242,238,.28);box-shadow:0 8px 24px rgba(23,23,26,.28)}
+.rd .btn.float-cta{position:fixed;right:24px;bottom:24px;left:auto;top:auto;width:auto;gap:var(--s-2);min-height:56px;padding-inline:var(--s-5) var(--s-6);border-radius:999px;font-size:var(--t-body);font-weight:600;border:2px solid var(--paper);box-shadow:0 10px 30px rgba(23,23,26,.35),0 2px 6px rgba(23,23,26,.2)}
+.rd .btn.float-cta:hover{transform:translateY(-2px)}   /* stands out: bigger, discount icon, paper ring so it reads on dark and light (Ro, 15 Dec 2026) */
 @media (max-width:599px){.rd .btn.float-cta{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 /* Hero animation: people at the threshold, the calendar rewrites for each (driven by app.js) */
 .hero-anim .ha-fig{transition:transform 1s cubic-bezier(.45,.05,.35,1),opacity .6s}

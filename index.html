@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Melbourne classes for less, booked last minute | RealDays</title>
 <meta name="description" content="Spare spots in Melbourne classes, tours and workshops, for less than the usual price. Join the list for one email a week, or fill your own classes' spare spots." />
-<link rel="stylesheet" href="styles.css?v=895c9a28" />
+<link rel="stylesheet" href="styles.css?v=a73f2840" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="preload" as="image" href="assets/img/demo/elizabeth-peddey/class-1600.webp" imagesrcset="assets/img/demo/elizabeth-peddey/class-800.webp 800w, assets/img/demo/elizabeth-peddey/class-1600.webp 1600w" imagesizes="100vw" />
 <link rel="canonical" href="https://getrealdays.com/" />
@@ -120,15 +120,24 @@
   .hero-side .chat{justify-self:end;max-width:380px}
   /* Less visual competition with the chat (Ro, 15 Dec 2026): the sign-up sits straight on the dark hero, no box, set apart by
      space and a hairline, so the chat stays the one thing to look at. */
-  .hero-side .hero-card{margin-top:var(--s-5);padding:var(--s-6);background:#232220;color:var(--paper);border-radius:var(--r-card);border:var(--bw) solid rgba(243,242,238,.1)}   /* warm dark box (Ro, 15 Dec 2026) */
-  .hero-side .hero-card h2{color:var(--paper)}
-  .rd .hero-side .hero-card input{background:rgba(243,242,238,.06);border-color:rgba(243,242,238,.22);color:var(--paper)}
-  .rd .hero-side .hero-card input::placeholder{color:rgba(243,242,238,.5)}
-  .rd .hero-side .hero-card .btn--primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-  .hero-side .hero-card__note{color:rgba(243,242,238,.6)}
-  .hero-side .hero-card__note a,.hero-side .form-status{color:var(--paper)}
-  .hero-side .hero-card h2{font-size:var(--t-title)}
-  .hero-side .join-row input{flex:1 1 0;width:auto;min-width:0}
+  .hero-card#join{margin-top:var(--s-5);padding:var(--s-6);background:#232220;color:var(--paper);border-radius:var(--r-card);border:var(--bw) solid rgba(243,242,238,.1)}   /* warm dark box (Ro, 15 Dec 2026) */
+  .hero-card#join h2{color:var(--paper)}
+  .rd .hero-card#join input{background:rgba(243,242,238,.06);border-color:rgba(243,242,238,.22);color:var(--paper)}
+  .rd .hero-card#join input::placeholder{color:rgba(243,242,238,.5)}
+  .rd .hero-card#join .btn--primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  #join .hero-card__note{color:rgba(243,242,238,.6)}
+  #join .hero-card__note a,#join .form-status{color:var(--paper)}
+  .hero-card#join h2{font-size:var(--t-title)}
+  /* Desktop: the sign-up floats bottom right and folds into the "Get last-minute deals" button as you scroll (Ro, 15 Dec 2026). */
+  .join-float #join{position:fixed;right:24px;bottom:24px;z-index:51;width:min(440px,calc(100vw - 48px));margin:0;box-shadow:0 16px 40px rgba(0,0,0,.35);transform-origin:100% 100%;transition:opacity .3s ease,transform .3s ease,visibility 0s linear 0s}
+  .join-float #join.is-folded{opacity:0;transform:translateY(16px) scale(.92);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+  @media (prefers-reduced-motion:reduce){.join-float #join,.join-float #join.is-folded{transition:none}}
+  .join-float .hero-side{padding-bottom:220px}
+  .join-close{position:absolute;top:var(--s-2);right:var(--s-2);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:rgba(243,242,238,.7);font-size:26px;line-height:1;cursor:pointer}
+  .join-close[hidden]{display:none}
+  .join-close:hover,.join-close:focus-visible{background:rgba(243,242,238,.1);color:var(--paper)}
+  .join-float #join{padding-right:calc(var(--s-6) + 24px)}
+  #join .join-row input{flex:1 1 0;width:auto;min-width:0}
   .join-band .hero-card{justify-self:end;width:100%;max-width:520px;background:var(--paper);border:var(--bw) solid var(--line);box-shadow:0 10px 30px rgba(23,23,26,.08)}   /* the site's warm paper, never white or the paler panel (Ro, 15 Dec 2026: "it was always warm") */
   .hero-card{padding:var(--s-6);background:var(--paper);color:var(--ink);border-radius:var(--r-card)}
   /* The soonest sessions in the hero as a straight cascade (Ro, 15 Dec 2026: "positioned going diagonally down from the left
@@ -329,6 +338,7 @@
           <!-- Customers: the last-minute list, under the hero chat (Ro, 15 Dec 2026: "have the sign up box under this ios thing"). form[data-subscribe] posts
                { email } to the booking service's POST /subscribe (app.js). Keep the consent line word for word. -->
           <form class="hero-card" id="join" data-subscribe action="https://api.getrealdays.com/subscribe" method="post" aria-labelledby="joinTitle">
+            <button type="button" class="join-close" data-join-close aria-label="Close sign-up" hidden>&times;</button>
             <h2 id="joinTitle">Sign up for last-minute discount spots in Melbourne</h2>
             <label class="sr-label" for="joinEmail">Your email</label>
             <div class="join-row">
@@ -570,22 +580,52 @@
   setInterval(function () { if (seen && !document.hidden) show((i + 1) % 3); }, 3500);
 })();
 </script>
-<!-- Floating sign-up, bottom right (Ro, 15 Dec 2026): shows once the hero sign-up is off screen, and takes you back to it. -->
-<a href="#join" class="btn btn--primary float-cta" data-float-cta>Get last-minute deals</a>
+<!-- Floating sign-up, bottom right (Ro, 15 Dec 2026). Desktop: the sign-up box floats bottom right and folds into this
+     button as you scroll; the button opens it again. Phones: the box stays under the chat and the button scrolls back to it. -->
+<a href="#join" class="btn btn--primary float-cta" data-float-cta aria-controls="join"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m15 9-6 6M9 9h.01M15 15h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Get last-minute deals</a>
 <script>
 (function () {
   var b = document.querySelector('[data-float-cta]'), join = document.getElementById('join'), email = document.getElementById('joinEmail');
-  if (!b || !join || !('IntersectionObserver' in window)) { if (b) b.remove(); return; }
-  new IntersectionObserver(function (es) {
-    var out = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
-    b.classList.toggle('on', out);
-  }).observe(join);
+  if (!b || !join) return;
+  var home = document.createComment('join'), mq = window.matchMedia('(min-width:1024px)'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  join.parentNode.insertBefore(home, join);
+  var openAt = null, ticking = false, closed = false, x = join.querySelector('[data-join-close]');
+  try { closed = sessionStorage.getItem('rd-join-closed') === '1'; } catch (e) {}
+  function busy() { return join.contains(document.activeElement) && email && email.value; }
+  function update() {
+    ticking = false;
+    if (mq.matches) {
+      if (openAt !== null && Math.abs(window.scrollY - openAt) > 240 && !busy()) openAt = null;
+      var fold = (closed || window.scrollY > 120) && openAt === null && !busy();
+      join.classList.toggle('is-folded', fold);
+      b.classList.toggle('on', fold);
+    } else {
+      // Phones: always there, except while the sign-up itself is on screen, so it never covers the form.
+      var r = join.getBoundingClientRect();
+      b.classList.toggle('on', r.bottom < 0 || r.top > window.innerHeight);
+    }
+  }
+  function place() {
+    if (x) x.hidden = !mq.matches;
+    if (mq.matches) { document.body.classList.add('join-float'); if (join.parentNode !== document.body) document.body.appendChild(join); }
+    else { document.body.classList.remove('join-float'); join.classList.remove('is-folded'); if (home.nextSibling !== join) home.parentNode.insertBefore(join, home.nextSibling); }
+    update();
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
   b.addEventListener('click', function (e) {
     e.preventDefault();
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    join.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
-    setTimeout(function () { email && email.focus({ preventScroll: true }); }, still ? 0 : 600);
+    if (mq.matches) { closed = false; try { sessionStorage.removeItem('rd-join-closed'); } catch (e2) {} openAt = window.scrollY; update(); }
+    else join.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { email && email.focus({ preventScroll: true }); }, still.matches ? 0 : 350);
   });
+  // Close: the box folds into the button and stays folded until the button is pressed (Ro, 15 Dec 2026).
+  if (x) x.addEventListener('click', function () {
+    closed = true; openAt = null; if (email) email.blur();
+    try { sessionStorage.setItem('rd-join-closed', '1'); } catch (e) {}
+    update(); b.focus({ preventScroll: true });
+  });
+  place();
 })();
 </script>
 <script>
