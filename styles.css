@@ -1375,4 +1375,5 @@ a[href*="gift-cards/"],.bp-giftbuy,#giftBox{display:none !important}
 .reviews__nav{border-radius:var(--r-control)}
 .container.footer-spots::before{border-radius:var(--r-card)}
 /* Deal cards on phones: one per row so the date pill, price and Book button sit on one line (Ro, 15 Dec 2026). */
-@media (max-width:599px){.rd #railSpots{grid-template-columns:minmax(0,1fr)}.rd #railSpots .card__media{aspect-ratio:16/9!important}.rd #railSpots .card__title{min-height:0}}
+/* Full price listings look like the deal cards (Ro, 16 Dec 2026). */
+@media (max-width:599px){.rd #railSpots,.rd #also .card-grid{grid-template-columns:minmax(0,1fr)}.rd #railSpots .card__media,.rd #also .card__media{aspect-ratio:16/9!important}.rd #railSpots .card__title,.rd #also .card__title{min-height:0}}
