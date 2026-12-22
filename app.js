@@ -1860,10 +1860,10 @@ var SPOT_PLACES_LEFT = true;
   // its Book button takes its place (same business, same weekday). The dates match the weekly sessions waiting in the
   // booking service (scheduled_spots), which go on sale KEPT_OPENS_HOURS before the start: if a business stops, changes
   // or adds dates there, change them here too. With no first date, the card says the next date is to be announced.
-  var KEPT_OPENS_HOURS = 168; // a week ahead (Ro, 22 Dec 2026)
+  var KEPT_OPENS_HOURS = 176; // a week and 8 hours ahead, so the next date opens before this week's closes (Ro, 22 Dec 2026: "keep them always on")
   var KEPT = [
-    { business: 'Polly Bar', name: 'Cocktail Making Class', suburb: 'Fitzroy', price: '$70', usual: '$85', photo: '6/dlkRUmcVXfzPPdpG3k0g.jpg', first: '2026-12-24T18:00+11:00', last: '2027-03-11T18:00+11:00' },
-    { business: 'Polly Bar', name: 'Cocktail Making Class', suburb: 'Fitzroy', price: '$70', usual: '$85', photo: '6/26dxwc8nnRflzwF8SpFE.webp', first: '2026-12-26T17:00+11:00', last: '2027-03-13T17:00+11:00' },
+    { business: 'Polly Bar', name: 'Cocktail Making Class', suburb: 'Fitzroy', price: '$70', usual: '$85', photo: '6/dlkRUmcVXfzPPdpG3k0g.jpg', first: '2027-01-07T18:00+11:00', last: '2027-03-11T18:00+11:00' },
+    { business: 'Polly Bar', name: 'Cocktail Making Class', suburb: 'Fitzroy', price: '$70', usual: '$85', photo: '6/26dxwc8nnRflzwF8SpFE.webp', first: '2027-01-09T17:00+11:00', last: '2027-03-13T17:00+11:00' },
     { business: 'Diana Ceramic', name: 'Mud and Merlot: beginners wheel throwing', suburb: 'Brunswick', price: '$113', usual: '$134', photo: '12/I29Ug7hWezNH5C2mx55V.jpg', first: '2027-01-01T18:30+11:00', last: '2027-03-12T18:30+11:00' },
     { business: 'Diana Ceramic', name: 'Mud and Merlot: beginners wheel throwing', suburb: 'Burwood', price: '$113', usual: '$134', photo: '12/O31mIHASBxtSa0bqYh6Y.jpg', first: '2027-01-02T16:00+11:00', last: '2027-03-13T16:00+11:00' },
     { business: 'House of Windsor Studios', name: 'Sculpt, Cast & Wear: two-day silver jewellery workshop', suburb: 'Windsor', price: '$396', usual: '$495', photo: '11/SFjrGIFGIEfnXpUGucLn.jpg' }
