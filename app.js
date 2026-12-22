@@ -1968,7 +1968,13 @@ var SPOT_PLACES_LEFT = true;
     var live = data.spots.filter(function (s) { return !biz || s.business_name === biz; });
     var kept = keptSpots(data.spots, Date.now()).filter(function (s) { return !biz || s.business_name === biz; });
     var cards = live.map(card).filter(Boolean), keptCards = kept.map(card).filter(Boolean);
-    if (!cards.length && !keptCards.length) return;
+    // Nothing to book right now: the sign-up box takes the spots' place, and the recurring cards lead to it (Ro, 22 Dec 2026).
+    var box = document.getElementById('spotsJoin');
+    if (!cards.length && !keptCards.length && (!box || biz)) return;
+    if (box && !cards.length && !biz) {
+      box.hidden = false;
+      keptCards.forEach(function (c) { c.setAttribute('href', '#spotsJoin'); });
+    }
     cards.concat(keptCards).forEach(function (c) { grid.appendChild(c); });
     var total = biz ? cards.length : Math.max(+data.count || 0, cards.length);
     var countEl = document.getElementById('railSpotsCount');
