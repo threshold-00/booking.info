@@ -1774,8 +1774,8 @@ function realdaysSpotsApi() {
 
 // Last-minute spots (Ro, 15 Nov 2026): the first rail on the homepage, from the booking
 // service's public feed, GET /spots/live.json (soonest first, at most 12). The rail shows
-// only when at least one spot is live; with none, a failed fetch or no answer within 5
-// seconds, nothing shows. Each card opens the spot's own page on the booking service.
+// the live spots first, then the recurring discounts waiting for their next date (KEPT
+// below, Ro, 22 Dec 2026), which also show with no live spots or no answer within 5 seconds. Each card opens the spot's own page on the booking service.
 // Businesses type the class names, so every value goes in as text. Like the other rails it
 // sits in #browseRails, so it hides while a filter is on.
 // Ro, 15 Nov 2026: a "Last minute deal" pill on the photo, only when the business has
@@ -1804,8 +1804,8 @@ var SPOT_PLACES_LEFT = true;
     var href = own(s.url);
     if (!href || !s.class_name) return null;
     var a = el('a', 'card sc-card spot-card');
-    a.href = href;
-    a.setAttribute('aria-label', s.class_name + (s.business_name ? ', ' + s.business_name : '') + ', last-minute spot');
+    a.href = s.kept ? '#join' : href;
+    a.setAttribute('aria-label', s.class_name + (s.business_name ? ', ' + s.business_name : '') + (s.kept ? ', join the list to hear when booking opens' : ', last-minute spot'));
     var media = el('div', 'card__media');
     // The pill carries the session's date and time too (Ro, 15 Dec 2026).
     // The pill shows the session's date and time, not "Last minute deal" (Ro, 15 Dec 2026).
@@ -1830,6 +1830,7 @@ var SPOT_PLACES_LEFT = true;
     var title = s.business_name ? s.class_name.replace(new RegExp('\\s+(at|with)\\s+' + s.business_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '') : s.class_name;
     body.appendChild(el('h3', 'card__title', title));
     body.appendChild(el('p', 'card__loc', [[s.day, s.time].filter(Boolean).join(', '), s.suburb].filter(Boolean).join(' · ')));
+    if (s.opens) body.appendChild(el('p', 'label spot-left', s.opens));
     if (SPOT_PLACES_LEFT && s.places_left > 0) body.appendChild(el('p', 'label spot-left', s.places_left === 1 ? '1 place left' : s.places_left + ' places left'));
     var row = el('div', 'card__meta card__row'), price = el('p', 'card__price');
     // Price on the left, a Book button on the right, like Airbnb Experiences cards (Ro, 15 Dec 2026). The whole card is
@@ -1840,7 +1841,7 @@ var SPOT_PLACES_LEFT = true;
       price.appendChild(el('span', 'spot-card__per', ' per person'));
     }
     row.appendChild(price);
-    row.appendChild(el('span', 'btn--primary spot-card__book', 'Book'));
+    row.appendChild(el('span', 'btn--primary spot-card__book', s.kept ? 'Join the list' : 'Book'));
     body.appendChild(row);
     // Staggered prices (Ro, 16 Nov 2026): the feed's price is the one in force now, and
     // next_drop is a short line such as "Drops to $110 at 8am Sat" (null when no drop is to come).
@@ -1851,6 +1852,46 @@ var SPOT_PLACES_LEFT = true;
     }
     a.appendChild(body);
     return a;
+  }
+
+  // Recurring discounts stay up between dates (Ro, 22 Dec 2026: "all of last weeks last min discounts need to be kept up
+  // on the website", "these are reoccuring"). Each one shows its next date and when booking opens; the card opens the
+  // list sign-up, because that date can't be booked yet. As soon as the date is live in the feed, the live card with
+  // its Book button takes its place (same business, same weekday). The dates match the weekly sessions waiting in the
+  // booking service (scheduled_spots), which go on sale KEPT_OPENS_HOURS before the start: if a business stops, changes
+  // or adds dates there, change them here too. With no first date, the card says the next date is to be announced.
+  var KEPT_OPENS_HOURS = 48;
+  var KEPT = [
+    { business: 'Polly Bar', name: 'Cocktail Making Class', suburb: 'Fitzroy', price: '$70', usual: '$85', photo: '6/dlkRUmcVXfzPPdpG3k0g.jpg', first: '2026-12-24T18:00+11:00', last: '2027-03-11T18:00+11:00' },
+    { business: 'Polly Bar', name: 'Cocktail Making Class', suburb: 'Fitzroy', price: '$70', usual: '$85', photo: '6/26dxwc8nnRflzwF8SpFE.webp', first: '2026-12-26T17:00+11:00', last: '2027-03-13T17:00+11:00' },
+    { business: 'Diana Ceramic', name: 'Mud and Merlot: beginners wheel throwing', suburb: 'Brunswick', price: '$113', usual: '$134', photo: '12/I29Ug7hWezNH5C2mx55V.jpg', first: '2027-01-01T18:30+11:00', last: '2027-03-12T18:30+11:00' },
+    { business: 'Diana Ceramic', name: 'Mud and Merlot: beginners wheel throwing', suburb: 'Burwood', price: '$113', usual: '$134', photo: '12/O31mIHASBxtSa0bqYh6Y.jpg', first: '2027-01-02T16:00+11:00', last: '2027-03-13T16:00+11:00' },
+    { business: 'House of Windsor Studios', name: 'Sculpt, Cast & Wear: two-day silver jewellery workshop', suburb: 'Windsor', price: '$396', usual: '$495', photo: '11/SFjrGIFGIEfnXpUGucLn.jpg' }
+  ];
+  function melb(ms, o) {
+    o.timeZone = 'Australia/Melbourne';
+    var out = {};
+    new Intl.DateTimeFormat('en-AU', o).formatToParts(ms).forEach(function (x) { out[x.type] = x.value; });
+    return out;
+  }
+  function keptDay(ms) { var d = melb(ms, { weekday: 'short', day: 'numeric', month: 'short' }); return d.weekday.slice(0, 3) + ' ' + d.day + ' ' + d.month.slice(0, 3); }
+  function keptTime(ms) { var d = melb(ms, { hour: 'numeric', minute: '2-digit', hour12: true }); return d.hour + (d.minute === '00' ? '' : ':' + d.minute) + d.dayPeriod.toLowerCase().replace(/[^apm]/g, ''); }
+  // The recurring discounts with no live date, soonest first. A date whose booking has already opened belongs to the
+  // feed (it is live, full or closed), so the card moves on to the date after it.
+  function keptSpots(live, now) {
+    var WEEK = 7 * 864e5;
+    return KEPT.map(function (k) {
+      var start = k.first ? Date.parse(k.first) : null, last = k.last ? Date.parse(k.last) : null, opens = KEPT_OPENS_HOURS * 36e5;
+      var weekday = start ? keptDay(start).slice(0, 3) : null;
+      if (live.some(function (s) { return s.business_name === k.business && (!weekday || String(s.day || '').slice(0, 3) === weekday); })) return null;
+      while (start && start - opens <= now) start += WEEK;
+      if (start && start > last) start = null;
+      return {
+        kept: true, at: start || Infinity, class_name: k.name, business_name: k.business, suburb: k.suburb, price: k.price, usual_price: k.usual,
+        url: api + '/', photo_url: api + '/spots/photo/' + k.photo, day: start ? keptDay(start) : null, time: start ? keptTime(start) : null,
+        opens: start ? 'Booking opens ' + keptTime(start - opens) + ' ' + keptDay(start - opens) : 'Next date to be announced'
+      };
+    }).filter(Boolean).sort(function (a, b) { return a.at === b.at ? 0 : a.at - b.at; });
   }
 
   // The hero cascade (Ro, 15 Dec 2026): the soonest session in front, with its details and a Book button that opens the
@@ -1922,28 +1963,37 @@ var SPOT_PLACES_LEFT = true;
     box.hidden = false;
   }
 
-  var late = false;
+  function show(data) {
+    var biz = section.getAttribute('data-business');
+    var live = data.spots.filter(function (s) { return !biz || s.business_name === biz; });
+    var kept = keptSpots(data.spots, Date.now()).filter(function (s) { return !biz || s.business_name === biz; });
+    var cards = live.map(card).filter(Boolean), keptCards = kept.map(card).filter(Boolean);
+    if (!cards.length && !keptCards.length) return;
+    cards.concat(keptCards).forEach(function (c) { grid.appendChild(c); });
+    var total = biz ? cards.length : Math.max(+data.count || 0, cards.length);
+    var countEl = document.getElementById('railSpotsCount');
+    // The count is of spots that can be booked now, so it stays empty with none.
+    if (countEl) countEl.textContent = !total ? '' : keptCards.length ? total + ' to book now' : total === 1 ? '1 spot' : total + ' spots';
+    var all = document.getElementById('railSpotsAll'), list = own(data.list_url);
+    if (all && list && total > cards.length) { all.href = list; all.hidden = false; }
+    section.hidden = false;
+    var soon = document.getElementById('railSoonSection'); if (soon) soon.hidden = true;
+    heroSpots(live);
+  }
+
+  // No answer in 5 seconds, or a failed fetch: the recurring discounts still show.
+  var done = false;
   var ctrl = window.AbortController ? new AbortController() : null;
-  var timer = setTimeout(function () { late = true; if (ctrl) ctrl.abort(); }, 5000);
+  function finish(data) {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    show(data && Array.isArray(data.spots) ? data : { spots: [], count: 0 });
+  }
+  var timer = setTimeout(function () { finish(null); if (ctrl) ctrl.abort(); }, 5000);
   fetch(api + '/spots/live.json', ctrl ? { signal: ctrl.signal } : {})
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      clearTimeout(timer);
-      if (late || !data || !Array.isArray(data.spots)) return;
-      var biz = section.getAttribute('data-business');
-      var cards = data.spots.filter(function (s) { return !biz || s.business_name === biz; }).map(card).filter(Boolean);
-      if (!cards.length) return;
-      cards.forEach(function (c) { grid.appendChild(c); });
-      var total = biz ? cards.length : Math.max(+data.count || 0, cards.length);
-      var countEl = document.getElementById('railSpotsCount');
-      if (countEl) countEl.textContent = total === 1 ? '1 spot' : total + ' spots';
-      var all = document.getElementById('railSpotsAll'), list = own(data.list_url);
-      if (all && list && total > cards.length) { all.href = list; all.hidden = false; }
-      section.hidden = false;
-      var soon = document.getElementById('railSoonSection'); if (soon) soon.hidden = true;
-      heroSpots(data.spots.filter(function (s) { return !biz || s.business_name === biz; }));
-    })
-    .catch(function () { clearTimeout(timer); });
+    .then(finish, function () { finish(null); });
 })();
 
 // "Get last-minute spots first" (Ro, 15 Nov 2026): posts the email to the booking
