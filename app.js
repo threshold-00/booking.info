@@ -1966,7 +1966,12 @@ var SPOT_PLACES_LEFT = true;
   function show(data) {
     var biz = section.getAttribute('data-business');
     var live = data.spots.filter(function (s) { return !biz || s.business_name === biz; });
-    var kept = keptSpots(data.spots, Date.now()).filter(function (s) { return !biz || s.business_name === biz; });
+    // Classes and events that open 24 hours before at a falling price (Ro, 25 Dec 2026; new businesses only) show when they
+    // open, after the recurring ones. The feed sends `upcoming` only while the booking service has that switched on.
+    var upcoming = (Array.isArray(data.upcoming) ? data.upcoming : []).map(function (u) {
+      return { kept: true, url: api + '/', class_name: u.class_name, business_name: u.business_name, suburb: u.suburb, day: u.day, time: u.time, price: u.price, usual_price: u.usual_price, photo_url: u.photo_url, opens: u.opens };
+    });
+    var kept = keptSpots(data.spots, Date.now()).concat(upcoming).filter(function (s) { return !biz || s.business_name === biz; });
     var cards = live.map(card).filter(Boolean), keptCards = kept.map(card).filter(Boolean);
     // Nothing to book right now: the sign-up box takes the spots' place, and the recurring cards lead to it (Ro, 22 Dec 2026).
     var box = document.getElementById('spotsJoin');
