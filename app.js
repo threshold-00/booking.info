@@ -1814,9 +1814,13 @@ var SPOT_PLACES_LEFT = true;
     if (SPOT_PILL && when0) {
       var pills = el('div', 'spot-pills'), pill = el('span', 'tag spot-pill');
       if (discounted(s)) pill.insertAdjacentHTML('afterbegin', '<svg class="spot-pill__icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m15 9-6 6M9 9h.01M15 15h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>');
-      pill.appendChild(document.createTextNode(when0));
+      pill.appendChild(document.createTextNode(s.day || s.time));
+      // The time drops off the pill on narrow cards, where "Save $X" needs the room; the line under the title still has it.
+      if (s.day && s.time) pill.appendChild(el('span', 'spot-pill__time', ', ' + s.time));
       pills.appendChild(pill); media.appendChild(pills);
     }
+    // What you save, top right on the photo (Ro, 27 Dec 2026).
+    if (discounted(s)) media.appendChild(el('span', 'tag spot-save', 'Save $' + Math.round((amount(s.usual_price) - amount(s.price)) * 100) / 100));
     var photo = s.photo_url && own(s.photo_url);
     if (photo) {
       var img = el('img');
@@ -1894,62 +1898,6 @@ var SPOT_PLACES_LEFT = true;
     }).filter(Boolean).sort(function (a, b) { return a.at === b.at ? 0 : a.at - b.at; });
   }
 
-  // The hero's sliding class cards (Ro, 27 Dec 2026, replacing the text chat): one card per class, live spots first, then
-  // the recurring classes between dates. A live card opens its own page; one that can't be booked yet says when booking
-  // opens and goes to the sign-up. It slides by itself until someone touches it, and never with reduced motion.
-  function heroClasses(list) {
-    var box = document.getElementById('heroClasses');
-    if (!box) return;
-    var track = box.querySelector('.hero-classes__track'), nav = box.querySelector('.hero-classes__nav'), seen = {};
-    list.forEach(function (s) {
-      var href = own(s.url), key = s.business_name + '|' + s.class_name;
-      if (!href || !s.class_name || seen[key]) return;
-      seen[key] = true;
-      var li = el('li'), a = el('a', 'class-card'), media = el('span', 'class-card__media'), photo = s.photo_url && own(s.photo_url);
-      a.href = s.kept ? '#join' : href;
-      if (photo) { var img = el('img'); img.src = photo; img.alt = ''; img.decoding = 'async'; media.appendChild(img); }
-      a.appendChild(media);
-      var b = el('span', 'class-card__body');
-      b.appendChild(el('span', 'class-card__name', s.class_name));
-      b.appendChild(el('span', null, [s.business_name, s.suburb].filter(Boolean).join(', ')));
-      var when = [s.day, s.time].filter(Boolean).join(', ');
-      if (when) b.appendChild(el('span', null, when));
-      b.appendChild(el('span', null, s.kept ? s.opens : s.places_left > 0 ? (s.places_left === 1 ? '1 place left' : s.places_left + ' places left') + ', book now' : 'Book now'));
-      if (s.price) {
-        var price = el('span', 'class-card__price');
-        price.appendChild(el('b', null, s.price));
-        if (discounted(s)) {
-          price.appendChild(document.createTextNode('usually '));
-          price.appendChild(el('s', null, s.usual_price));
-          price.appendChild(el('em', null, 'Save $' + Math.round((amount(s.usual_price) - amount(s.price)) * 100) / 100));
-        }
-        b.appendChild(price);
-      }
-      a.appendChild(b); li.appendChild(a); track.appendChild(li);
-    });
-    if (!track.children.length) return;
-    box.querySelector('.hero-classes__head').hidden = false;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)'), touched = false, over = false, inView = true;
-    function room() { return track.scrollWidth - track.clientWidth; }
-    function fit() { nav.hidden = room() < 4; }
-    function slide(dir) {
-      var step = track.children[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0), x = track.scrollLeft;
-      var to = dir > 0 ? (x >= room() - 4 ? 0 : x + step) : (x <= 4 ? room() : x - step);
-      track.scrollTo({ left: to, behavior: still.matches ? 'auto' : 'smooth' });
-    }
-    nav.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-slide]');
-      if (b) { touched = true; slide(+b.getAttribute('data-slide')); }
-    });
-    ['pointerdown', 'wheel', 'focusin'].forEach(function (t) { track.addEventListener(t, function () { touched = true; }, { passive: true }); });
-    box.addEventListener('mouseenter', function () { over = true; });
-    box.addEventListener('mouseleave', function () { over = false; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; }, { threshold: 0.5 }).observe(track);
-    window.addEventListener('resize', fit);
-    fit();
-    setInterval(function () { if (!touched && !over && inView && !still.matches && !document.hidden && room() >= 4) slide(1); }, 4000);
-  }
-
   function show(data) {
     var biz = section.getAttribute('data-business');
     var live = data.spots.filter(function (s) { return !biz || s.business_name === biz; });
@@ -1965,13 +1913,12 @@ var SPOT_PLACES_LEFT = true;
     cards.concat(keptCards).forEach(function (c) { grid.appendChild(c); });
     var total = biz ? cards.length : Math.max(+data.count || 0, cards.length);
     var countEl = document.getElementById('railSpotsCount');
-    // The count is of spots that can be booked now, so it stays empty with none.
-    if (countEl) countEl.textContent = !total ? '' : keptCards.length ? total + ' to book now' : total === 1 ? '1 spot' : total + ' spots';
+    // Only a page with this element shows a count, and only when every card can be booked (no "to book now": Ro, 27 Dec 2026).
+    if (countEl) countEl.textContent = !total || keptCards.length ? '' : total === 1 ? '1 spot' : total + ' spots';
     var all = document.getElementById('railSpotsAll'), list = own(data.list_url);
     if (all && list && total > cards.length) { all.href = list; all.hidden = false; }
     section.hidden = false;
     var soon = document.getElementById('railSoonSection'); if (soon) soon.hidden = true;
-    heroClasses(live.concat(kept));
   }
 
   // No answer in 5 seconds, or a failed fetch: the recurring discounts still show.
