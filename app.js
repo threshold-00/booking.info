@@ -1870,9 +1870,7 @@ var SPOT_PLACES_LEFT = true;
     { business: 'Polly Bar', name: 'Cocktail Making Class', suburb: 'Fitzroy', price: '$70', usual: '$85', photo: '6/26dxwc8nnRflzwF8SpFE.webp', first: '2027-01-09T17:00+11:00', last: '2027-03-13T17:00+11:00' },
     { business: 'Diana Ceramic', name: 'Mud and Merlot: beginners wheel throwing', suburb: 'Brunswick', price: '$113', usual: '$134', photo: '12/I29Ug7hWezNH5C2mx55V.jpg', first: '2027-01-01T18:30+11:00', last: '2027-03-12T18:30+11:00' },
     { business: 'Diana Ceramic', name: 'Mud and Merlot: beginners wheel throwing', suburb: 'Burwood', price: '$113', usual: '$134', photo: '12/O31mIHASBxtSa0bqYh6Y.jpg', first: '2027-01-02T16:00+11:00', last: '2027-03-13T16:00+11:00' },
-    { business: 'House of Windsor Studios', name: 'Sculpt, Cast & Wear: two-day silver jewellery workshop', suburb: 'Windsor', price: '$396', usual: '$495', photo: '11/SFjrGIFGIEfnXpUGucLn.jpg' },
-    // One date for now, on sale 14 days ahead (4pm Sat 2 Jan). PLANAR's class is fortnightly, so add later dates one by one.
-    { business: 'PLANAR', name: 'Botanica 001: ikebana workshop', suburb: 'Docklands', price: '$95', usual: '$119', photo: '15/qNrMb2iGY7zG2W7_tOR7.jpg', first: '2027-01-16T15:30+11:00', last: '2027-01-16T15:30+11:00', opensHours: 335.5 }
+    { business: 'House of Windsor Studios', name: 'Sculpt, Cast & Wear: two-day silver jewellery workshop', suburb: 'Windsor', price: '$396', usual: '$495', photo: '11/SFjrGIFGIEfnXpUGucLn.jpg' }
   ];
   function melb(ms, o) {
     o.timeZone = 'Australia/Melbourne';
@@ -1887,7 +1885,7 @@ var SPOT_PLACES_LEFT = true;
   function keptSpots(live, now) {
     var WEEK = 7 * 864e5;
     return KEPT.map(function (k) {
-      var start = k.first ? Date.parse(k.first) : null, last = k.last ? Date.parse(k.last) : null, opens = (k.opensHours || KEPT_OPENS_HOURS) * 36e5;
+      var start = k.first ? Date.parse(k.first) : null, last = k.last ? Date.parse(k.last) : null, opens = KEPT_OPENS_HOURS * 36e5;
       var weekday = start ? keptDay(start).slice(0, 3) : null;
       if (live.some(function (s) { return s.business_name === k.business && (!weekday || String(s.day || '').slice(0, 3) === weekday); })) return null;
       while (start && start - opens <= now) start += WEEK;
