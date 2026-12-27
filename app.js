@@ -1894,73 +1894,60 @@ var SPOT_PLACES_LEFT = true;
     }).filter(Boolean).sort(function (a, b) { return a.at === b.at ? 0 : a.at - b.at; });
   }
 
-  // The hero cascade (Ro, 15 Dec 2026): the soonest session in front, with its details and a Book button that opens the
-  // spot's own page, and the next soonest behind it, each lower and further right. Tapping a card behind (or Enter on it)
-  // brings it to the front. No arrows or count. Hidden with no live spots.
-  // The hero chat's Polly Bar preview (Ro, 15 Dec 2026) links to a live Polly Bar session when one is up.
-  function chatLink(list) {
-    var a = document.querySelector('[data-chat-link]');
-    var s = list.filter(function (x) { return x.business_name === 'Polly Bar' && own(x.url); })[0];
-    if (a && s) { a.href = own(s.url); a.setAttribute('aria-label', 'Book the Cocktail Making Class at Polly Bar'); }
-  }
-
-  function heroSpots(list) {
-    chatLink(list);
-    var box = document.getElementById('heroSpots');
+  // The hero's sliding class cards (Ro, 27 Dec 2026, replacing the text chat): one card per class, live spots first, then
+  // the recurring classes between dates. A live card opens its own page; one that can't be booked yet says when booking
+  // opens and goes to the sign-up. It slides by itself until someone touches it, and never with reduced motion.
+  function heroClasses(list) {
+    var box = document.getElementById('heroClasses');
     if (!box) return;
-    var slides = list.slice(0, window.matchMedia('(max-width:820px)').matches ? 3 : 4).map(function (s) {
-      var href = own(s.url);
-      if (!href || !s.class_name) return null;
-      var c = el('article', 'hs-card');
-      var media = el('div', 'hs-card__media'), photo = s.photo_url && own(s.photo_url);
-      if (photo) { var img = el('img'); img.src = photo; img.alt = s.class_name; img.decoding = 'async'; media.appendChild(img); }
-      var p = amount(s.price), u = amount(s.usual_price);
-      if (p != null && u != null && u > p) media.appendChild(el('span', 'hs-card__save', 'Save $' + (Math.round((u - p) * 100) / 100)));
-      c.appendChild(media);
-      var b = el('div', 'hs-card__body');
-      b.appendChild(el('h3', 'hs-card__title', s.class_name));
-      b.appendChild(el('p', 'hs-card__meta', [[s.day, s.time].filter(Boolean).join(', '), [s.business_name, s.suburb].filter(Boolean).join(', ')].filter(Boolean).join(' · ')));
-      if (s.places_left > 0) b.appendChild(el('p', 'hs-card__left', s.places_left === 1 ? '1 place left' : s.places_left + ' places left'));
-      var foot = el('div', 'hs-card__foot'), price = el('p', 'hs-card__price');
+    var track = box.querySelector('.hero-classes__track'), nav = box.querySelector('.hero-classes__nav'), seen = {};
+    list.forEach(function (s) {
+      var href = own(s.url), key = s.business_name + '|' + s.class_name;
+      if (!href || !s.class_name || seen[key]) return;
+      seen[key] = true;
+      var li = el('li'), a = el('a', 'class-card'), media = el('span', 'class-card__media'), photo = s.photo_url && own(s.photo_url);
+      a.href = s.kept ? '#join' : href;
+      if (photo) { var img = el('img'); img.src = photo; img.alt = ''; img.decoding = 'async'; media.appendChild(img); }
+      a.appendChild(media);
+      var b = el('span', 'class-card__body');
+      b.appendChild(el('span', 'class-card__name', s.class_name));
+      b.appendChild(el('span', null, [s.business_name, s.suburb].filter(Boolean).join(', ')));
+      var when = [s.day, s.time].filter(Boolean).join(', ');
+      if (when) b.appendChild(el('span', null, when));
+      b.appendChild(el('span', null, s.kept ? s.opens : s.places_left > 0 ? (s.places_left === 1 ? '1 place left' : s.places_left + ' places left') + ', book now' : 'Book now'));
       if (s.price) {
+        var price = el('span', 'class-card__price');
         price.appendChild(el('b', null, s.price));
-        price.appendChild(document.createTextNode(' per person'));
-        if (discounted(s)) { price.appendChild(el('br')); price.appendChild(document.createTextNode('usually ')); price.appendChild(el('s', null, s.usual_price)); }
+        if (discounted(s)) {
+          price.appendChild(document.createTextNode('usually '));
+          price.appendChild(el('s', null, s.usual_price));
+          price.appendChild(el('em', null, 'Save $' + Math.round((amount(s.usual_price) - amount(s.price)) * 100) / 100));
+        }
+        b.appendChild(price);
       }
-      var book = el('a', 'btn--primary', 'Book');
-      book.href = href; book.setAttribute('aria-label', 'Book ' + s.class_name);
-      foot.appendChild(price); foot.appendChild(book);
-      b.appendChild(foot);
-      c.appendChild(b);
-      return c;
-    }).filter(Boolean);
-    if (!slides.length) return;
-    var order = slides.slice();
-    function layout() {
-      order.forEach(function (c, i) {
-        var front = i === 0, link = c.querySelector('a');
-        c.style.setProperty('--i', i);
-        c.style.zIndex = String(order.length - i);
-        c.classList.toggle('is-back', !front);
-        if (front) { c.removeAttribute('role'); c.removeAttribute('tabindex'); c.removeAttribute('aria-label'); }
-        else { c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', 'Show ' + c.querySelector('.hs-card__title').textContent); }
-        if (link) link.tabIndex = front ? 0 : -1;
-      });
-    }
-    function bring(c) {
-      var i = order.indexOf(c);
-      if (i <= 0) return;
-      order.splice(i, 1); order.unshift(c); layout();
-      var link = c.querySelector('a'); if (link) link.focus({ preventScroll: true });
-    }
-    slides.forEach(function (c) {
-      box.appendChild(c);
-      c.addEventListener('click', function (e) { if (c.classList.contains('is-back') && !e.target.closest('a')) { e.preventDefault(); bring(c); } });
-      c.addEventListener('keydown', function (e) { if (c.classList.contains('is-back') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); bring(c); } });
+      a.appendChild(b); li.appendChild(a); track.appendChild(li);
     });
-    box.style.setProperty('--n', slides.length);
-    layout();
-    box.hidden = false;
+    if (!track.children.length) return;
+    box.querySelector('.hero-classes__head').hidden = false;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)'), touched = false, over = false, inView = true;
+    function room() { return track.scrollWidth - track.clientWidth; }
+    function fit() { nav.hidden = room() < 4; }
+    function slide(dir) {
+      var step = track.children[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0), x = track.scrollLeft;
+      var to = dir > 0 ? (x >= room() - 4 ? 0 : x + step) : (x <= 4 ? room() : x - step);
+      track.scrollTo({ left: to, behavior: still.matches ? 'auto' : 'smooth' });
+    }
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-slide]');
+      if (b) { touched = true; slide(+b.getAttribute('data-slide')); }
+    });
+    ['pointerdown', 'wheel', 'focusin'].forEach(function (t) { track.addEventListener(t, function () { touched = true; }, { passive: true }); });
+    box.addEventListener('mouseenter', function () { over = true; });
+    box.addEventListener('mouseleave', function () { over = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; }, { threshold: 0.5 }).observe(track);
+    window.addEventListener('resize', fit);
+    fit();
+    setInterval(function () { if (!touched && !over && inView && !still.matches && !document.hidden && room() >= 4) slide(1); }, 4000);
   }
 
   function show(data) {
@@ -1989,7 +1976,7 @@ var SPOT_PLACES_LEFT = true;
     if (all && list && total > cards.length) { all.href = list; all.hidden = false; }
     section.hidden = false;
     var soon = document.getElementById('railSoonSection'); if (soon) soon.hidden = true;
-    heroSpots(live);
+    heroClasses(live.concat(kept));
   }
 
   // No answer in 5 seconds, or a failed fetch: the recurring discounts still show.
