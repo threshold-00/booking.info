@@ -181,7 +181,7 @@
     .fb-card{padding:var(--s-5)}
   }
 
-  /* The example week plays by itself (Ro, 27 Dec 2026: "make this entire thing like have motion"): empty places show
+  /* The example day plays by itself (Ro, 27 Dec 2026: "make this entire thing like have motion"): empty places show
      as outlines, RealDays fills them, the extra money lands, then the week's total. Three examples in turn. */
   .fb-play{display:grid;gap:var(--s-4)}
   .fb-play .rd-cal{transition:opacity .35s ease,transform .35s ease}
@@ -190,6 +190,11 @@
   .rd-cal--hero .rd-cal__dots i.o{background:transparent;box-shadow:inset 0 0 0 1px var(--line-ui-dark)}
   .rd-cal--hero .rd-cal__dots i.pop{animation:fb-pop .5s cubic-bezier(.2,1.4,.4,1)}
   .rd-cal--hero .rd-cal__dots--6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .rd-cal__grid--one{grid-template-columns:minmax(0,1fr)}
+  .rd-cal--hero .rd-cal__grid--one .rd-cal__c{min-height:0}
+  .rd-cal--hero .rd-cal__grid--one .rd-cal__dots{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--s-2)}
+  .rd-cal--hero .rd-cal__grid--one .rd-cal__dots--6{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .rd-cal__grid--one .rd-cal__earn{display:none}
   .rd-cal--hero .rd-cal__c{transition:border-color .3s ease}
   .rd-cal--dark.rd-cal--hero .rd-cal__c.is-now{border-color:var(--paper)}
   .rd-cal--hero .rd-cal__tag{min-height:1.25em}
@@ -281,26 +286,24 @@
         <div class="fb-hero__cal">
           <!-- Written in its finished state, so it reads without JavaScript. The script under this section plays it
                and swaps in the other two examples. Money is places x the price at 15% off, the sign-up form's default. -->
-          <p class="sr-only">For example, a sea kayak tour with 8 places at $120 has 3 empty places this week. RealDays fills them at 15% off, and the business earns an extra $306 from spots that would have sat empty.</p>
+          <p class="sr-only">For example, a sea kayak tour with 8 places at $120 has 2 empty places on Saturday morning. RealDays fills them at 15% off, and the business earns an extra $204 from spots that would have sat empty.</p>
           <div class="fb-play" id="fbPlay">
-            <div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><p class="rd-cal__title"><b>Little Swell Kayaks</b><span>Sea kayak tour, 8 places, $120</span></p><div class="rd-cal__grid">
-              <div class="rd-cal__c is-filled"><span class="rd-cal__d">Fri 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span><span class="rd-cal__earn">+$204</span></div>
-              <div class="rd-cal__c"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span><span class="rd-cal__earn"></span></div>
-              <div class="rd-cal__c is-filled"><span class="rd-cal__d">Sun 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span><span class="rd-cal__earn">+$102</span></div>
-            </div><div class="rd-cal__sum"><span>This week, from spots that would have sat empty</span><b>+$306</b></div></div>
+            <div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><p class="rd-cal__title"><b>Little Swell Kayaks</b><span>Sea kayak tour, 8 places, $120</span></p><div class="rd-cal__grid rd-cal__grid--one">
+              <div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span><span class="rd-cal__earn">+$204</span></div>
+            </div><div class="rd-cal__sum"><span>From spots that would have sat empty</span><b>+$204</b></div></div>
           </div>
         </div>
       </div>
     </section>
     <script>
-    /* The hero's example week (Ro, 27 Dec 2026). Each slot is [time, empty places RealDays fills], never more than 2,
+    /* The hero's examples (Ro, 27 Dec 2026), one day each (Ro, 31 Dec 2026). Each slot is [time, empty places RealDays fills], never more than 2,
        because a RealDays spot is at most 2 places. Earnings use 15% off, the sign-up form's default. */
     (function () {
       var box = document.getElementById('fbPlay'); if (!box) return;
       var WEEKS = [
-        { name: 'Little Swell Kayaks', what: 'Sea kayak tour', places: 8, price: 120, slots: [['Fri 9am', 2], ['Sat 9am', 0], ['Sun 9am', 1]] },
-        { name: 'Flower making workshop', what: 'Small group', places: 8, price: 100, slots: [['Wed 6pm', 1], ['Sat 10am', 2], ['Sun 2pm', 0]] },
-        { name: 'Dolphin tour', what: 'Morning on the bay', places: 12, price: 80, slots: [['Fri 8am', 2], ['Sat 8am', 1], ['Sun 8am', 2]] }
+        { name: 'Little Swell Kayaks', what: 'Sea kayak tour', places: 8, price: 120, slots: [['Sat 9am', 2]] },
+        { name: 'Flower making workshop', what: 'Small group', places: 8, price: 100, slots: [['Sat 10am', 2]] },
+        { name: 'Dolphin tour', what: 'Morning on the bay', places: 12, price: 80, slots: [['Sun 8am', 2]] }
       ];
       var cal = box.querySelector('.rd-cal'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var now = 0, paused = still, seen = !('IntersectionObserver' in window), run = 0;
@@ -313,7 +316,7 @@
         var parts = { cards: [], total: 0 };
         cal.textContent = '';
         var title = el('p', 'rd-cal__title'); title.append(el('b', '', w.name), el('span', '', w.what + ', ' + w.places + ' places, $' + w.price));
-        var grid = el('div', 'rd-cal__grid');
+        var grid = el('div', 'rd-cal__grid' + (w.slots.length === 1 ? ' rd-cal__grid--one' : ''));
         w.slots.forEach(function (s) {
           var n = s[1], c = el('div', 'rd-cal__c' + (n ? ' is-filled' : '')), dots = el('span', 'rd-cal__dots' + (w.places > 8 ? ' rd-cal__dots--6' : '')), open = [];
           for (var i = 0; i < w.places; i++) {
@@ -329,7 +332,7 @@
           if (n) parts.cards.push({ el: c, open: open, tag: tag, money: money, n: n });
         });
         var sum = el('div', 'rd-cal__sum'); parts.sum = el('b', done ? '' : 'is-off', '+$' + parts.total);
-        sum.append(el('span', '', 'This week, from spots that would have sat empty'), parts.sum);
+        sum.append(el('span', '', 'From spots that would have sat empty'), parts.sum);
         cal.append(title, grid, sum);
         dotsNav.forEach(function (b, i) { b.setAttribute('aria-current', String(i === now)); });
         return parts;
