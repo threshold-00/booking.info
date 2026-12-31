@@ -2076,6 +2076,9 @@ var SPOT_PLACES_LEFT = true;
     }
     if (first) { say(''); first.focus(); return; }
     var body = { business_name: v.business_name, name: v.name, email: v.email, company_url: v.company_url, spots: true, plan: 'lite', source: source };
+    // The short form on /for-business/ (Ro, 31 Dec 2026) asks only for the website, the booking link and an email: the
+    // booking service's quick sign-up names the business from its website, to fix on the next screen.
+    if (!form.querySelector('[data-field="business_name"]')) { body.quick = true; delete body.business_name; delete body.name; }
     if (v.website) body.website = v.website;
     // An optional calendar link (Ro, 13 Dec 2026): read for classes instead of the website.
     if (v.calendar) body.calendar = v.calendar;

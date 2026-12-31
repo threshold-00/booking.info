@@ -6,8 +6,8 @@
 <!-- For businesses (Ro, 6 Dec 2026: "add in a for business page with the basic detail needed for business,
      highlighting benefits for them. they can sign up here"). The sign-up form is the homepage's
      business form, wired by app.js (form[data-spots-signup]). -->
-<title>Fill the empty spots in your classes or experiences | RealDays for businesses</title>
-<meta name="description" content="Set one rule: if a class or experience still has empty spots 48 or 24 hours before it starts, RealDays lists them at the discount you choose and sends them to people in Melbourne. If nothing sells, you pay nothing." />
+<title>No customers, you don't pay | RealDays for businesses</title>
+<meta name="description" content="RealDays lists the empty spots in your classes or experiences at the discount you choose and sends them to people in Melbourne. No customers, you don't pay. Paste your website to start." />
 <link rel="stylesheet" href="../styles.css?v=2625b529" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="canonical" href="https://getrealdays.com/for-business/" />
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RealDays" />
 <meta property="og:url" content="https://getrealdays.com/for-business/" />
-<meta property="og:title" content="Fill the empty spots in your classes or experiences | RealDays for businesses" />
-<meta property="og:description" content="Set one rule: if a class or experience still has empty spots 48 or 24 hours before it starts, RealDays lists them at the discount you choose and sends them to people in Melbourne. If nothing sells, you pay nothing." />
+<meta property="og:title" content="No customers, you don't pay | RealDays for businesses" />
+<meta property="og:description" content="RealDays lists the empty spots in your classes or experiences at the discount you choose and sends them to people in Melbourne. No customers, you don't pay. Paste your website to start." />
 <meta property="og:image" content="https://getrealdays.com/assets/og-business.png?v=1" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Fill the empty spots in your classes or experiences | RealDays for businesses" />
-<meta name="twitter:description" content="Set one rule: if a class or experience still has empty spots 48 or 24 hours before it starts, RealDays lists them at the discount you choose and sends them to people in Melbourne. If nothing sells, you pay nothing." />
+<meta name="twitter:title" content="No customers, you don't pay | RealDays for businesses" />
+<meta name="twitter:description" content="RealDays lists the empty spots in your classes or experiences at the discount you choose and sends them to people in Melbourne. No customers, you don't pay. Paste your website to start." />
 <meta name="twitter:image" content="https://getrealdays.com/assets/og-business.png?v=1" />
 <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
       "@type": "WebPage",
       "name": "RealDays for businesses",
       "url": "https://getrealdays.com/for-business/",
-      "dateModified": "2026-12-27"
+      "dateModified": "2026-12-31"
     }
   ]
 }
@@ -237,6 +237,21 @@
     .fb-steps__art{height:180px}
     .fb-steps__art svg{width:112px;height:112px}
   }
+  /* The offer (Ro, 31 Dec 2026): the hero's lead line and button, the named promise, a short sign-up. */
+  .fb-hero .lede{margin:0 0 var(--s-6)}
+  .fb-hero__go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5);margin:0}
+  .fb-hero__go .btn{height:48px;min-height:48px;padding-inline:var(--s-6);justify-content:center}
+  .fb-hero__go span{font-size:var(--t-small);line-height:var(--lh-small);color:var(--paper-2)}
+  .fb-promise h2{margin-bottom:var(--s-6);max-width:none}
+  .fb-promise__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);margin:0;padding:0;list-style:none}
+  .fb-promise__list li{padding:var(--s-6);border:var(--bw) solid var(--line);border-radius:var(--r-card)}
+  .fb-promise__list h3{margin:0 0 var(--s-2);font-size:var(--t-title);line-height:var(--lh-title);letter-spacing:var(--ls-heading);font-weight:600}
+  .fb-promise__list p{margin:0;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
+  .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-5) 0 0;padding:0;list-style:none}
+  .fb-ticks li{position:relative;padding-left:28px;font-size:var(--t-body);line-height:var(--lh-body);font-weight:600}
+  .fb-ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+  .fb-note--soon{text-align:center}
+  @media (max-width:820px){.fb-promise__list{grid-template-columns:minmax(0,1fr);gap:var(--s-3)}.fb-promise__list li{padding:var(--s-5)}}
   @media (prefers-reduced-motion:reduce){.fb-play .rd-cal,.fb-play .rd-cal *{transition:none;animation:none}}
 </style>
 </head>
@@ -251,7 +266,7 @@
         <a href="#signup" class="navlink">Sign up</a>
       </nav>
     </div>
-    <div class="fb-ticker" role="note"><p>Completely free for businesses while we grow</p></div>
+    <div class="fb-ticker" role="note"><p>Free while we grow. No sign-up fee, no listing fee, no lock-in.</p></div>
   </header>
 
   <main id="main">
@@ -259,8 +274,10 @@
             <div class="container fb-hero__grid">
         <div class="fb-hero__copy on-dark">
           <p class="label eyebrow">For businesses</p>
-          <h1 id="fbTitle">Fill the empty spots in your classes or experiences.</h1>
-          
+          <h1 id="fbTitle">No customers? You don't pay.</h1>
+          <p class="lede">We list the empty spots in your classes or experiences and send them to people in Melbourne. Paste your website. We do the rest.</p>
+          <p class="fb-hero__go"><a class="btn btn--on-dark" href="#signup">List my empty spots</a><span>2 minutes. No bank details. No lock-in.</span></p>
+
         </div>
 
         <div class="fb-hero__cal">
@@ -420,6 +437,21 @@
     })();
     </script>
 
+    <!-- The named offer (Ro, 31 Dec 2026: lead with "if they get no customers, they don't pay"; a guarantee and a clear
+         name for the offer). Every line is already in the business terms (5.1, 5.3, 2.7, no lock-in), so it promises
+         nothing new, and never that a spot will be booked. -->
+    <section class="fb-section fb-promise" id="promise" aria-labelledby="promiseTitle">
+      <div class="container">
+        <p class="label eyebrow">Our promise</p>
+        <h2 id="promiseTitle">No Customers, No Cost.</h2>
+        <ul class="fb-promise__list">
+          <li><h3>Nothing to pay unless someone books</h3><p>No sign-up fee, no listing fee, no monthly fee. If a spot doesn't sell, it costs you nothing.</p></li>
+          <li><h3>You stay in charge</h3><p>You choose the discount, confirm each booking and can pause any time.</p></li>
+          <li><h3>No lock-in</h3><p>Leave whenever you like. One email and you're off.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="fb-section fb-signup" aria-label="Sign up">
       <div class="container">
         <!-- form[data-spots-signup] (app.js) posts to the booking service's POST /auth/signup (spots: true,
@@ -428,8 +460,12 @@
         <form class="fb-card" id="signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate>
           <div class="fb-card__side">
             <h2>Get set up in a couple of minutes</h2>
-            <p>Paste your website link and we fill in your details from it. If your class times aren't on your website, add your calendar link.</p>
-            <p>We email you each booking request, and you confirm it if the spot is still free, so you never double-book.</p>
+            <p>Paste your website and we fill in your details from it. Add your booking page or calendar link and we read your class times and empty places too.</p>
+            <ul class="fb-ticks">
+              <li>No bank details until someone books</li>
+              <li>You confirm each booking, so you never double-book</li>
+              <li>Free while we grow</li>
+            </ul>
             <p class="fb-stripe"><span>Payments by</span><a href="https://stripe.com/au" target="_blank" rel="noopener"><img src="../assets/img/business/stripe-wordmark.svg" alt="Stripe" width="48" height="20"></a></p>
           </div>
           <div class="fb-card__main">
@@ -437,15 +473,13 @@
           
           <div class="fb-fields">
             <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
-            <label><span class="label">Booking calendar link (optional)</span><input type="text" data-field="calendar" inputmode="url" maxlength="500" placeholder="If your times aren't on your site" /><small class="fb-hint">Your booking page, or a Google, Outlook or Apple calendar link. We read your classes from it.</small><small class="biz-signup__err" data-err="calendar"></small></label>
-            <label><span class="label">Business name</span><input type="text" data-field="business_name" maxlength="80" autocomplete="organization" required /><small class="biz-signup__err" data-err="business_name"></small></label>
-            <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
+            <label><span class="label">Where people book your classes (optional)</span><input type="text" data-field="calendar" inputmode="url" maxlength="500" placeholder="Booking page or calendar link" /><small class="fb-hint">Your booking page, or a Google, Outlook or Apple calendar link. We read your class times and empty places from it.</small><small class="biz-signup__err" data-err="calendar"></small></label>
             <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
           </div>
           <fieldset class="auto-list" aria-label="When spots go up, and at what price">
             
             <div class="auto-list__row">
-              <label><span class="auto-list__sub">When</span><select data-field="auto_hours"><option value="48" selected>48 hours before</option><option value="24">24 hours before</option><option value="off">Off, I'll post spots myself</option></select></label>
+              <label><span class="auto-list__sub">Spots go up</span><select data-field="auto_hours"><option value="48" selected>48 hours before</option><option value="24">24 hours before</option><option value="off">Off, I'll post spots myself</option></select></label>
               <label><span class="auto-list__sub">Last-minute price</span><select data-field="auto_off"><option value="10">10% off</option><option value="15" selected>15% off</option><option value="20">20% off</option><option value="25">25% off</option></select></label>
             </div>
             
@@ -453,7 +487,8 @@
           <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
           <input type="hidden" name="spots" value="1" />
           <input type="hidden" name="lite" value="1" />
-          <button type="submit" class="btn--primary">Sign up</button>
+          <button type="submit" class="btn--primary">List my empty spots</button>
+          <p class="fb-note fb-note--soon">The sooner we have your calendar, the sooner this week's empty spots can go up.</p>
           <p class="fb-note">By signing up you agree to the <a href="/for-business/terms/">business terms</a>. Already signed up? <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a>.</p>
           <p class="form-status" role="status" aria-live="polite"></p>
           </div>
@@ -467,7 +502,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>What does it cost?</summary>
-            <p>Nothing while we grow, and nothing at all if a spot doesn't sell. A booking made through RealDays carries only Stripe's card fee. We'll give at least a month's notice before any change, and we intend to stay cheaper than the other experience marketplaces. <a href="/for-business/terms/">Business terms</a></p>
+            <p>No customers, no cost. RealDays is free while we grow: no sign-up, listing or monthly fee, and nothing at all if a spot doesn't sell. A booking made through RealDays carries only Stripe's card fee. We'll give at least a month's notice before any change, and we intend to stay cheaper than the other experience marketplaces. <a href="/for-business/terms/">Business terms</a></p>
           </details>
           <details class="faq-item">
             <summary>Is my business a fit?</summary>
@@ -519,8 +554,8 @@
     <!-- The closing call to sign up, the home page's footer business box (Ro, 6 Dec 2026: "make it like the one on the
          homepage"). A button up to the sign-up form, not a second form: app.js wires one form[data-spots-signup] a page. -->
     <div class="container footer-spots on-dark fb-cta">
-      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">Fill your empty spots.</h2><p>Paste your website and we do the rest. Free while we grow, and no bank details until someone books.</p></div>
-      <div class="fb-cta__go"><a class="btn" href="#signup">Sign up</a></div>
+      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">No customers? You don't pay.</h2><p>Paste your website and we do the rest. Free while we grow, and no bank details until someone books.</p></div>
+      <div class="fb-cta__go"><a class="btn" href="#signup">List my empty spots</a></div>
     </div>
     <div class="container label">
     <span>&copy; 2026 RealDays</span>
@@ -535,6 +570,6 @@
   </div>
   </footer>
 </div>
-<script src="../app.js?v=a57c8df6"></script>
+<script src="../app.js?v=6edc30fe"></script>
 </body>
 </html>
