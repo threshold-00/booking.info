@@ -2092,7 +2092,7 @@ var SPOT_PLACES_LEFT = true;
     [].forEach.call(fields, function (el) {
       if (el.required && !el.checkValidity()) {
         var err = form.querySelector('[data-err="' + el.getAttribute('data-field') + '"]');
-        if (err) err.textContent = el.validity.typeMismatch ? 'Check this and try again.' : el.tagName === 'SELECT' ? 'Choose one to sign up.' : 'Add this to sign up.';
+        if (err) err.textContent = el.validity.typeMismatch ? 'Check this and try again.' : el.type === 'checkbox' ? 'Tick this to sign up.' : el.tagName === 'SELECT' ? 'Choose one to sign up.' : 'Add this to sign up.';
         first = first || el;
       }
     });
@@ -2112,6 +2112,9 @@ var SPOT_PLACES_LEFT = true;
     // booking service's quick sign-up names the business from its website, to fix on the next screen.
     // Pressing the button agrees to the business terms, as the line beside it says, so no later screen asks.
     if (!form.querySelector('[data-field="business_name"]')) { body.quick = true; body.agree = true; delete body.business_name; delete body.name; }
+    // The terms tick above the button (1 Jan 2027): required, so a sign-up that gets here has agreed.
+    var tickBox = form.querySelector('[data-field="agree"]');
+    if (tickBox) body.agree = tickBox.checked === true;
     if (v.website) body.website = v.website;
     // An optional calendar link (Ro, 13 Dec 2026): read for classes instead of the website.
     if (v.calendar) body.calendar = v.calendar;

@@ -478,8 +478,10 @@
         <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
         <input type="hidden" name="spots" value="1" />
         <input type="hidden" name="lite" value="1" />
+        <label style="display:flex;gap:var(--s-3);align-items:flex-start;margin:var(--s-4) 0 0;font-size:var(--t-small);line-height:var(--lh-small);text-align:left;cursor:pointer;color:rgba(243,242,238,.86)"><input type="checkbox" data-field="agree" required style="flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--paper)" /><span>I agree to the <a href="/for-business/terms/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">business terms</a>, to my empty spots being listed from 20% off down to 60% off, and to a public RealDays page for my business.</span></label>
+        <small class="biz-signup__err" data-err="agree" style="display:block"></small>
         <div class="footer-biz__foot">
-          <p>We set everything up from your website. By signing up you agree to the <a href="/for-business/terms/">business terms</a>, to your empty spots being listed from 20% off down to 60% off, and to a public RealDays page for your business. <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a></p>
+          <p>We set everything up from your website. <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a></p>
           <button type="submit" class="btn">Sign up</button>
         </div>
         <p class="form-status" role="status" aria-live="polite"></p>
@@ -498,7 +500,7 @@
   </div>
   </footer>
 </div>
-<script src="app.js?v=a4a71ec5"></script>
+<script src="app.js?v=6be57098"></script>
 <!-- Get last-minute deals, bottom right (Ro, 15 Dec 2026): shows while the hero sign-up is off screen and scrolls back to it. -->
 <a href="#join" class="btn btn--primary float-cta" data-float-cta><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m15 9-6 6M9 9h.01M15 15h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Get last-minute deals</a>
 <script>
