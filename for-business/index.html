@@ -7,7 +7,7 @@
      highlighting benefits for them. they can sign up here"). The sign-up form is the homepage's
      business form, wired by app.js (form[data-spots-signup]). -->
 <title>Fill the empty spots in your classes or experiences | RealDays for businesses</title>
-<meta name="description" content="Set one rule: if a class or experience still has empty spots 48 or 24 hours before it starts, RealDays lists them at the discount you choose and sends them to people in Melbourne. If nothing sells, you pay nothing." />
+<meta name="description" content="RealDays lists the empty spots in your classes or experiences at a lower price, in the last 24 hours before they start, and sends them to people in Melbourne. No customers, you don't pay. Paste your website to start." />
 <link rel="stylesheet" href="../styles.css?v=2625b529" />
 <link rel="preconnect" href="https://api.getrealdays.com" crossorigin />
 <link rel="canonical" href="https://getrealdays.com/for-business/" />
@@ -16,13 +16,13 @@
 <meta property="og:site_name" content="RealDays" />
 <meta property="og:url" content="https://getrealdays.com/for-business/" />
 <meta property="og:title" content="Fill the empty spots in your classes or experiences | RealDays for businesses" />
-<meta property="og:description" content="Set one rule: if a class or experience still has empty spots 48 or 24 hours before it starts, RealDays lists them at the discount you choose and sends them to people in Melbourne. If nothing sells, you pay nothing." />
+<meta property="og:description" content="RealDays lists the empty spots in your classes or experiences at a lower price, in the last 24 hours before they start, and sends them to people in Melbourne. No customers, you don't pay. Paste your website to start." />
 <meta property="og:image" content="https://getrealdays.com/assets/og-business.png?v=1" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Fill the empty spots in your classes or experiences | RealDays for businesses" />
-<meta name="twitter:description" content="Set one rule: if a class or experience still has empty spots 48 or 24 hours before it starts, RealDays lists them at the discount you choose and sends them to people in Melbourne. If nothing sells, you pay nothing." />
+<meta name="twitter:description" content="RealDays lists the empty spots in your classes or experiences at a lower price, in the last 24 hours before they start, and sends them to people in Melbourne. No customers, you don't pay. Paste your website to start." />
 <meta name="twitter:image" content="https://getrealdays.com/assets/og-business.png?v=1" />
 <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
       "@type": "WebPage",
       "name": "RealDays for businesses",
       "url": "https://getrealdays.com/for-business/",
-      "dateModified": "2026-12-27"
+      "dateModified": "2026-12-31"
     }
   ]
 }
@@ -181,7 +181,7 @@
     .fb-card{padding:var(--s-5)}
   }
 
-  /* The example week plays by itself (Ro, 27 Dec 2026: "make this entire thing like have motion"): empty places show
+  /* The example day plays by itself (Ro, 27 Dec 2026: "make this entire thing like have motion"): empty places show
      as outlines, RealDays fills them, the extra money lands, then the week's total. Three examples in turn. */
   .fb-play{display:grid;gap:var(--s-4)}
   .fb-play .rd-cal{transition:opacity .35s ease,transform .35s ease}
@@ -190,6 +190,11 @@
   .rd-cal--hero .rd-cal__dots i.o{background:transparent;box-shadow:inset 0 0 0 1px var(--line-ui-dark)}
   .rd-cal--hero .rd-cal__dots i.pop{animation:fb-pop .5s cubic-bezier(.2,1.4,.4,1)}
   .rd-cal--hero .rd-cal__dots--6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .rd-cal__grid--one{grid-template-columns:minmax(0,1fr)}
+  .rd-cal--hero .rd-cal__grid--one .rd-cal__c{min-height:0}
+  .rd-cal--hero .rd-cal__grid--one .rd-cal__dots{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--s-2)}
+  .rd-cal--hero .rd-cal__grid--one .rd-cal__dots--6{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .rd-cal__grid--one .rd-cal__earn{display:none}
   .rd-cal--hero .rd-cal__c{transition:border-color .3s ease}
   .rd-cal--dark.rd-cal--hero .rd-cal__c.is-now{border-color:var(--paper)}
   .rd-cal--hero .rd-cal__tag{min-height:1.25em}
@@ -237,6 +242,21 @@
     .fb-steps__art{height:180px}
     .fb-steps__art svg{width:112px;height:112px}
   }
+  /* The offer (Ro, 31 Dec 2026): the hero's lead line and button, the named promise, a short sign-up. */
+  .fb-hero .lede{margin:0 0 var(--s-6)}
+  .fb-hero__go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5);margin:0}
+  .fb-hero__go .btn{height:48px;min-height:48px;padding-inline:var(--s-6);justify-content:center}
+  .fb-hero__go span{font-size:var(--t-small);line-height:var(--lh-small);color:var(--paper-2)}
+  .fb-promise h2{margin-bottom:var(--s-6);max-width:none}
+  .fb-promise__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);margin:0;padding:0;list-style:none}
+  .fb-promise__list li{padding:var(--s-6);border:var(--bw) solid var(--line);border-radius:var(--r-card)}
+  .fb-promise__list h3{margin:0 0 var(--s-2);font-size:var(--t-title);line-height:var(--lh-title);letter-spacing:var(--ls-heading);font-weight:600}
+  .fb-promise__list p{margin:0;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
+  .fb-ticks{display:grid;gap:var(--s-2);margin:var(--s-5) 0 0;padding:0;list-style:none}
+  .fb-ticks li{position:relative;padding-left:28px;font-size:var(--t-body);line-height:var(--lh-body);font-weight:600}
+  .fb-ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+  .fb-note--soon{text-align:center}
+  @media (max-width:820px){.fb-promise__list{grid-template-columns:minmax(0,1fr);gap:var(--s-3)}.fb-promise__list li{padding:var(--s-5)}}
   @media (prefers-reduced-motion:reduce){.fb-play .rd-cal,.fb-play .rd-cal *{transition:none;animation:none}}
 </style>
 </head>
@@ -265,32 +285,30 @@
 
         <div class="fb-hero__cal">
           <!-- Written in its finished state, so it reads without JavaScript. The script under this section plays it
-               and swaps in the other two examples. Money is places x the price at 15% off, the sign-up form's default. -->
-          <p class="sr-only">For example, a sea kayak tour with 8 places at $120 has 3 empty places this week. RealDays fills them at 15% off, and the business earns an extra $306 from spots that would have sat empty.</p>
+               and swaps in the other two examples. Money is places x the price at 40% off, the middle of the 20% to 60% a place can sell at (Ro, 1 Jan 2027). -->
+          <p class="sr-only">For example, a sea kayak tour with 8 places at $120 has 2 empty places on Saturday morning. RealDays fills them at 40% off, and the business earns an extra $144 from spots that would have sat empty.</p>
           <div class="fb-play" id="fbPlay">
-            <div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><p class="rd-cal__title"><b>Little Swell Kayaks</b><span>Sea kayak tour, 8 places, $120</span></p><div class="rd-cal__grid">
-              <div class="rd-cal__c is-filled"><span class="rd-cal__d">Fri 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span><span class="rd-cal__earn">+$204</span></div>
-              <div class="rd-cal__c"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-cal__tag">Full</span><span class="rd-cal__earn"></span></div>
-              <div class="rd-cal__c is-filled"><span class="rd-cal__d">Sun 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i></span><span class="rd-cal__tag">1 filled by RealDays</span><span class="rd-cal__earn">+$102</span></div>
-            </div><div class="rd-cal__sum"><span>This week, from spots that would have sat empty</span><b>+$306</b></div></div>
+            <div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><p class="rd-cal__title"><b>Little Swell Kayaks</b><span>Sea kayak tour, 8 places, $120</span></p><div class="rd-cal__grid rd-cal__grid--one">
+              <div class="rd-cal__c is-filled"><span class="rd-cal__d">Sat 9am</span><span class="rd-cal__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></span><span class="rd-cal__tag">2 filled by RealDays</span><span class="rd-cal__earn">+$144</span></div>
+            </div><div class="rd-cal__sum"><span>From spots that would have sat empty</span><b>+$144</b></div></div>
           </div>
         </div>
       </div>
     </section>
     <script>
-    /* The hero's example week (Ro, 27 Dec 2026). Each slot is [time, empty places RealDays fills], never more than 2,
-       because a RealDays spot is at most 2 places. Earnings use 15% off, the sign-up form's default. */
+    /* The hero's examples (Ro, 27 Dec 2026), one day each (Ro, 31 Dec 2026). Each slot is [time, empty places RealDays fills], never more than 2,
+       because a RealDays spot is at most 2 places. Earnings use 40% off, the middle of the 20% to 60% a place can sell at. */
     (function () {
       var box = document.getElementById('fbPlay'); if (!box) return;
       var WEEKS = [
-        { name: 'Little Swell Kayaks', what: 'Sea kayak tour', places: 8, price: 120, slots: [['Fri 9am', 2], ['Sat 9am', 0], ['Sun 9am', 1]] },
-        { name: 'Flower making workshop', what: 'Small group', places: 8, price: 100, slots: [['Wed 6pm', 1], ['Sat 10am', 2], ['Sun 2pm', 0]] },
-        { name: 'Dolphin tour', what: 'Morning on the bay', places: 12, price: 80, slots: [['Fri 8am', 2], ['Sat 8am', 1], ['Sun 8am', 2]] }
+        { name: 'Little Swell Kayaks', what: 'Sea kayak tour', places: 8, price: 120, slots: [['Sat 9am', 2]] },
+        { name: 'Flower making workshop', what: 'Small group', places: 8, price: 100, slots: [['Sat 10am', 2]] },
+        { name: 'Dolphin tour', what: 'Morning on the bay', places: 12, price: 80, slots: [['Sun 8am', 2]] }
       ];
       var cal = box.querySelector('.rd-cal'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var now = 0, paused = still, seen = !('IntersectionObserver' in window), run = 0;
       function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-      function earn(w, n) { return Math.round(n * w.price * 0.85); }
+      function earn(w, n) { return Math.round(n * w.price * 0.6); }
       function plural(n) { return n + (n === 1 ? ' empty place' : ' empty places'); }
 
       /* Draws one week, either finished or with its places still empty. */
@@ -298,7 +316,7 @@
         var parts = { cards: [], total: 0 };
         cal.textContent = '';
         var title = el('p', 'rd-cal__title'); title.append(el('b', '', w.name), el('span', '', w.what + ', ' + w.places + ' places, $' + w.price));
-        var grid = el('div', 'rd-cal__grid');
+        var grid = el('div', 'rd-cal__grid' + (w.slots.length === 1 ? ' rd-cal__grid--one' : ''));
         w.slots.forEach(function (s) {
           var n = s[1], c = el('div', 'rd-cal__c' + (n ? ' is-filled' : '')), dots = el('span', 'rd-cal__dots' + (w.places > 8 ? ' rd-cal__dots--6' : '')), open = [];
           for (var i = 0; i < w.places; i++) {
@@ -314,7 +332,7 @@
           if (n) parts.cards.push({ el: c, open: open, tag: tag, money: money, n: n });
         });
         var sum = el('div', 'rd-cal__sum'); parts.sum = el('b', done ? '' : 'is-off', '+$' + parts.total);
-        sum.append(el('span', '', 'This week, from spots that would have sat empty'), parts.sum);
+        sum.append(el('span', '', 'From spots that would have sat empty'), parts.sum);
         cal.append(title, grid, sum);
         dotsNav.forEach(function (b, i) { b.setAttribute('aria-current', String(i === now)); });
         return parts;
@@ -394,8 +412,8 @@
         </div>
         <ol class="fb-steps" id="howSteps" tabindex="0" aria-label="Steps">
           <li><div class="fb-steps__art" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="16" y="20" width="64" height="60" rx="8"/><path d="M16 38h64M34 12v14M62 12v14"/><rect class="f" x="27" y="47" width="10" height="10" rx="2.5"/><rect class="f" x="43" y="47" width="10" height="10" rx="2.5"/><rect class="f" x="59" y="47" width="10" height="10" rx="2.5"/><rect class="f" x="27" y="62" width="10" height="10" rx="2.5"/><rect class="f" x="43" y="62" width="10" height="10" rx="2.5"/><rect x="60" y="63" width="8" height="8" rx="2"/></svg></div><h3>We read your booking calendar</h3></li>
-          <li><div class="fb-steps__art" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="34"/><path d="M48 27v21l14 9"/><path d="M48 14v4M82 48h-4M48 82v-4M14 48h4"/></svg></div><h3>48 or 24 hours before each class, we check for empty spots</h3></li>
-          <li><div class="fb-steps__art" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M50 14h26a6 6 0 0 1 6 6v26a6 6 0 0 1-1.8 4.2L50.2 80.2a6 6 0 0 1-8.4 0L15.8 54.2a6 6 0 0 1 0-8.4L45.8 15.8A6 6 0 0 1 50 14z"/><circle cx="68" cy="28" r="4"/><path d="M39 60l16-22"/><circle cx="39" cy="44" r="4.5"/><circle cx="55" cy="54" r="4.5"/></svg></div><h3>We list them at your discount</h3></li>
+          <li><div class="fb-steps__art" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="34"/><path d="M48 27v21l14 9"/><path d="M48 14v4M82 48h-4M48 82v-4M14 48h4"/></svg></div><h3>24 hours before each class, we check for empty spots</h3></li>
+          <li><div class="fb-steps__art" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M50 14h26a6 6 0 0 1 6 6v26a6 6 0 0 1-1.8 4.2L50.2 80.2a6 6 0 0 1-8.4 0L15.8 54.2a6 6 0 0 1 0-8.4L45.8 15.8A6 6 0 0 1 50 14z"/><circle cx="68" cy="28" r="4"/><path d="M39 60l16-22"/><circle cx="39" cy="44" r="4.5"/><circle cx="55" cy="54" r="4.5"/></svg></div><h3>We list them from 20% off, dropping to 60%</h3></li>
           <li><div class="fb-steps__art" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="44" cy="44" r="30"/><path d="M53 35c-1.5-3.2-5-5-9-5-5 0-9 2.6-9 6.8 0 9.4 18.6 4.9 18.6 14.2 0 4.4-4.3 7-9.6 7-4.7 0-8.5-2-10-5.600M44 25v5M44 58v5"/><circle class="f" cx="70" cy="70" r="14"/><path d="M63.5 70.500l4.5 4.5 8.5-9" style="stroke:var(--paper);stroke-width:2.5"/></svg></div><h3>Someone books, and you earn from a spot that would have sat empty</h3></li>
         </ol>
       </div>
@@ -420,6 +438,21 @@
     })();
     </script>
 
+    <!-- The named offer (Ro, 31 Dec 2026: lead with "if they get no customers, they don't pay"; a guarantee and a clear
+         name for the offer). Every line is already in the business terms (5.1, 5.3, 2.7, no lock-in), so it promises
+         nothing new, and never that a spot will be booked. -->
+    <section class="fb-section fb-promise" id="promise" aria-labelledby="promiseTitle">
+      <div class="container">
+        <p class="label eyebrow">Our promise</p>
+        <h2 id="promiseTitle">No customers? You don't pay.</h2>
+        <ul class="fb-promise__list">
+          <li><h3>Nothing to pay unless someone books</h3><p>No sign-up fee, no listing fee, no monthly fee. If a spot doesn't sell, it costs you nothing.</p></li>
+          <li><h3>You stay in charge</h3><p>Pause a spot, a class or everything, any time.</p></li>
+          <li><h3>No lock-in</h3><p>Leave whenever you like. One email and you're off.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="fb-section fb-signup" aria-label="Sign up">
       <div class="container">
         <!-- form[data-spots-signup] (app.js) posts to the booking service's POST /auth/signup (spots: true,
@@ -427,34 +460,29 @@
              Fields carry data-field, not name, so details never end up in a web address. -->
         <form class="fb-card" id="signup" data-spots-signup action="https://api.getrealdays.com/dashboard/signup" method="get" novalidate>
           <div class="fb-card__side">
-            <h2>Get set up in a couple of minutes</h2>
-            <p>Paste your website link and we fill in your details from it. If your class times aren't on your website, add your calendar link.</p>
-            <p>We email you each booking request, and you confirm it if the spot is still free, so you never double-book.</p>
+            <h2>Just paste your website</h2>
+            <p>We read your classes, times, prices and photos from it, and set everything up for you. Empty spots go up 24 hours before at 20% off, and the price keeps dropping, to 60% off by 2 hours before.</p>
+            <ul class="fb-ticks">
+              <li>No bank details until someone books</li>
+              <li>You confirm each booking before anyone is charged</li>
+              <li>Free while we grow</li>
+            </ul>
             <p class="fb-stripe"><span>Payments by</span><a href="https://stripe.com/au" target="_blank" rel="noopener"><img src="../assets/img/business/stripe-wordmark.svg" alt="Stripe" width="48" height="20"></a></p>
           </div>
           <div class="fb-card__main">
           
           
           <div class="fb-fields">
-            <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="biz-signup__err" data-err="website"></small></label>
-            <label><span class="label">Booking calendar link (optional)</span><input type="text" data-field="calendar" inputmode="url" maxlength="500" placeholder="If your times aren't on your site" /><small class="fb-hint">Your booking page, or a Google, Outlook or Apple calendar link. We read your classes from it.</small><small class="biz-signup__err" data-err="calendar"></small></label>
-            <label><span class="label">Business name</span><input type="text" data-field="business_name" maxlength="80" autocomplete="organization" required /><small class="biz-signup__err" data-err="business_name"></small></label>
-            <label><span class="label">Your name</span><input type="text" data-field="name" maxlength="80" autocomplete="name" required /><small class="biz-signup__err" data-err="name"></small></label>
+            <label><span class="label">Your website</span><input type="text" data-field="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au" required /><small class="fb-hint">Class times not on your website? Paste your calendar link instead.</small><small class="biz-signup__err" data-err="website"></small></label>
             <label><span class="label">Email</span><input type="email" data-field="email" autocomplete="email" inputmode="email" required /><small class="biz-signup__err" data-err="email"></small></label>
           </div>
-          <fieldset class="auto-list" aria-label="When spots go up, and at what price">
-            
-            <div class="auto-list__row">
-              <label><span class="auto-list__sub">When</span><select data-field="auto_hours"><option value="48" selected>48 hours before</option><option value="24">24 hours before</option><option value="off">Off, I'll post spots myself</option></select></label>
-              <label><span class="auto-list__sub">Last-minute price</span><select data-field="auto_off"><option value="10">10% off</option><option value="15" selected>15% off</option><option value="20">20% off</option><option value="25">25% off</option></select></label>
-            </div>
-            
-          </fieldset>
           <input type="text" data-field="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
           <input type="hidden" name="spots" value="1" />
           <input type="hidden" name="lite" value="1" />
-          <button type="submit" class="btn--primary">Sign up</button>
-          <p class="fb-note">By signing up you agree to the <a href="/for-business/terms/">business terms</a>. Already signed up? <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a>.</p>
+          <label style="display:flex;gap:var(--s-3);align-items:flex-start;margin:0 0 var(--s-4);font-size:var(--t-small);line-height:var(--lh-small);text-align:left;cursor:pointer"><input type="checkbox" data-field="agree" required style="flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)" /><span>I agree to the <a href="/for-business/terms/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">business terms</a>, to my empty spots being listed from 20% off down to 60% off, and to a public RealDays page for my business.</span></label>
+          <small class="biz-signup__err" data-err="agree" style="display:block"></small>
+          <button type="submit" class="btn--primary">List my empty spots</button>
+          <p class="fb-note">Already signed up? <a href="https://api.getrealdays.com/dashboard/login" data-spots-login>Log in</a>.</p>
           <p class="form-status" role="status" aria-live="polite"></p>
           </div>
         </form>
@@ -467,7 +495,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>What does it cost?</summary>
-            <p>Nothing while we grow, and nothing at all if a spot doesn't sell. A booking made through RealDays carries only Stripe's card fee. We'll give at least a month's notice before any change, and we intend to stay cheaper than the other experience marketplaces. <a href="/for-business/terms/">Business terms</a></p>
+            <p>No customers, no cost. RealDays is free while we grow: no sign-up, listing or monthly fee, and nothing at all if a spot doesn't sell. A booking made through RealDays carries only Stripe's card fee. We'll give at least a month's notice before any change, and we intend to stay cheaper than the other experience marketplaces. <a href="/for-business/terms/">Business terms</a></p>
           </details>
           <details class="faq-item">
             <summary>Is my business a fit?</summary>
@@ -479,19 +507,23 @@
           </details>
           <details class="faq-item">
             <summary>When do spots go up?</summary>
-            <p>When you choose: 48 or 24 hours before the class starts. Only classes that still have room go up, and we check your calendar again just before.</p>
+            <p>24 hours before the class starts. Only classes that still have room go up, and we check your calendar again just before.</p>
           </details>
           <details class="faq-item">
             <summary>What if a spot has already gone?</summary>
-            <p>Every booking is a request first. We email you, you check the spot is still free and confirm. If it's gone, decline it and the customer isn't charged.</p>
+            <p>We check your calendar every hour and take a spot down once the class has filled. You also confirm each booking by email before the customer is charged.</p>
           </details>
           <details class="faq-item">
             <summary>Will every spot fill?</summary>
             <p>Not always. We show your spots to people looking for something to do, but we can't promise each one books. There's no cost if one doesn't.</p>
           </details>
           <details class="faq-item">
+            <summary>How much lower is the price?</summary>
+            <p>It starts at 20% off your usual price, 24 hours before. It then drops a little each hour, to 60% off by 2 hours before the class. It's the same for every business, so there's nothing to set. You can pause a spot any time.</p>
+          </details>
+          <details class="faq-item">
             <summary>Can I post spots myself?</summary>
-            <p>Yes. Post spots from your dashboard whenever you like, as well as or instead of your rule.</p>
+            <p>Yes. Post spots from your dashboard whenever you like, as well as or instead of the automatic ones.</p>
           </details>
           <details class="faq-item">
             <summary>How do I get paid?</summary>
@@ -499,7 +531,7 @@
           </details>
           <details class="faq-item">
             <summary>Will a last-minute price hurt my usual price?</summary>
-            <p>The price drops because of when, not what. It's the same class with the same teacher, and your usual price shows beside it, so people see what it's worth. It only drops in the last 48 or 24 hours, so your usual price is still what people pay to be sure of a place.</p>
+            <p>The price drops because of when, not what. It's the same class with the same teacher, and your usual price shows beside it, so people see what it's worth. It only drops in the last 24 hours, so your usual price is still what people pay to be sure of a place.</p>
           </details>
           <details class="faq-item">
             <summary>What if a customer cancels?</summary>
@@ -519,8 +551,8 @@
     <!-- The closing call to sign up, the home page's footer business box (Ro, 6 Dec 2026: "make it like the one on the
          homepage"). A button up to the sign-up form, not a second form: app.js wires one form[data-spots-signup] a page. -->
     <div class="container footer-spots on-dark fb-cta">
-      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">Fill your empty spots.</h2><p>Paste your website and we do the rest. Free while we grow, and no bank details until someone books.</p></div>
-      <div class="fb-cta__go"><a class="btn" href="#signup">Sign up</a></div>
+      <div class="footer-spots__head"><p class="label eyebrow">For businesses</p><h2 class="footer-spots__title" id="endTitle">No customers? You don't pay.</h2><p>Paste your website and we do the rest. Free while we grow, and no bank details until someone books.</p></div>
+      <div class="fb-cta__go"><a class="btn" href="#signup">List my empty spots</a></div>
     </div>
     <div class="container label">
     <span>&copy; 2026 RealDays</span>
@@ -535,6 +567,6 @@
   </div>
   </footer>
 </div>
-<script src="../app.js?v=a57c8df6"></script>
+<script src="../app.js?v=6be57098"></script>
 </body>
 </html>

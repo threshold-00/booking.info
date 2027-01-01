@@ -2035,6 +2035,35 @@ var SPOT_PLACES_LEFT = true;
   if (login) login.href = api + '/dashboard/login';
   var status = form.querySelector('.form-status'), btn = form.querySelector('button[type="submit"]');
   var fields = form.querySelectorAll('[data-field]');
+  // Each step of the sign-up (Ro, 1 Jan 2027: "Can you implement some analytics on this sign-up process?"): told to
+  // Google Analytics and Clarity as biz_form_*, and kept in the booking service's own records (POST /signup/track)
+  // under a random visitor id, so a business that stops can be found later. Only the step's name and one short
+  // word go (which field, which answer), never anything typed. Nothing for team visits or previews.
+  var stepTeam = false, stepVisitor = null, stepsSent = {};
+  try { stepTeam = here.get('team') === '1' || sessionStorage.getItem('th_team') === '1'; } catch (e) {}
+  stepTeam = stepTeam || /\.(pages|workers)\.dev$/.test(location.hostname);
+  try { stepVisitor = localStorage.getItem('th_demo_visitor'); } catch (e) {}
+  if (!stepVisitor || !/^[A-Za-z0-9-]{8,64}$/.test(stepVisitor)) {
+    stepVisitor = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9-]/g, '');
+    try { localStorage.setItem('th_demo_visitor', stepVisitor); } catch (e) {}
+  }
+  function step(name, detail, once) {
+    if (stepTeam || (once && stepsSent[name])) return;
+    stepsSent[name] = true;
+    detail = String(detail || '').replace(/[^a-z0-9._-]/gi, '').slice(0, 60);
+    try { if (window.gtag) window.gtag('event', 'biz_' + name, detail ? { detail: detail } : {}); } catch (e) {}
+    try { if (window.clarity) window.clarity('event', 'biz_' + name); } catch (e) {}
+    try {
+      fetch(api + '/signup/track', { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8' }, keepalive: true,
+        body: JSON.stringify({ step: name, detail: detail, visitor: stepVisitor, source: source.utm_campaign || source.utm_source || '' }) }).catch(function () {});
+    } catch (e) {}
+  }
+  step('form_view', location.pathname === '/for-business/' ? 'for-business' : 'home', true);
+  if (window.IntersectionObserver) {
+    var seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { step('form_seen', '', true); seen.disconnect(); } }, { threshold: 0.5 });
+    seen.observe(form);
+  }
+  form.addEventListener('focusin', function (e) { var f = e.target && e.target.getAttribute && e.target.getAttribute('data-field'); if (f && f !== 'company_url') step('form_start', f, true); });
   function say(t) { status.textContent = t; }
   function clearErrors() { [].forEach.call(form.querySelectorAll('[data-err]'), function (el) { el.textContent = ''; }); }
   function values() {
@@ -2043,6 +2072,7 @@ var SPOT_PLACES_LEFT = true;
     return v;
   }
   function carryOn(v, why) {
+    step('form_handoff');
     var q = new URLSearchParams();
     ['business_name', 'name', 'email', 'website', 'auto_hours', 'auto_off'].forEach(function (k) { if (v[k]) q.set(k, v[k]); });
     say(why);
@@ -2062,7 +2092,7 @@ var SPOT_PLACES_LEFT = true;
     [].forEach.call(fields, function (el) {
       if (el.required && !el.checkValidity()) {
         var err = form.querySelector('[data-err="' + el.getAttribute('data-field') + '"]');
-        if (err) err.textContent = el.validity.typeMismatch ? 'Check this and try again.' : el.tagName === 'SELECT' ? 'Choose one to sign up.' : 'Add this to sign up.';
+        if (err) err.textContent = el.validity.typeMismatch ? 'Check this and try again.' : el.type === 'checkbox' ? 'Tick this to sign up.' : el.tagName === 'SELECT' ? 'Choose one to sign up.' : 'Add this to sign up.';
         first = first || el;
       }
     });
@@ -2074,8 +2104,17 @@ var SPOT_PLACES_LEFT = true;
       if (siteErr) siteErr.textContent = 'Add your website, like yourbusiness.com.au.';
       first = site;
     }
-    if (first) { say(''); first.focus(); return; }
+    if (first) { step('form_invalid', first.getAttribute('data-field')); say(''); first.focus(); return; }
     var body = { business_name: v.business_name, name: v.name, email: v.email, company_url: v.company_url, spots: true, plan: 'lite', source: source };
+    if (!stepTeam) body.visitor = stepVisitor;
+    step('form_submit');
+    // The short form on /for-business/ (Ro, 31 Dec 2026) asks only for the website, the booking link and an email: the
+    // booking service's quick sign-up names the business from its website, to fix on the next screen.
+    // Pressing the button agrees to the business terms, as the line beside it says, so no later screen asks.
+    if (!form.querySelector('[data-field="business_name"]')) { body.quick = true; body.agree = true; delete body.business_name; delete body.name; }
+    // The terms tick above the button (1 Jan 2027): required, so a sign-up that gets here has agreed.
+    var tickBox = form.querySelector('[data-field="agree"]');
+    if (tickBox) body.agree = tickBox.checked === true;
     if (v.website) body.website = v.website;
     // An optional calendar link (Ro, 13 Dec 2026): read for classes instead of the website.
     if (v.calendar) body.calendar = v.calendar;
@@ -2089,6 +2128,7 @@ var SPOT_PLACES_LEFT = true;
       .then(function (r) {
         btn.disabled = false;
         var d = r.data || {};
+        step(r.status === 201 ? 'form_ok' : r.status === 200 ? 'form_known' : 'form_failed', r.status === 201 || r.status === 200 ? '' : (d.error || String(r.status)));
         // A new business (201) may get a one-time continue_url that logs them straight into
         // their class page, the confirm email arriving in the background (Business platform,
         // 17 Nov 2026). Only follow it to the booking service's own address.
@@ -2121,7 +2161,7 @@ var SPOT_PLACES_LEFT = true;
         if (r.status === 429) return say('Too many tries. Please try again in a few minutes.');
         say(d.message || "That didn't send. Please try again.");
       })
-      .catch(function () { btn.disabled = false; carryOn(v, "We couldn't reach our sign-up. Taking you to the sign-up page..."); });
+      .catch(function () { btn.disabled = false; step('form_failed', 'no_answer'); carryOn(v, "We couldn't reach our sign-up. Taking you to the sign-up page..."); });
   });
 })();
 
