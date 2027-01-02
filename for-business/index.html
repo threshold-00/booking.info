@@ -182,7 +182,8 @@
   }
 
   /* The example day plays by itself (Ro, 27 Dec 2026: "make this entire thing like have motion"): empty places show
-     as outlines, RealDays fills them, the extra money lands, then the week's total. Three examples in turn. */
+     as outlines, RealDays fills them, the extra money lands, then the total. It plays once and stays; the other two
+     examples are a tap or a swipe away (Ro, 2 Jan 2027). */
   .fb-play{display:grid;gap:var(--s-4)}
   .fb-play .rd-cal{transition:opacity .35s ease,transform .35s ease}
   .fb-play.is-swapping .rd-cal{opacity:0;transform:translateX(-12px)}
@@ -207,10 +208,9 @@
   .fb-play__nav{display:flex;align-items:center;justify-content:center;gap:var(--s-1)}
   .fb-play__nav button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--r-control);background:none;color:var(--paper-2);cursor:pointer}
   .fb-play__nav button:hover{color:var(--paper)}
+  .fb-play__nav .fb-play__arrow{width:44px;height:44px;color:var(--paper)}
   .fb-play__dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-ui-dark);transition:background-color .3s ease}
   .fb-play__dot[aria-current="true"]::before{background:var(--paper)}
-  .fb-play__toggle .is-play,.fb-play__toggle[aria-pressed="true"] .is-pause{display:none}
-  .fb-play__toggle[aria-pressed="true"] .is-play{display:block}
   @media (max-width:600px){.rd-cal--hero .rd-cal__c{min-height:0}.rd-cal--hero .rd-cal__tag{min-height:2.5em}.rd-cal__title span{min-height:1.4em}.rd-cal--hero .rd-cal__dots--6{gap:3px;margin-bottom:13px}.rd-cal--hero .rd-cal__dots--6 i{border-radius:3px}}
 
   /* How it works: four steps, one plain icon each, in a sideways row with a gap between the boxes (Ro, 27 Dec 2026).
@@ -284,8 +284,8 @@
         </div>
 
         <div class="fb-hero__cal">
-          <!-- Written in its finished state, so it reads without JavaScript. The script under this section plays it
-               and swaps in the other two examples. Money is places x the price at 40% off, the middle of the 20% to 60% a place can sell at (Ro, 1 Jan 2027). -->
+          <!-- Written in its finished state, so it reads without JavaScript. The script under this section plays it once;
+               the other two examples are a tap or swipe away (Ro, 2 Jan 2027). Money is places x the price at 40% off, the middle of the 20% to 60% a place can sell at (Ro, 1 Jan 2027). -->
           <p class="sr-only">For example, a sea kayak tour with 8 places at $120 has 2 empty places on Saturday morning. RealDays fills them at 40% off, and the business earns an extra $144 from spots that would have sat empty.</p>
           <div class="fb-play" id="fbPlay">
             <div class="rd-cal rd-cal--dark rd-cal--hero" aria-hidden="true"><p class="rd-cal__title"><b>Little Swell Kayaks</b><span>Sea kayak tour, 8 places, $120</span></p><div class="rd-cal__grid rd-cal__grid--one">
@@ -306,7 +306,7 @@
         { name: 'Dolphin tour', what: 'Morning on the bay', places: 12, price: 80, slots: [['Sun 8am', 2]] }
       ];
       var cal = box.querySelector('.rd-cal'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var now = 0, paused = still, seen = !('IntersectionObserver' in window), run = 0;
+      var now = 0, paused = false, seen = !('IntersectionObserver' in window), run = 0;
       function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
       function earn(w, n) { return Math.round(n * w.price * 0.6); }
       function plural(n) { return n + (n === 1 ? ' empty place' : ' empty places'); }
@@ -377,27 +377,34 @@
         }
         await wait(200, id);
         countUp(p.sum, p.total, id);
-        await wait(4000, id);
-        box.classList.add('is-swapping');
-        await wait(350, id);
-        play((i + 1) % WEEKS.length);
+        /* It stops here (Ro, 2 Jan 2027: "have this so it doesn't automatically go to the next example. Just have it as
+           one example and the user can like do a carousel left, right, if they want to"). */
       }
+      function go(i) { i = (i + WEEKS.length) % WEEKS.length; if (still) { run++; now = i; draw(WEEKS[i], true); } else play(i); }
 
-      var nav = el('div', 'fb-play__nav'), dotsNav = WEEKS.map(function (w, i) {
+      var ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>';
+      function arrow(label, step, flip) {
+        var b = el('button', 'fb-play__arrow'); b.type = 'button'; b.setAttribute('aria-label', label); b.innerHTML = ARROW;
+        if (flip) b.firstChild.style.transform = 'scaleX(-1)';
+        b.addEventListener('click', function () { go(now + step); });
+        return b;
+      }
+      var nav = el('div', 'fb-play__nav');
+      nav.append(arrow('Previous example', -1, false));
+      var dotsNav = WEEKS.map(function (w, i) {
         var b = el('button', 'fb-play__dot'); b.type = 'button'; b.setAttribute('aria-label', 'Example ' + (i + 1) + ': ' + w.name);
-        b.addEventListener('click', function () { if (paused) { run++; now = i; box.classList.remove('is-swapping'); draw(WEEKS[i], true); fresh = true; } else play(i); });
+        b.addEventListener('click', function () { go(i); });
         nav.append(b); return b;
       });
-      var fresh = still;   /* a finished week is showing, so pressing play starts it again */
-      var toggle = el('button', 'fb-play__toggle'); toggle.type = 'button';
-      toggle.innerHTML = '<svg class="is-pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg><svg class="is-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.5 2.300v9.400a.6.6 0 0 0 .9.500l7.6-4.700a.6.6 0 0 0 0-1L4.4 1.800a.6.6 0 0 0-.9.500z"/></svg>';
-      toggle.setAttribute('aria-label', 'Pause the example');
-      toggle.setAttribute('aria-pressed', String(paused));
-      toggle.addEventListener('click', function () {
-        paused = !paused; toggle.setAttribute('aria-pressed', String(paused));
-        if (!paused && fresh) { fresh = false; play(now); }
-      });
-      nav.append(toggle); box.append(nav);
+      nav.append(arrow('Next example', 1, true)); box.append(nav);
+      /* A sideways swipe on the example moves to the next or the one before. */
+      var sx = null, sy = 0;
+      box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(now + (dx < 0 ? 1 : -1));
+      }, { passive: true });
 
       if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }, { threshold: .35 }).observe(cal);
       if (still) draw(WEEKS[0], true); else play(0);
