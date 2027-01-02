@@ -2159,7 +2159,7 @@ var SPOT_PLACES_LEFT = true;
           form.classList.add('is-sent');
           // 201: a new business. 200: the email already has an account, so the booking service
           // sent a login link and says so in its own careful words.
-          say(r.status === 201 ? "You're signed up. Check your email for a link to log in and add your class. It works for 24 hours." : (d.message || "Check your email. We've sent you a link to log in."));
+          say(r.status === 201 ? "You're signed up. Check your email for a link to log in and add your class. It works for 24 hours." : "Check your inbox and spam for sign up verification. If that address has a RealDays account, you can use this link to login. It works for 15 minutes."); // Ro's words, 2 Jan 2027
           status.setAttribute('tabindex', '-1');
           status.focus();
           return;
