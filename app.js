@@ -2084,6 +2084,17 @@ var SPOT_PLACES_LEFT = true;
     autoWhen.addEventListener('change', syncAuto);
     syncAuto();
   }
+  // A message goes as soon as its field is filled or ticked, typed or autofilled (Ro's screenshot, 2 Jan 2027:
+  // both messages still showed over a filled email and a ticked box).
+  function clearOne(e) {
+    var el = e.target, f = el && el.getAttribute && el.getAttribute('data-field');
+    if (!f) return;
+    var err = form.querySelector('[data-err="' + f + '"]');
+    if (err) err.textContent = '';
+    if (el.type === 'checkbox') el.style.outline = '';
+  }
+  form.addEventListener('input', clearOne);
+  form.addEventListener('change', clearOne);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     clearErrors();
@@ -2092,7 +2103,9 @@ var SPOT_PLACES_LEFT = true;
     [].forEach.call(fields, function (el) {
       if (el.required && !el.checkValidity()) {
         var err = form.querySelector('[data-err="' + el.getAttribute('data-field') + '"]');
-        if (err) err.textContent = el.validity.typeMismatch ? 'Check this and try again.' : el.type === 'checkbox' ? 'Tick this to sign up.' : el.tagName === 'SELECT' ? 'Choose one to sign up.' : 'Add this to sign up.';
+        if (err) err.textContent = el.validity.typeMismatch ? 'Check this and try again.' : el.type === 'checkbox' ? '' : el.tagName === 'SELECT' ? 'Choose one to sign up.' : 'Add this to sign up.';
+        // The terms tick gets an outline, no words (Ro, 2 Jan 2027: "You don't need to say tick this to sign up").
+        if (el.type === 'checkbox') el.style.outline = '2px solid currentColor', el.style.outlineOffset = '2px';
         first = first || el;
       }
     });
