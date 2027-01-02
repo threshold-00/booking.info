@@ -445,7 +445,7 @@ ${more.map(m => '          ' + cardMini(m, base)).join('\n')}
 ${footer(base)}
 </div>
 ${mobileStickyBar(a)}
-<script src="${base}app.js?v=6e8a3288"></script>
+<script src="${base}app.js?v=a3e8eef2"></script>
 <script src="${base}assets/detail.js?v=9d402d14" defer></script>
 </body>
 </html>
@@ -506,7 +506,7 @@ ${activities.map(a => '      ' + cardMini(a, base)).join('\n')}
 
 ${footer(base)}
 </div>
-<script src="${base}app.js?v=6e8a3288"></script>
+<script src="${base}app.js?v=a3e8eef2"></script>
 </body>
 </html>
 `;
