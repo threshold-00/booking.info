@@ -2120,7 +2120,12 @@ var SPOT_PLACES_LEFT = true;
     if (first) { step('form_invalid', first.getAttribute('data-field')); say(''); first.focus(); return; }
     var body = { business_name: v.business_name, name: v.name, email: v.email, company_url: v.company_url, spots: true, plan: 'lite', source: source };
     if (!stepTeam) body.visitor = stepVisitor;
-    step('form_submit');
+    // The hidden field only a bot should fill (company_url): a phone's autofill can fill it too, and the booking
+    // service then answers as if it worked and does nothing (Ro's own sign-up, 2 Jan 2027: no email). A real press
+    // of the button is a trusted event, so its hidden field is not sent; a script's submit still is.
+    var trapFilled = !!v.company_url;
+    if (e.isTrusted && trapFilled) body.company_url = '';
+    step('form_submit', trapFilled ? (e.isTrusted ? 'autofill' : 'trap') : '');
     // The short form on /for-business/ (Ro, 31 Dec 2026) asks only for the website, the booking link and an email: the
     // booking service's quick sign-up names the business from its website, to fix on the next screen.
     // Pressing the button agrees to the business terms, as the line beside it says, so no later screen asks.
